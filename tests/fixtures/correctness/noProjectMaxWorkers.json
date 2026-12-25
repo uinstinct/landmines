@@ -1,0 +1,125 @@
+[
+  {
+    "code": "export default { test: { name: 'worker', maxWorkers: 1 } };",
+    "file": "vite.config.ts",
+    "count": 0
+  },
+  {
+    "code": "export default { test: { name: 'worker', maxWorkers: 1 } };",
+    "file": "vitest.worker.config.mts",
+    "count": 1,
+    "messages": [
+      "fileParallelism: false"
+    ]
+  },
+  {
+    "code": "export default defineConfig({ test: { maxWorkers: 2, name: 'worker' } });",
+    "file": "vitest.worker.config.mts",
+    "count": 1,
+    "messages": [
+      "fileParallelism: false"
+    ]
+  },
+  {
+    "code": "export default { test: { 'name': 'worker', 'maxWorkers': 1 } };",
+    "file": "vitest.worker.config.mts",
+    "count": 1,
+    "messages": [
+      "fileParallelism: false"
+    ]
+  },
+  {
+    "code": "export default { ['test']: { ['name']: 'worker', ['maxWorkers']: 1 } };",
+    "file": "vitest.worker.config.mts",
+    "count": 1,
+    "messages": [
+      "fileParallelism: false"
+    ]
+  },
+  {
+    "code": "export default { test: { projects: [{ test: { name: 'worker', maxWorkers: 1 } }, { test: { name: 'unit' } }] } };",
+    "file": "vitest.worker.config.mts",
+    "count": 1,
+    "messages": [
+      "fileParallelism: false"
+    ]
+  },
+  {
+    "code": "export default { test: { projects: [defineProject({ test: { name: 'worker', maxWorkers: 1, sequence: { groupOrder: 1 } } }), { test: { name: 'unit', sequence: { groupOrder: 1 } } }] } };",
+    "file": "vitest.worker.config.mts",
+    "count": 1,
+    "messages": [
+      "fileParallelism: false"
+    ]
+  },
+  {
+    "code": "export default { test: { maxWorkers: 1 } };",
+    "file": "vitest.config.ts",
+    "count": 0
+  },
+  {
+    "code": "export default { test: { name: 'worker', fileParallelism: false } };",
+    "file": "vitest.config.ts",
+    "count": 0
+  },
+  {
+    "code": "export default { test: { name: 'worker' } };",
+    "file": "vitest.config.ts",
+    "count": 0
+  },
+  {
+    "code": "export default { other: { name: 'worker', maxWorkers: 1 } };",
+    "file": "vitest.config.ts",
+    "count": 0
+  },
+  {
+    "code": "export default { test: config };",
+    "file": "vitest.config.ts",
+    "count": 0
+  },
+  {
+    "code": "export default { test: { name: 'worker', ...options } };",
+    "file": "vitest.config.ts",
+    "count": 0
+  },
+  {
+    "code": "export default { test: { [name]: 'worker', maxWorkers: 1 } };",
+    "file": "vitest.config.ts",
+    "count": 0
+  },
+  {
+    "code": "export default { test: { name: 'root', maxWorkers: 2 } };",
+    "file": "vitest.config.ts",
+    "count": 0
+  },
+  {
+    "code": "export default defineConfig({ test: { name: 'root', maxWorkers: 2, projects: ['packages/*'] } });",
+    "file": "vitest.config.ts",
+    "count": 0
+  },
+  {
+    "code": "export default { test: { projects: [{ test: { name: 'db', maxWorkers: 2, sequence: { groupOrder: 1 } } }, { test: { name: 'unit', maxWorkers: 3 } }] } };",
+    "file": "vitest.config.ts",
+    "count": 0
+  },
+  {
+    "code": "export default { test: { projects: [{ test: { name: 'db', maxWorkers: 2, sequence: { groupOrder: 1 } } }, { test: { name: 'api', maxWorkers: 3, sequence: { groupOrder: 2 } } }] } };",
+    "file": "vitest.config.ts",
+    "count": 0
+  },
+  {
+    "code": "export default { test: { projects: [{ test: { name: 'db', maxWorkers: 2, sequence: { groupOrder: order } } }, { test: { name: 'unit' } }] } };",
+    "file": "vitest.config.ts",
+    "count": 0
+  },
+  {
+    "code": "export default { test: { projects: [{ test: { name: 'worker', maxWorkers: 1 } }] } };",
+    "file": "vitest.config.ts",
+    "count": 0
+  },
+  {
+    "code": "export default { test: { name: 'worker', maxWorkers: 1, sequence: { groupOrder: 2 } } };",
+    "file": "vitest.worker.config.mts",
+    "count": 0
+  }
+]

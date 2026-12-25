@@ -6,10 +6,13 @@ import { fileURLToPath } from "node:url";
 import { parse as parseJsonc } from "jsonc-parser";
 import { z } from "zod";
 import type { CheckOptions, Finding } from "./check.js";
+import { correctnessPlugins } from "./native/correctness-plugins.js";
 import { type RuleName, ruleRegistry } from "./registry.js";
 
 // Register one built plugin entry per implemented Native Rule.
-const nativePlugins: Partial<Record<RuleName, URL>> = {};
+const nativePlugins: Partial<Record<RuleName, URL>> = {
+  ...correctnessPlugins,
+};
 
 function atLeast(version: string, minimum: readonly number[]): boolean {
   const match = /^(\d+)\.(\d+)\.(\d+)(-[\w.-]+)?(?:\+[\w.-]+)?$/.exec(version);
@@ -328,6 +331,26 @@ export async function runBiome(options: CheckOptions): Promise<BiomeCheck> {
 
   const result: BiomeCheck = { findings: [], files: [] };
   try {
+    // Use Check’s root and validated options even when Biome runs in a nested scope.
+    for (const [index, name] of [...enabled].entries()) {
+      if (!correctnessPlugins[name]) continue;
+      const ruleOptions = options.settings.rules[name]!.options;
+      const wrapper = join(temporary, `${name}.js`);
+      await writeFile(wrapper, `
+        import { ${name} as rule } from ${JSON.stringify(plugins[index].replaceAll("\\", "/"))};
+        export const ${name} = {
+          query: rule.query,
+          run(node, context) {
+            rule.run(node, {
+              ...context,
+              landminesRoot: ${JSON.stringify(root.replaceAll("\\", "/"))},
+              landminesOptions: ${JSON.stringify(ruleOptions)},
+            });
+          },
+        };
+      `);
+      plugins[index] = wrapper;
+    }
     const writeMirror = async (scope: BiomeScope, plugins: string[]) => {
       await writeFile(mirror, JSON.stringify(await mirrorConfig(scope.config, scope.cwd, root, plugins)));
     };

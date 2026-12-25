@@ -22,6 +22,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.12",
+    "@biomejs/runtime": "2.6.12",
     "@changesets/cli": "3.2.0",
     "@oxlint/plugins": "1.81.0",
     "@types/node": "^22.18.0",

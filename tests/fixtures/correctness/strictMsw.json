@@ -1,0 +1,593 @@
+[
+  {
+    "code": "import { setupServer } from \"msw/node\";\nconst network = setupServer(); network.listen();",
+    "count": 1,
+    "messages": [
+      "onUnhandledRequest: \"error\"",
+      "onUnhandledFrame: \"error\""
+    ]
+  },
+  {
+    "code": "import { setupServer } from \"msw/node\";\nconst network = setupServer(); network.listen({ onUnhandledRequest: \"bypass\" });",
+    "count": 1,
+    "messages": [
+      "onUnhandledRequest: \"error\"",
+      "onUnhandledFrame: \"error\""
+    ]
+  },
+  {
+    "code": "import { setupServer } from \"msw/node\";\nconst network = setupServer(); network.listen({ onUnhandledRequest: \"warn\" });",
+    "count": 1,
+    "messages": [
+      "onUnhandledRequest: \"error\"",
+      "onUnhandledFrame: \"error\""
+    ]
+  },
+  {
+    "code": "import { setupServer } from \"msw/node\";\nconst network = setupServer(); network.listen({ \"onUnhandledRequest\": \"warn\" });",
+    "count": 1,
+    "messages": [
+      "onUnhandledRequest: \"error\"",
+      "onUnhandledFrame: \"error\""
+    ]
+  },
+  {
+    "code": "import { setupServer } from \"msw/node\";\nconst network = setupServer(); network.listen({ quiet: true });",
+    "count": 1,
+    "messages": [
+      "onUnhandledRequest: \"error\"",
+      "onUnhandledFrame: \"error\""
+    ]
+  },
+  {
+    "code": "import { setupServer } from \"msw/node\";\nsetupServer().listen({ onUnhandledRequest: \"bypass\" });",
+    "count": 1,
+    "messages": [
+      "onUnhandledRequest: \"error\"",
+      "onUnhandledFrame: \"error\""
+    ]
+  },
+  {
+    "code": "import { setupServer } from \"msw/node\";\nconst network = setupServer(); export function start() { network.listen(); }",
+    "count": 1,
+    "messages": [
+      "onUnhandledRequest: \"error\"",
+      "onUnhandledFrame: \"error\""
+    ]
+  },
+  {
+    "code": "import { setupWorker } from \"msw/browser\";\nconst network = setupWorker(); await network.start({ onUnhandledRequest: \"bypass\" });",
+    "count": 1,
+    "messages": [
+      "onUnhandledRequest: \"error\"",
+      "onUnhandledFrame: \"error\""
+    ]
+  },
+  {
+    "code": "import { setupWorker } from \"msw/browser\";\nlet network; network = setupWorker(); await network.start({ quiet: true });",
+    "count": 1,
+    "messages": [
+      "onUnhandledRequest: \"error\"",
+      "onUnhandledFrame: \"error\""
+    ]
+  },
+  {
+    "code": "import { setupWorker } from \"msw/browser\";\nlet network: ReturnType<typeof setupWorker> | undefined;\nexport async function mount() { network = setupWorker(); await network.start({ onUnhandledRequest: \"bypass\" }); }\nexport function unmount() { network = undefined; }",
+    "count": 1,
+    "messages": [
+      "onUnhandledRequest: \"error\"",
+      "onUnhandledFrame: \"error\""
+    ]
+  },
+  {
+    "code": "import { setupServer as setup } from \"msw/node\";\nconst network = setup(); network.listen();",
+    "count": 1,
+    "messages": [
+      "onUnhandledRequest: \"error\"",
+      "onUnhandledFrame: \"error\""
+    ]
+  },
+  {
+    "code": "import { setupServer } from \"msw/node\";\nconst network = setupServer(); network.listen({ onUnhandledFrame: \"warn\" });",
+    "count": 1,
+    "messages": [
+      "onUnhandledRequest: \"error\"",
+      "onUnhandledFrame: \"error\""
+    ]
+  },
+  {
+    "code": "import { setupWorker } from \"msw/browser\";\nconst network = setupWorker(); await network.start({ onUnhandledFrame: \"bypass\" });",
+    "count": 1,
+    "messages": [
+      "onUnhandledRequest: \"error\"",
+      "onUnhandledFrame: \"error\""
+    ]
+  },
+  {
+    "code": "import { setupServer } from \"msw/node\";\nconst mode = \"warn\";\nconst network = setupServer(); network.listen({ onUnhandledRequest: mode });",
+    "count": 1,
+    "messages": [
+      "onUnhandledRequest: \"error\"",
+      "onUnhandledFrame: \"error\""
+    ]
+  },
+  {
+    "code": "import { setupServer } from \"msw/node\";\nlet handle = () => {};\nhandle = \"bypass\";\nconst network = setupServer(); network.listen({ onUnhandledFrame: handle });",
+    "count": 1,
+    "messages": [
+      "onUnhandledRequest: \"error\"",
+      "onUnhandledFrame: \"error\""
+    ]
+  },
+  {
+    "code": "import { setupServer } from \"msw/node\";\nimport { handle } from \"./handle\";\nconst network = setupServer(); network.listen({ onUnhandledFrame: handle });",
+    "count": 1,
+    "messages": [
+      "onUnhandledRequest: \"error\"",
+      "onUnhandledFrame: \"error\""
+    ]
+  },
+  {
+    "code": "import { setupServer } from \"msw/node\";\nconst network = setupServer(); network.listen({ onUnhandledFrame: missing });",
+    "count": 1,
+    "messages": [
+      "onUnhandledRequest: \"error\"",
+      "onUnhandledFrame: \"error\""
+    ]
+  },
+  {
+    "code": "import { setupServer } from \"msw/node\";\nexport function start(handle) { setupServer().listen({ onUnhandledFrame: handle }); }",
+    "count": 1,
+    "messages": [
+      "onUnhandledRequest: \"error\"",
+      "onUnhandledFrame: \"error\""
+    ]
+  },
+  {
+    "code": "import { setupServer } from \"msw/node\";\nsetupServer().listen({ onUnhandledRequest: \"error\", onUnhandledRequest: \"bypass\" });",
+    "count": 1,
+    "messages": [
+      "onUnhandledRequest: \"error\"",
+      "onUnhandledFrame: \"error\""
+    ]
+  },
+  {
+    "code": "import { setupWorker } from \"msw/browser\";\nsetupWorker().start({ onUnhandledFrame: \"error\", \"onUnhandledFrame\": \"warn\" });",
+    "count": 1,
+    "messages": [
+      "onUnhandledRequest: \"error\"",
+      "onUnhandledFrame: \"error\""
+    ]
+  },
+  {
+    "code": "import { setupServer } from \"msw/node\";\nsetupServer().listen({ onUnhandledRequest: \"error\", ...options });",
+    "count": 1,
+    "messages": [
+      "onUnhandledRequest: \"error\"",
+      "onUnhandledFrame: \"error\""
+    ]
+  },
+  {
+    "code": "import { setupServer } from \"msw/node\";\nconst server = setupServer(); export function start(overrides) { server.listen({ onUnhandledRequest: \"error\", ...overrides }); }",
+    "count": 1,
+    "messages": [
+      "onUnhandledRequest: \"error\"",
+      "onUnhandledFrame: \"error\""
+    ]
+  },
+  {
+    "code": "import { setupServer } from \"msw/node\";\nconst overrides = { onUnhandledRequest: \"bypass\" };\nconst server = setupServer(); server.listen({ onUnhandledRequest: \"error\", ...overrides });",
+    "count": 1,
+    "messages": [
+      "onUnhandledRequest: \"error\"",
+      "onUnhandledFrame: \"error\""
+    ]
+  },
+  {
+    "code": "import { setupServer } from \"msw/node\";\nsetupServer().listen({ onUnhandledRequest: \"error\", ...{ onUnhandledRequest: \"bypass\" } });",
+    "count": 1,
+    "messages": [
+      "onUnhandledRequest: \"error\"",
+      "onUnhandledFrame: \"error\""
+    ]
+  },
+  {
+    "code": "import { setupWorker } from \"msw/browser\";\nsetupWorker().start({ ...{ onUnhandledFrame: \"error\" }, ...{ onUnhandledFrame: \"warn\" } });",
+    "count": 1,
+    "messages": [
+      "onUnhandledRequest: \"error\"",
+      "onUnhandledFrame: \"error\""
+    ]
+  },
+  {
+    "code": "import { setupServer } from \"msw/node\";\nsetupServer().listen({ onUnhandledRequest: \"error\", [option]: \"bypass\" });",
+    "count": 1,
+    "messages": [
+      "onUnhandledRequest: \"error\"",
+      "onUnhandledFrame: \"error\""
+    ]
+  },
+  {
+    "code": "import { setupServer } from \"msw/node\";\nsetupServer().listen({ onUnhandledRequest: \"error\", [\"onUnhandledRequest\"]: \"warn\" });",
+    "count": 1,
+    "messages": [
+      "onUnhandledRequest: \"error\"",
+      "onUnhandledFrame: \"error\""
+    ]
+  },
+  {
+    "code": "import { setupServer } from \"msw/node\";\nsetupServer().listen({ get onUnhandledRequest() { return \"bypass\"; } });",
+    "count": 1,
+    "messages": [
+      "onUnhandledRequest: \"error\"",
+      "onUnhandledFrame: \"error\""
+    ]
+  },
+  {
+    "code": "import { setupServer } from \"msw/node\";\nsetupServer().listen({ onUnhandledRequest: \"error\", ...{ onUnhandledFrame: \"warn\" } });",
+    "count": 1,
+    "messages": [
+      "onUnhandledRequest: \"error\"",
+      "onUnhandledFrame: \"error\""
+    ]
+  },
+  {
+    "code": "import { setupServer } from \"msw/node\";\nsetupServer().listen({ onUnhandledFrame: \"warn\", ...options, onUnhandledRequest: \"error\" });",
+    "count": 1,
+    "messages": [
+      "onUnhandledRequest: \"error\"",
+      "onUnhandledFrame: \"error\""
+    ]
+  },
+  {
+    "code": "import { setupServer } from \"msw/node\";\nconst network = setupServer(); network.listen({ onUnhandledFrame: \"error\", onUnhandledRequest: \"bypass\" });",
+    "count": 1,
+    "messages": [
+      "onUnhandledRequest: \"error\"",
+      "onUnhandledFrame: \"error\""
+    ]
+  },
+  {
+    "code": "import { setupServer } from \"msw/node\";\nconst network = setupServer(); network.listen({ onUnhandledRequest: \"bypass\", onUnhandledFrame: \"error\" });",
+    "count": 1,
+    "messages": [
+      "onUnhandledRequest: \"error\"",
+      "onUnhandledFrame: \"error\""
+    ]
+  },
+  {
+    "code": "import { setupWorker } from \"msw/browser\";\nconst network = setupWorker(); await network.start({ onUnhandledRequest: \"error\", onUnhandledFrame: \"warn\" });",
+    "count": 1,
+    "messages": [
+      "onUnhandledRequest: \"error\"",
+      "onUnhandledFrame: \"error\""
+    ]
+  },
+  {
+    "code": "import { setupServer } from \"msw/node\";\nconst network = setupServer(); network.listen({ onUnhandledRequest: \"error\" });",
+    "count": 0
+  },
+  {
+    "code": "import { setupServer } from \"msw/node\";\nsetupServer().listen({ onUnhandledRequest: \"error\" });",
+    "count": 0
+  },
+  {
+    "code": "import { setupServer } from \"msw/node\";\nconst network = setupServer(); network.listen({ \"onUnhandledRequest\": \"error\" });",
+    "count": 0
+  },
+  {
+    "code": "import { setupServer } from \"msw/node\";\nconst network = setupServer(); network.listen({ \"onUnhandledFrame\": \"error\" });",
+    "count": 0
+  },
+  {
+    "code": "import { setupServer } from \"msw/node\";\nconst network = setupServer(); network.listen({ onUnhandledRequest(request, print) { print.error(); } });",
+    "count": 0
+  },
+  {
+    "code": "import { setupServer } from \"msw/node\";\nconst network = setupServer(); network.listen({ onUnhandledRequest: (request) => { unhandled.push(request.url); } });",
+    "count": 0
+  },
+  {
+    "code": "import { setupWorker } from \"msw/browser\";\nconst network = setupWorker(); await network.start({ quiet: true, onUnhandledRequest: \"error\" });",
+    "count": 0
+  },
+  {
+    "code": "import { setupServer } from \"msw/node\";\nconst network = setupServer(); network.close(); network.resetHandlers();",
+    "count": 0
+  },
+  {
+    "code": "import { createServer } from \"node:http\";\nconst server = createServer(); server.listen();",
+    "count": 0
+  },
+  {
+    "code": "const server = createTestHarness(); await server.listen();",
+    "count": 0
+  },
+  {
+    "code": "function setupServer() { return { listen() {} }; }\nsetupServer().listen();",
+    "count": 0
+  },
+  {
+    "code": "import { setupWorker } from \"msw/browser\";\nexport const network = setupWorker();",
+    "count": 0
+  },
+  {
+    "code": "import { setupServer } from \"msw/node\";\nconst network = setupServer(); network.listen({ onUnhandledFrame: \"error\" });",
+    "count": 0
+  },
+  {
+    "code": "import { setupWorker } from \"msw/browser\";\nconst network = setupWorker(); await network.start({ onUnhandledFrame: \"error\" });",
+    "count": 0
+  },
+  {
+    "code": "import { setupServer } from \"msw/node\";\nconst network = setupServer(); network.listen({ onUnhandledFrame({ defaults }) { defaults.error(); } });",
+    "count": 0
+  },
+  {
+    "code": "import { setupServer } from \"msw/node\";\nfunction handle(request, print) { print.error(); }\nconst network = setupServer(); network.listen({ onUnhandledRequest: handle });",
+    "count": 0
+  },
+  {
+    "code": "import { setupServer } from \"msw/node\";\nconst handle = ({ defaults }) => { defaults.error(); };\nconst network = setupServer(); network.listen({ onUnhandledFrame: handle });",
+    "count": 0
+  },
+  {
+    "code": "import { setupServer } from \"msw/node\";\nsetupServer().listen({ onUnhandledRequest: \"bypass\", onUnhandledRequest: \"error\" });",
+    "count": 0
+  },
+  {
+    "code": "import { setupWorker } from \"msw/browser\";\nsetupWorker().start({ ...options, onUnhandledFrame: \"error\" });",
+    "count": 0
+  },
+  {
+    "code": "import { setupServer } from \"msw/node\";\nsetupServer().listen({ onUnhandledRequest: \"error\", ...{ quiet: true } });",
+    "count": 0
+  },
+  {
+    "code": "import { setupServer } from \"msw/node\";\nsetupServer().listen({ ...{ onUnhandledRequest: \"error\" } });",
+    "count": 0
+  },
+  {
+    "code": "import { setupWorker } from \"msw/browser\";\nsetupWorker().start({ onUnhandledFrame: \"warn\", ...{ ...{ onUnhandledFrame: \"error\" } } });",
+    "count": 0
+  },
+  {
+    "code": "import { setupServer } from \"msw/node\";\nsetupServer().listen({ [option]: \"bypass\", onUnhandledRequest: \"error\" });",
+    "count": 0
+  },
+  {
+    "code": "import { setupServer } from \"msw/node\";\nsetupServer().listen({ [\"onUnhandledRequest\"]: \"error\" });",
+    "count": 0
+  },
+  {
+    "code": "import { setupServer } from \"msw/node\";\nsetupServer().listen({ onUnhandledRequest: \"error\", 1: \"metadata\", [2]: \"other\" });",
+    "count": 0
+  },
+  {
+    "code": "import { setupServer } from \"msw/node\";\nsetupServer().listen({ onUnhandledRequest: \"error\", onUnhandledFrame: \"warn\", ...{ onUnhandledFrame: \"error\" } });",
+    "count": 0
+  },
+  {
+    "code": "import { setupServer } from \"msw/node\";\nsetupServer().listen({ onUnhandledRequest: \"bypass\", onUnhandledFrame: \"error\", ...{ onUnhandledRequest: \"error\" } });",
+    "count": 0
+  },
+  {
+    "code": "import { setupServer } from \"msw/node\";\nconst network = setupServer(); network.listen({ onUnhandledFrame: \"error\", onUnhandledRequest: \"error\" });",
+    "count": 0
+  },
+  {
+    "code": "import { setupWorker } from \"msw/browser\";\nconst network = setupWorker(); await network.start();",
+    "file": "src/native/bridge.fixture.ts",
+    "allow": {
+      "src/native/bridge.fixture.ts": 1
+    },
+    "count": 0
+  },
+  {
+    "code": "import { setupWorker } from \"msw/browser\";\nconst network = setupWorker(); await network.start({ onUnhandledRequest: \"error\" });",
+    "file": "src/native/bridge.fixture.ts",
+    "allow": {
+      "src/native/bridge.fixture.ts": 1
+    },
+    "count": 1,
+    "messages": [
+      "lower its strictMsw allowlist entry"
+    ]
+  },
+  {
+    "code": "import { defineNetwork } from \"msw/experimental\";\nconst network = defineNetwork({ sources: [], handlers: [] });\nbeforeAll(() => network.enable());",
+    "count": 1,
+    "messages": [
+      "onUnhandledFrame: \"error\""
+    ]
+  },
+  {
+    "code": "import { defineNetwork } from \"msw/experimental\";\nconst network = defineNetwork({ handlers: [], onUnhandledFrame: \"warn\" }); network.enable();",
+    "count": 1,
+    "messages": [
+      "onUnhandledFrame: \"error\""
+    ]
+  },
+  {
+    "code": "import { defineNetwork } from \"msw/experimental\";\nconst network = defineNetwork({ handlers: [] }); network.configure({ onUnhandledFrame: \"bypass\" }); network.enable();",
+    "count": 1,
+    "messages": [
+      "onUnhandledFrame: \"error\""
+    ]
+  },
+  {
+    "code": "import { defineNetwork } from \"msw/experimental\";\nconst network = defineNetwork({ onUnhandledFrame: \"error\" }); network.configure({ onUnhandledFrame: \"bypass\" }); network.enable();",
+    "count": 1,
+    "messages": [
+      "onUnhandledFrame: \"error\""
+    ]
+  },
+  {
+    "code": "import { defineNetwork } from \"msw/experimental\";\nconst network = defineNetwork({ onUnhandledFrame: \"error\" }); network.configure(options); network.enable();",
+    "count": 1,
+    "messages": [
+      "onUnhandledFrame: \"error\""
+    ]
+  },
+  {
+    "code": "import { defineNetwork } from \"msw/experimental\";\nconst network = defineNetwork(options); network.enable();",
+    "count": 1,
+    "messages": [
+      "onUnhandledFrame: \"error\""
+    ]
+  },
+  {
+    "code": "import { defineNetwork } from \"msw/experimental\";\ndefineNetwork({ handlers: [] }).enable();",
+    "count": 1,
+    "messages": [
+      "onUnhandledFrame: \"error\""
+    ]
+  },
+  {
+    "code": "import { defineNetwork } from \"msw/experimental\";\nlet network; network = defineNetwork({ handlers: [] }); network.enable();",
+    "count": 1,
+    "messages": [
+      "onUnhandledFrame: \"error\""
+    ]
+  },
+  {
+    "code": "import { defineNetwork as define } from \"msw/experimental\";\nconst network = define(); network.enable();",
+    "count": 1,
+    "messages": [
+      "onUnhandledFrame: \"error\""
+    ]
+  },
+  {
+    "code": "import * as msw from \"msw/experimental\";\nconst network = msw.defineNetwork(); network.enable();",
+    "count": 1,
+    "messages": [
+      "onUnhandledFrame: \"error\""
+    ]
+  },
+  {
+    "code": "import { defineNetwork } from \"msw/experimental\";\nconst network = defineNetwork({ onUnhandledRequest: \"error\" }); network.enable();",
+    "count": 1,
+    "messages": [
+      "onUnhandledFrame: \"error\""
+    ]
+  },
+  {
+    "code": "import { defineNetwork } from \"msw/experimental\";\nconst network = defineNetwork({ onUnhandledFrame: \"error\" }); network[\"configure\"]({ onUnhandledFrame: \"warn\" }); network.enable();",
+    "count": 1,
+    "messages": [
+      "onUnhandledFrame: \"error\""
+    ]
+  },
+  {
+    "code": "import { defineNetwork } from \"msw/experimental\";\nconst network = defineNetwork({ handlers: [], onUnhandledFrame: \"error\" }); network.enable();",
+    "count": 0
+  },
+  {
+    "code": "import { defineNetwork } from \"msw/experimental\";\nconst network = defineNetwork({ handlers: [] }); network.configure({ onUnhandledFrame: \"error\" }); network.enable();",
+    "count": 0
+  },
+  {
+    "code": "import { defineNetwork } from \"msw/experimental\";\nconst network = defineNetwork({ onUnhandledFrame: ({ defaults }) => { defaults.error(); } }); network.enable();",
+    "count": 0
+  },
+  {
+    "code": "import { defineNetwork } from \"msw/experimental\";\ndefineNetwork({ onUnhandledFrame: \"error\" }).enable();",
+    "count": 0
+  },
+  {
+    "code": "import { defineNetwork } from \"msw/experimental\";\nconst network = defineNetwork({ onUnhandledFrame: \"error\" }); network.configure({ handlers: [] }); network.enable();",
+    "count": 0
+  },
+  {
+    "code": "import { defineNetwork } from \"msw/experimental\";\nexport const network = defineNetwork();",
+    "count": 0
+  },
+  {
+    "code": "const network = defineNetwork(); network.enable();",
+    "count": 0
+  },
+  {
+    "code": "import { defineNetwork } from \"msw/experimental\";\nconst network = defineNetwork({ onUnhandledFrame: \"error\", onUnhandledRequest: \"warn\" }); network.enable();",
+    "count": 0
+  },
+  {
+    "code": "import { defineNetwork } from \"msw/experimental\";\nconst network = defineNetwork({ onUnhandledFrame: \"error\" }); network.configure({ onUnhandledRequest: \"bypass\" }); network.enable();",
+    "count": 0
+  },
+  {
+    "code": "import { defineNetwork } from \"msw/experimental\";\nconst network = defineNetwork({ onUnhandledFrame: \"error\" }); network.configure(); network.enable();",
+    "count": 0
+  },
+  {
+    "code": "import * as msw from \"msw/node\";\nmsw.setupServer().listen();",
+    "count": 1,
+    "messages": []
+  },
+  {
+    "code": "import * as msw from \"msw/node\";\nconst network = msw.setupServer(); network.listen({ onUnhandledRequest: \"bypass\" });",
+    "count": 1,
+    "messages": []
+  },
+  {
+    "code": "import * as msw from \"msw/node\";\nlet network; network = msw.setupServer(); network.listen();",
+    "count": 1,
+    "messages": []
+  },
+  {
+    "code": "import * as msw from \"msw/node\";\nmsw[\"setupServer\"]().listen({ onUnhandledFrame: \"warn\" });",
+    "count": 1,
+    "messages": []
+  },
+  {
+    "code": "import * as msw from \"msw/node\";\nconst network = msw.setupServer(); export function start() { network.listen(); }",
+    "count": 1,
+    "messages": []
+  },
+  {
+    "code": "import * as msw from \"msw/browser\";\nawait msw.setupWorker().start();",
+    "count": 1,
+    "messages": []
+  },
+  {
+    "code": "import * as msw from \"msw/browser\";\nconst network = msw.setupWorker(); await network.start({ onUnhandledRequest: \"bypass\" });",
+    "count": 1,
+    "messages": []
+  },
+  {
+    "code": "import * as msw from \"msw/browser\";\nawait msw[\"setupWorker\"]().start({ onUnhandledFrame: \"warn\" });",
+    "count": 1,
+    "messages": []
+  },
+  {
+    "code": "import * as msw from \"msw/node\";\nmsw.setupServer().listen({ onUnhandledRequest: \"error\" });",
+    "count": 0
+  },
+  {
+    "code": "import * as msw from \"msw/node\";\nmsw[\"setupServer\"]().listen({ onUnhandledFrame: \"error\" });",
+    "count": 0
+  },
+  {
+    "code": "import * as msw from \"msw/browser\";\nawait msw.setupWorker().start({ onUnhandledRequest: \"error\" });",
+    "count": 0
+  },
+  {
+    "code": "import * as msw from \"msw/browser\";\nawait msw[\"setupWorker\"]().start({ onUnhandledFrame: \"error\" });",
+    "count": 0
+  },
+  {
+    "code": "import * as msw from \"msw/node\";\nexport function start(msw) { msw.setupServer().listen(); }",
+    "count": 0
+  },
+  {
+    "code": "import * as msw from \"msw/node\";\n{ const msw = helper; msw.setupServer().listen(); }",
+    "count": 0
+  },
+  {
+    "code": "import * as msw from \"./test-helper\";\nmsw.setupServer().listen();",
+    "count": 0
+  },
+  {
+    "code": "import * as msw from \"msw/node\";\nmsw[factory]().listen();",
+    "count": 0
+  }
+]

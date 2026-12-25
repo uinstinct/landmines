@@ -42,3 +42,39 @@ in this port.
 Use Node 22.18 or later, Biome 2.6.12 or later, and Bun. Install dependencies
 with `bun install`. Run `bun run test` to build the package and exercise
 settings through the CLI, and `bun run typecheck` to check types.
+
+## Correctness rules in Biome
+
+Check includes all six correctness rules in the `correctness` and
+`recommended` presets. To run one of these Native Rules in Biome directly or
+in your editor, list its file under `plugins` in your Biome config. For example,
+a root config can use:
+
+```json
+{
+  "plugins": ["./node_modules/biome-plugin-landmines/dist/native/noSilentCatch.js"]
+}
+```
+
+Use the camelCase name for the other plugin filenames and for suppressions,
+such as `// biome-ignore lint/plugin/noSilentCatch: the runtime owns the promise`.
+Plain Biome runs the configured Native Rules only. With a local installation,
+these plugins look for rule overrides in the `landmines.config.js` above
+the outermost `node_modules` in their installed path. Check uses the root and
+validated settings it has already resolved.
+
+### Differences from Baseline 0.5.0
+
+| Upstream rule | Biome rule |
+| --- | --- |
+| `no-conditional-expect` | `noConditionalExpect` |
+| `no-project-max-workers` | `noProjectMaxWorkers` |
+| `no-self-container-query` | `noSelfContainerQuery` |
+| `no-silent-catch` | `noSilentCatch` |
+| `no-stale-render-assertion` | `noStaleRenderAssertion` |
+| `strict-msw` | `strictMsw` |
+
+Stale allowances point to `landmines.config.js` and use the camelCase rule
+name. Biome supplies diagnostic locations and syntax errors. In particular,
+use a JSX-capable extension for JSX fixtures. Check matches Baseline verdicts
+and counts across the ported correctness cases.

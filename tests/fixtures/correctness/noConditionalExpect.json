@@ -1,0 +1,254 @@
+[
+  {
+    "code": "import {test, expect} from 'bun:test'; test('x', () => { if (ready) expect(value).toBe(1); });",
+    "file": "fixture.test.ts",
+    "count": 1,
+    "messages": [
+      "An expect inside a branch of a fake"
+    ]
+  },
+  {
+    "code": "test('x', () => { const fake = () => { if (ready) expect(value).not.toBe(0); }; });",
+    "file": "fixture.test.ts",
+    "count": 1,
+    "messages": [
+      "An expect inside a branch of a fake"
+    ]
+  },
+  {
+    "code": "test('x', () => { const fake = function() { switch(kind) { case 1: expect(value).resolves.toBe(1); } }; });",
+    "file": "fixture.test.ts",
+    "count": 1,
+    "messages": [
+      "An expect inside a branch of a fake"
+    ]
+  },
+  {
+    "code": "test('x', () => { const fake = { run() { ready ? expect.soft(value).toBe(1) : work(); } }; });",
+    "file": "fixture.test.ts",
+    "count": 1,
+    "messages": [
+      "An expect inside a branch of a fake"
+    ]
+  },
+  {
+    "code": "it('x', () => { ready && expect.element(el).toBeVisible(); });",
+    "file": "fixture.test.ts",
+    "count": 1,
+    "messages": [
+      "An expect inside a branch of a fake"
+    ]
+  },
+  {
+    "code": "it('x', () => { ready || expect.poll(() => value).toBe(1); });",
+    "file": "fixture.test.ts",
+    "count": 1,
+    "messages": [
+      "An expect inside a branch of a fake"
+    ]
+  },
+  {
+    "code": "it('x', () => { ready ?? expect(value).toBe(1); });",
+    "file": "fixture.test.ts",
+    "count": 1,
+    "messages": [
+      "An expect inside a branch of a fake"
+    ]
+  },
+  {
+    "code": "test('x', () => { try { work(); } catch { expect(value).toBe(1); } });",
+    "file": "fixture.test.ts",
+    "count": 1,
+    "messages": [
+      "An expect inside a branch of a fake"
+    ]
+  },
+  {
+    "code": "test.for([true])('x', flag => { function fake() { if (flag) expect(value).toBe(1); } });",
+    "file": "fixture.test.ts",
+    "count": 1,
+    "messages": [
+      "An expect inside a branch of a fake"
+    ]
+  },
+  {
+    "code": "test('x', () => { if (ready) { const fake = () => expect(value).toBe(1); } });",
+    "file": "fixture.test.ts",
+    "count": 1,
+    "messages": [
+      "An expect inside a branch of a fake"
+    ]
+  },
+  {
+    "code": "it('rejects', () => op().catch((e) => expect(e.message).toBe('x')));",
+    "file": "fixture.test.ts",
+    "count": 1,
+    "messages": [
+      "An expect inside a branch of a fake"
+    ]
+  },
+  {
+    "code": "it('rejects', async () => { await op().catch(function (e) { expect(e).toBeDefined(); }); });",
+    "file": "fixture.test.ts",
+    "count": 1,
+    "messages": [
+      "An expect inside a branch of a fake"
+    ]
+  },
+  {
+    "code": "it('rejects', () => op().then(work, (e) => expect(e.message).toBe('x')));",
+    "file": "fixture.test.ts",
+    "count": 1,
+    "messages": [
+      "An expect inside a branch of a fake"
+    ]
+  },
+  {
+    "code": "test('x', () => { if (!ready) return; expect(result).toBe(1); });",
+    "file": "fixture.test.ts",
+    "count": 1,
+    "messages": [
+      "An expect inside a branch of a fake"
+    ]
+  },
+  {
+    "code": "test('x', () => { if (!ready) { return; } expect(result).toBe(1); });",
+    "file": "fixture.test.ts",
+    "count": 1,
+    "messages": [
+      "An expect inside a branch of a fake"
+    ]
+  },
+  {
+    "code": "test('x', () => { if (ready) work(); else return; expect(result).toBe(1); });",
+    "file": "fixture.test.ts",
+    "count": 1,
+    "messages": [
+      "An expect inside a branch of a fake"
+    ]
+  },
+  {
+    "code": "test('x', () => { const fake = () => { if (!ready) return; expect(value).toBe(1); }; });",
+    "file": "fixture.test.ts",
+    "count": 1,
+    "messages": [
+      "An expect inside a branch of a fake"
+    ]
+  },
+  {
+    "code": "test('x', () => { expect(value).toBe(1); });",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "function helper() { if (ready) expect(value).toBe(1); } test('x', helper);",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "const helper = () => { if (ready) expect(value).toBe(1); }; test('x', () => helper());",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "if (ready) test('x', () => { expect(value).toBe(1); });",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "describe('x', () => { if (ready) expect(value).toBe(1); });",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "test('x', () => { if (ready) expect.assertions(1); expect(value).toBe(1); });",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "test('x', () => { expect(value).toBe(ready ? 1 : 2); });",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "test('x', () => { if (expect(value).toBe(1)) work(); });",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "test('x', () => { expect(value).toBe(1) && work(); });",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "test('x', () => { try { expect(value).toBe(1); } catch { work(); } });",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "test('x', async () => { await expect(op()).rejects.toThrow('x'); });",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "test('x', () => op().then((value) => expect(value).toBe(1)));",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "test('x', () => op().catch(handle).finally(() => expect(value).toBe(1)));",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "test('x', () => { const fake = () => { if (done) return; work(); }; expect(value).toBe(1); });",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "test('x', () => { for (const item of items) { if (!item) continue; } expect(value).toBe(1); });",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "test('x', () => { if (!ready) throw new Error('not ready'); expect(value).toBe(1); });",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "test('x', () => { expect(value).toBe(1); if (done) return; });",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "test('x', () => { if (ready) expect(value).toBe(1); });",
+    "file": "fixture.test.ts",
+    "allow": {
+      "fixture.test.ts": 1
+    },
+    "count": 0
+  },
+  {
+    "code": "test('x', () => { if (ready) expect(value).toBe(1); });test('x', () => { if (ready) expect(value).toBe(1); });",
+    "file": "fixture.test.ts",
+    "allow": {
+      "fixture.test.ts": 1
+    },
+    "count": 2,
+    "messages": [
+      "An expect inside a branch of a fake"
+    ]
+  },
+  {
+    "code": "test('x', () => { expect(value).toBe(1); });",
+    "file": "fixture.test.ts",
+    "allow": {
+      "fixture.test.ts": 1
+    },
+    "count": 1,
+    "messages": [
+      "This file now has 0"
+    ],
+    "stale": true
+  }
+]
