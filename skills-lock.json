@@ -28,13 +28,6 @@
       "source": "mattpocock/skills",
       "sourceType": "github"
     },
-    "grill-me": {
-      "commit": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
-      "computedHash": "ab1acb9fbd9eaee03da254abb8a8de228d1e7a07475fe959da4a5eefa34ea4b9",
-      "skillPath": "skills/productivity/grill-me/SKILL.md",
-      "source": "mattpocock/skills",
-      "sourceType": "github"
-    },
     "grill-with-docs": {
       "commit": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
       "computedHash": "02e258f41d210f9b2e7cce9faf62b3c59e8fcebe5d2736369c3cd07d471324f8",
