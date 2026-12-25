@@ -1,3 +1,4 @@
+import { runProjectRules } from "./project/runner.js";
 import { runBiome } from "./biome.js";
 import type { ResolvedSettings } from "./settings.js";
 import type { Severity } from "./registry.js";
@@ -25,7 +26,8 @@ export interface CheckReport {
 }
 
 export async function runCheck(options: CheckOptions): Promise<CheckReport> {
-  const { findings } = await runBiome(options);
+  const biome = await runBiome(options);
+  const findings = [...biome.findings, ...await runProjectRules(options, biome.files, biome.findings)];
   const unique = [...new Map(findings.map((finding) => [JSON.stringify(finding), finding])).values()];
   unique.sort((a, b) =>
     a.file.localeCompare(b.file) ||
