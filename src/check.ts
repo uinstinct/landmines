@@ -1,3 +1,4 @@
+import { runBiome } from "./biome.js";
 import type { ResolvedSettings } from "./settings.js";
 import type { Severity } from "./registry.js";
 
@@ -23,6 +24,16 @@ export interface CheckReport {
   findings: Finding[];
 }
 
-export async function runCheck(_options: CheckOptions): Promise<CheckReport> {
-  return { summary: { errors: 0, warnings: 0 }, findings: [] };
+export async function runCheck(options: CheckOptions): Promise<CheckReport> {
+  const { findings } = await runBiome(options);
+  const unique = [...new Map(findings.map((finding) => [JSON.stringify(finding), finding])).values()];
+  unique.sort((a, b) =>
+    a.file.localeCompare(b.file) ||
+    (a.line ?? 0) - (b.line ?? 0) ||
+    (a.column ?? 0) - (b.column ?? 0) ||
+    a.rule.localeCompare(b.rule) ||
+    a.message.localeCompare(b.message)
+  );
+  const errors = unique.filter(({ severity }) => severity === "error").length;
+  return { summary: { errors, warnings: unique.length - errors }, findings: unique };
 }

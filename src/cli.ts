@@ -1,9 +1,11 @@
 #!/usr/bin/env node
+import { requireSupportedNode } from "./biome.js";
 import { parseArgs } from "node:util";
 import { runCheck } from "./check.js";
 import { findProjectRoot, loadSettings } from "./load-settings.js";
 
 async function main() {
+  requireSupportedNode();
   const [command, ...args] = process.argv.slice(2);
   if (command !== "check") throw new Error("Usage: landmines check [paths] [--json] [--fix]");
 

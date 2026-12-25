@@ -18,13 +18,15 @@ async function exists(path: string): Promise<boolean> {
 export async function findProjectRoot(cwd: string): Promise<string> {
   const start = resolve(cwd);
   let settingsRoot: string | undefined;
+  let biomeRoot: string | undefined;
   let packageRoot: string | undefined;
 
   for (let dir = start; ; dir = dirname(dir)) {
     if (await exists(join(dir, ".git"))) return dir;
     if (await exists(join(dir, configName))) settingsRoot ??= dir;
+    if (await exists(join(dir, "biome.json")) || await exists(join(dir, "biome.jsonc"))) biomeRoot = dir;
     if (!packageRoot && await exists(join(dir, "package.json"))) packageRoot = dir;
-    if (dir === dirname(dir)) return settingsRoot ?? packageRoot ?? start;
+    if (dir === dirname(dir)) return settingsRoot ?? biomeRoot ?? packageRoot ?? start;
   }
 }
 
