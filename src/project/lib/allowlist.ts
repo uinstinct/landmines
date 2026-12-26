@@ -30,6 +30,10 @@ function allowance(context: Context) {
   );
 }
 
+export function allowedCount(context: Context) {
+  return allowance(context)?.[1] ?? 0;
+}
+
 export function reportAllowed(
   context: Context,
   program: ESTree.Program,

@@ -29,6 +29,11 @@ export interface ProjectRule {
   create(context: Context): Visitor;
 }
 
+export interface ManifestRule {
+  meta: ProjectRule["meta"];
+  inspect(context: Pick<Context, "cwd" | "options" | "report">, path: string): void;
+}
+
 export function defineRule(rule: ProjectRule): ProjectRule {
   return rule;
 }

@@ -10,9 +10,11 @@ export function checkRule(
   options: Record<string, unknown> = {},
   paths = Object.keys(files).filter((file) => /\.[jt]sx?$/u.test(file)),
 ): Finding[] {
+  const manifest = files["package.json"];
+  const module = !manifest || JSON.parse(manifest).type === "module";
   const project = fixture({
     ...files,
-    "landmines.config.js": `export default { presets: [], rules: { ${rule}: ["error", ${JSON.stringify(options)}] } }`,
+    "landmines.config.js": `${module ? "export default" : "module.exports ="} { presets: [], rules: { ${rule}: ["error", ${JSON.stringify(options)}] } }`,
   });
   try {
     const result = project.check({ args: ["--json", ...paths] });

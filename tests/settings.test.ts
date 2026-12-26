@@ -62,7 +62,6 @@ test.each([
   ['{ presets: ["unknown"] }', /presets\[0\]/],
   ['{ presets: "all" }', /presets/],
   ['{ rules: { ["__proto__"]: "off" } }', /Unknown rule "__proto__"/],
-  ['{ rules: { declaredTestInputs: "off" } }', /declaredTestInputs.*unavailable in 0\.1\.0/],
   ['{ rules: { noSilentCatch: "warning" } }', /noSilentCatch.*"warn"/],
   ['{ rules: { maxFileLines: ["warn", { max: 0 }] } }', /maxFileLines[\s\S]*max/],
   ['{ rules: { noSilentCatch: ["error", { allow: { "test.ts": -1 } }] } }', /noSilentCatch[\s\S]*allow/],
