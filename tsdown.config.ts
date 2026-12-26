@@ -17,4 +17,13 @@ export default defineConfig([
     outExtensions: () => ({ js: ".js" }),
     dts: false,
   },
+  {
+    entry: ["src/native-style-restriction/*.ts", "!src/native-style-restriction/support.ts"],
+    outDir: "dist/native/style-restriction",
+    format: "esm",
+    platform: "neutral",
+    deps: { neverBundle: ["@biomejs/runtime/plugin"] },
+    outExtensions: () => ({ js: ".js" }),
+    dts: false,
+  },
 ]);

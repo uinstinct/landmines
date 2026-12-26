@@ -5,6 +5,7 @@ import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse as parseJsonc } from "jsonc-parser";
 import { z } from "zod";
+import { applyPaddingEdits } from "./padding-edits.js";
 import type { CheckOptions, Finding } from "./check.js";
 import { correctnessPlugins } from "./native/correctness-plugins.js";
 import { type RuleName, ruleRegistry } from "./registry.js";
@@ -13,6 +14,15 @@ import { type RuleName, ruleRegistry } from "./registry.js";
 const nativePlugins: Partial<Record<RuleName, URL>> = {
   ...correctnessPlugins,
 };
+
+const configurableNativePlugins = {
+  maxFileLines: new URL("./native/style-restriction/maxFileLines.js", import.meta.url),
+  noInlineHexEncoding: new URL("./native/style-restriction/noInlineHexEncoding.js", import.meta.url),
+  noExplicitReturnTypes: new URL("./native/style-restriction/noExplicitReturnTypes.js", import.meta.url),
+  noComments: new URL("./native/style-restriction/noComments.js", import.meta.url),
+  paddingBetweenStatements: new URL("./native/style-restriction/paddingBetweenStatements.js", import.meta.url),
+  testFileNames: new URL("./native/style-restriction/testFileNames.js", import.meta.url),
+} satisfies Partial<Record<RuleName, URL>>;
 
 function atLeast(version: string, minimum: readonly number[]): boolean {
   const match = /^(\d+)\.(\d+)\.(\d+)(-[\w.-]+)?(?:\+[\w.-]+)?$/.exec(version);
@@ -305,6 +315,21 @@ function* pathBatches(paths: string[]): Generator<string[]> {
   if (batch.length) yield batch;
 }
 
+async function testFilePackageRoots(root: string, files: string[]) {
+  const candidates = new Set<string>();
+  for (const file of files) {
+    if (!/(?:^|\/)(?:tests|__tests__)\//u.test(projectRelative(root, file))) continue;
+    for (let directory = dirname(file); directory !== root; directory = dirname(directory)) {
+      candidates.add(directory);
+    }
+  }
+  const packages: string[] = [];
+  for (const directory of candidates) {
+    if (await exists(join(directory, "package.json"))) packages.push(projectRelative(root, directory));
+  }
+  return packages.sort((left, right) => right.length - left.length);
+}
+
 export async function runBiome(options: CheckOptions): Promise<BiomeCheck> {
   const { root, cwd } = options;
   const binary = await findBiome(root);
@@ -354,10 +379,10 @@ export async function runBiome(options: CheckOptions): Promise<BiomeCheck> {
     const writeMirror = async (scope: BiomeScope, plugins: string[]) => {
       await writeFile(mirror, JSON.stringify(await mirrorConfig(scope.config, scope.cwd, root, plugins)));
     };
-    const lint = async (scope: BiomeScope, paths: string[], write = false) => {
+    const lint = async (scope: BiomeScope, paths: string[]) => {
       const outcome = await biomeCommand(binary, scope.cwd, [
         ...lintArgs, "--reporter=json", "--max-diagnostics=none", `--config-path=${relative(scope.cwd, mirror)}`,
-        ...(write ? ["--write"] : []), ...lintPaths(scope.cwd, paths),
+        ...lintPaths(scope.cwd, paths),
       ]);
       return readLintReport(outcome, scope.cwd, options, enabled);
     };
@@ -377,12 +402,35 @@ export async function runBiome(options: CheckOptions): Promise<BiomeCheck> {
       for (const batch of pathBatches(scope.paths)) {
         selected.push(...await processedFiles(binary, scope.cwd, mirror, batch));
       }
-      const oversized = new Set<string>();
-      if (options.fix && enabled.has("paddingBetweenStatements")) {
-        await writeMirror(scope, [fileURLToPath(nativePlugins.paddingBetweenStatements!)]);
-        for (const batch of pathBatches(scope.paths)) await lint(scope, batch, true);
+      const scopePlugins = [...plugins];
+      let paddingPlugin: string | undefined;
+      for (const [name, entry] of Object.entries(configurableNativePlugins) as [RuleName, URL][]) {
+        const setting = options.settings.rules[name];
+        if (!setting) continue;
+        const packageRoots = name === "testFileNames" ? await testFilePackageRoots(root, selected) : undefined;
+        const wrapper = join(temporary, `${name}.mjs`);
+        const writePlugin = (path: string, paddingEdits = false) => writeFile(path, [
+          `import { configure } from ${JSON.stringify(fileURLToPath(entry).replaceAll("\\", "/"))};`,
+          `export const ${name} = configure(${JSON.stringify({ ...setting, root, cwd: scope.cwd, packageRoots, paddingEdits })});`,
+        ].join("\n"));
+        await writePlugin(wrapper);
+        enabled.add(name);
+        scopePlugins.push(wrapper);
+        if (name === "paddingBetweenStatements" && options.fix) {
+          paddingPlugin = join(temporary, "padding", "paddingBetweenStatements.mjs");
+          await mkdir(dirname(paddingPlugin), { recursive: true });
+          await writePlugin(paddingPlugin, true);
+        }
       }
-      await writeMirror(scope, plugins);
+      const oversized = new Set<string>();
+      if (options.fix && paddingPlugin) {
+        await writeMirror(scope, [paddingPlugin]);
+        for (const batch of pathBatches(scope.paths)) {
+          const { findings } = await lint(scope, batch);
+          await applyPaddingEdits(root, findings);
+        }
+      }
+      await writeMirror(scope, scopePlugins);
       for (const batch of pathBatches(scope.paths)) {
         const report = await lint(scope, batch);
         result.findings.push(...report.findings);
