@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 613" role="img" aria-label="Terminal: biome lint passes, then landmines check reports five errors in the same files">
+<rect width="960" height="613" rx="12" fill="#14171c"/>
+<g fill="#3a434f"><circle cx="26" cy="24" r="6"/><circle cx="46" cy="24" r="6"/><circle cx="66" cy="24" r="6"/></g>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="15.5" xml:space="preserve">
+<text x="26" y="66"><tspan fill="#7d8794">$ </tspan><tspan fill="#f0f3f6">biome lint</tspan></text>
+<text x="26" y="89"><tspan fill="#a9b4c0">Checked 5 files in 4ms. No fixes applied.</tspan></text>
+<text x="26" y="135"><tspan fill="#7d8794">$ </tspan><tspan fill="#f0f3f6">landmines check</tspan></text>
+<text x="26" y="158"><tspan fill="#6cb6ff">src/checkout.test.ts:4:1</tspan><tspan fill="#ff7b72">  error</tspan><tspan fill="#ffb454">  noTestDoubles</tspan></text>
+<text x="44" y="181"><tspan fill="#a9b4c0">Do not replace test dependency behavior. Use the real implementation and MSW for network</tspan></text>
+<text x="44" y="204"><tspan fill="#a9b4c0">responses; spies must only observe.</tspan></text>
+<text x="26" y="227"><tspan fill="#6cb6ff">src/checkout.test.ts:6:28</tspan><tspan fill="#ff7b72">  error</tspan><tspan fill="#ffb454">  noFlakeMasking</tspan></text>
+<text x="44" y="250"><tspan fill="#a9b4c0">Do not retry tests. A test that passes on rerun is a flake: wait on the event it depends on</tspan></text>
+<text x="44" y="273"><tspan fill="#a9b4c0">and file the failure under the flaky-test tracker.</tspan></text>
+<text x="26" y="296"><tspan fill="#6cb6ff">src/checkout.test.ts:8:3</tspan><tspan fill="#ff7b72">  error</tspan><tspan fill="#ffb454">  noFixedSleep</tspan></text>
+<text x="44" y="319"><tspan fill="#a9b4c0">Replace this fixed sleep with a signal: await the operation itself or a promise its handler</tspan></text>
+<text x="44" y="342"><tspan fill="#a9b4c0">resolves. To move time, use fake timers (vi.useFakeTimers() or jest.useFakeTimers()) and</tspan></text>
+<text x="44" y="365"><tspan fill="#a9b4c0">advance them. A sleep guesses how long real work takes and fails under CPU load.</tspan></text>
+<text x="26" y="388"><tspan fill="#6cb6ff">src/checkout.test.ts:11:5</tspan><tspan fill="#ff7b72">  error</tspan><tspan fill="#ffb454">  noConditionalExpect</tspan></text>
+<text x="44" y="411"><tspan fill="#a9b4c0">An expect inside a branch of a fake passes silently when the branch never runs; record what</tspan></text>
+<text x="44" y="434"><tspan fill="#a9b4c0">the fake received and assert in the test body with expect.assertions(n).</tspan></text>
+<text x="26" y="457"><tspan fill="#6cb6ff">src/checkout.ts:8:3</tspan><tspan fill="#ff7b72">  error</tspan><tspan fill="#ffb454">  noSilentCatch</tspan></text>
+<text x="44" y="480"><tspan fill="#a9b4c0">Discarded promise with an empty rejection handler: the failure disappears. Await it, or</tspan></text>
+<text x="44" y="503"><tspan fill="#a9b4c0">record the error in the handler (and hand the promise to waitUntil where the runtime offers</tspan></text>
+<text x="44" y="526"><tspan fill="#a9b4c0">one).</tspan></text>
+<text x="26" y="572"><tspan fill="#ff7b72">5 errors, 0 warnings</tspan></text>
+</g>
+</svg>
