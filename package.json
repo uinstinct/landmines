@@ -1,6 +1,6 @@
 {
   "name": "biome-plugin-landmines",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Landmines lint rules for Biome projects",
   "license": "MIT",
   "repository": {

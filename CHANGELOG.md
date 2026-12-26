@@ -1,5 +1,14 @@
 # biome-plugin-landmines
 
+## 0.2.1
+
+### Patch Changes
+
+- Name the package in the README's `npm exec` commands and refuse downloads, so
+  they cannot run the unrelated `landmines` npm package when this plugin is not
+  installed. If you copied the old command into `AGENTS.md`, replace it with
+  `npm exec --no --package=biome-plugin-landmines -- landmines check --json`.
+
 ## 0.2.0
 
 ### Minor Changes

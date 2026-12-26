@@ -33,7 +33,7 @@ import { test } from "vitest";
 test("waits", async () => { await new Promise(resolve => setTimeout(resolve, 100)); });
 `);
   writeFileSync(join(root, "sample.js"), `Promise.reject(new Error("failure")).catch(() => {});\n`);
-  const report = JSON.parse(run(npm, ["exec", "--offline", "--", "landmines", "check", "--json"], root, 1));
+  const report = JSON.parse(run(npm, ["exec", "--no", "--package=biome-plugin-landmines", "--", "landmines", "check", "--json"], root, 1));
   assert.deepEqual(
     report.findings.map(({ rule, severity, file }) => [rule, severity, file]).sort(),
     [
@@ -46,7 +46,7 @@ test("waits", async () => { await new Promise(resolve => setTimeout(resolve, 100
   for (const statement of ["export default", "module.exports ="]) {
     writeFileSync(join(root, "landmines.config.js"),
       `${statement} { rules: { noSilentCatch: "warn", noFixedSleep: "off" } };\n`);
-    const configured = JSON.parse(run(npm, ["exec", "--offline", "--", "landmines", "check", "--json"], root));
+    const configured = JSON.parse(run(npm, ["exec", "--no", "--package=biome-plugin-landmines", "--", "landmines", "check", "--json"], root));
     assert.deepEqual(configured.findings.map(({ rule, severity }) => [rule, severity]), [["noSilentCatch", "warn"]]);
   }
   console.log(`Packed CLI passed with Biome ${lock.packages["node_modules/@biomejs/biome"].version} and no Oxlint dependency.`);
