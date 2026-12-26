@@ -12,8 +12,11 @@ Keep your existing Biome installation if it meets that requirement.
 
 ```sh
 npm install -D biome-plugin-landmines
-npm exec -- landmines check --json
+npm exec --no --package=biome-plugin-landmines -- landmines check --json
 ```
+
+Keep `--no` and `--package`. An unrelated npm package is named `landmines`, and
+without these flags npm can run it when this plugin is not installed.
 
 If the project needs Biome, also install it with
 `npm install -D @biomejs/biome@^2.6.12`.
@@ -31,10 +34,11 @@ Add Landmines to the existing lint command. A project that already runs
 
 Add the following instructions to your project's `AGENTS.md`.
 
-> Run `npm exec -- landmines check --json` from the repository root before
-> finishing a change. Use each finding's file, rule and message to fix its
-> cause. If Check exits 2, resolve the setup error printed to stderr and
-> rerun. Run `npm run lint` for the project's full lint checks.
+> Run `npm exec --no --package=biome-plugin-landmines -- landmines check --json`
+> from the repository root before finishing a change. Use each finding's file,
+> rule and message to fix its cause. If Check exits 2, resolve the setup error
+> printed to stderr and rerun. Run `npm run lint` for the project's full lint
+> checks.
 
 In CI, run the same lint script after installing dependencies from your
 lockfile.
