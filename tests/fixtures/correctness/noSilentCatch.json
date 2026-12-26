@@ -1,0 +1,217 @@
+[
+  {
+    "code": "flush().catch(() => {});",
+    "file": "src/task.js",
+    "count": 1
+  },
+  {
+    "code": "flush().catch(() => undefined);",
+    "file": "src/task.js",
+    "count": 1
+  },
+  {
+    "code": "flush().catch(() => null);",
+    "file": "src/task.js",
+    "count": 1
+  },
+  {
+    "code": "flush().catch(() => void 0);",
+    "file": "src/task.js",
+    "count": 1
+  },
+  {
+    "code": "flush().catch((_error) => {});",
+    "file": "src/task.js",
+    "count": 1
+  },
+  {
+    "code": "flush().catch(async () => {});",
+    "file": "src/task.js",
+    "count": 1
+  },
+  {
+    "code": "flush().catch(function () {});",
+    "file": "src/task.js",
+    "count": 1
+  },
+  {
+    "code": "void p.catch(() => { return undefined; });",
+    "file": "src/task.js",
+    "count": 1
+  },
+  {
+    "code": "void p.catch(() => { return; });",
+    "file": "src/task.js",
+    "count": 1
+  },
+  {
+    "code": "p.catch(function () { return null; });",
+    "file": "src/task.js",
+    "count": 1
+  },
+  {
+    "code": "flush().then(done, () => { return void 0; });",
+    "file": "src/task.js",
+    "count": 1
+  },
+  {
+    "code": "void reader.cancel().catch(() => undefined);",
+    "file": "src/task.js",
+    "count": 1
+  },
+  {
+    "code": "void body?.cancel().catch(() => undefined);",
+    "file": "src/task.js",
+    "count": 1
+  },
+  {
+    "code": "document.fonts.ready.then(measure).catch(() => {});",
+    "file": "src/task.js",
+    "count": 1
+  },
+  {
+    "code": "flush().catch(() => {}).finally(done);",
+    "file": "src/task.js",
+    "count": 1
+  },
+  {
+    "code": "flush().then(done, () => {});",
+    "file": "src/task.js",
+    "count": 1
+  },
+  {
+    "code": "flush()[\"catch\"](() => {});",
+    "file": "src/task.js",
+    "count": 1
+  },
+  {
+    "code": "flush()[\"then\"](done, () => {});",
+    "file": "src/task.js",
+    "count": 1
+  },
+  {
+    "code": "flush().catch(() => {})[\"finally\"](done);",
+    "file": "src/task.js",
+    "count": 1
+  },
+  {
+    "code": "function hide() { this.flush().catch(() => {}); }",
+    "file": "src/task.js",
+    "count": 1
+  },
+  {
+    "code": "const body = await response.json().catch(() => null);",
+    "file": "src/task.js",
+    "count": 0
+  },
+  {
+    "code": "await bucket.delete(key).catch(() => undefined);",
+    "file": "src/task.js",
+    "count": 0
+  },
+  {
+    "code": "const pending = flush().catch(() => undefined);",
+    "file": "src/task.js",
+    "count": 0
+  },
+  {
+    "code": "function settle() { return flush().catch(() => {}); }",
+    "file": "src/task.js",
+    "count": 0
+  },
+  {
+    "code": "ctx.waitUntil(flush().catch(() => {}));",
+    "file": "src/task.js",
+    "count": 0
+  },
+  {
+    "code": "const settled = Promise.all([a.catch(() => null), b]);",
+    "file": "src/task.js",
+    "count": 0
+  },
+  {
+    "code": "flush().catch((error) => log.warn('flush failed', { error }));",
+    "file": "src/task.js",
+    "count": 0
+  },
+  {
+    "code": "flush().catch(() => false);",
+    "file": "src/task.js",
+    "count": 0
+  },
+  {
+    "code": "void p.catch(() => { return false; });",
+    "file": "src/task.js",
+    "count": 0
+  },
+  {
+    "code": "void p.catch((error) => { report(error); return undefined; });",
+    "file": "src/task.js",
+    "count": 0
+  },
+  {
+    "code": "flush().then(done);",
+    "file": "src/task.js",
+    "count": 0
+  },
+  {
+    "code": "await flush()[\"catch\"](() => {});",
+    "file": "src/task.js",
+    "count": 0
+  },
+  {
+    "code": "fireAndForget(flush());",
+    "file": "src/task.js",
+    "count": 0
+  },
+  {
+    "code": "const then = \"addEventListener\"; win[then](\"resize\", () => {});",
+    "file": "src/task.js",
+    "count": 0
+  },
+  {
+    "code": "pending.catch(() => undefined);",
+    "file": "src/race.test.js",
+    "count": 0
+  },
+  {
+    "code": "pending.catch(() => undefined);",
+    "file": "src/race.worker.test.js",
+    "count": 0
+  },
+  {
+    "code": "pending.catch(() => undefined);",
+    "file": "src/test/fixtures/health.js",
+    "count": 0
+  },
+  {
+    "code": "pending.catch(() => undefined);",
+    "file": "src/e2e/signout.js",
+    "count": 0
+  },
+  {
+    "code": "flush().catch(() => {}); flush().catch(() => {});",
+    "file": "src/legacy/flush.js",
+    "allow": {
+      "src/legacy/flush.js": 2
+    },
+    "count": 0
+  },
+  {
+    "code": "flush().catch(() => {}); flush().catch(() => {}); flush().catch(() => {});",
+    "file": "src/legacy/flush.js",
+    "allow": {
+      "src/legacy/flush.js": 2
+    },
+    "count": 3
+  },
+  {
+    "code": "flush().catch(() => {});",
+    "file": "src/legacy/flush.js",
+    "allow": {
+      "src/legacy/flush.js": 2
+    },
+    "count": 1,
+    "stale": true
+  }
+]

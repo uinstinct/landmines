@@ -1,0 +1,733 @@
+[
+  {
+    "code": "test(\"loads\", { retry: 2 }, async () => {});",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "it(\"loads\", { retry: 2 }, async () => {});",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "describe(\"loader\", { retry: 3 }, () => {});",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "test.concurrent(\"loads\", { retry: 1 }, async () => {});",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "test.each([1, 2])(\"loads %i\", { retry: 1 }, async () => {});",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "test.each`value\n${1}`(\"loads $value\", { retry: 1 }, async () => {});",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "it.concurrent.each`value\n${1}`(\"loads $value\", async () => {}, { retry: 2 });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "describe.each`value\n${1}`(\"loader $value\", { retry: 3 }, () => {});",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "test(\"loads\", async () => {}, { retry: 2 });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "vi.setConfig({ retry: 2 });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "export default defineConfig({ test: { retry: 2 } });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "export default defineConfig({ test: { retry: process.env.CI ? 2 : 0 } });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "export default defineConfig({ test: { projects: [{ test: { name: 'node', retry: 1 } }] } });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { defineConfig } from \"@playwright/test\";\nexport default defineConfig({ retries: 2 });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { defineConfig } from \"@playwright/test\";\nexport default defineConfig({ projects: [{ name: \"chromium\", retries: 3 }] });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { defineConfig } from \"@playwright/test\";\nimport baseConfig from \"./base.config\";\nexport default defineConfig(baseConfig, { retries: 2 });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { defineConfig } from \"@playwright/test\";\nimport baseConfig from \"./base.config\";\nexport default defineConfig(baseConfig, { retries: 0 }, { projects: [{ name: \"chromium\", retries: 3 }] });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { test } from \"@playwright/test\";\ntest.describe.configure({ retries: 2 });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { defineConfig } from \"@playwright/test\";\nexport default defineConfig({}, { retries: 0 }, { retries: 2 });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { defineConfig } from \"@playwright/test\";\nexport default defineConfig({ projects: [{ retries: 2 }] }, { retries: 0 });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { jest } from \"@jest/globals\";\njest.retryTimes(3);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "jest.retryTimes(1);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const options = { retry: 2 };\nit(\"case\", options, async () => {});",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { it as check } from \"vitest\";\ncheck(\"case\", { retry: 2 }, async () => {});",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { defineConfig as config } from \"@playwright/test\";\nexport default config({ retries: 2 });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import * as vitest from \"vitest\";\nvitest.it(\"case\", { retry: 2 }, async () => {});",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "test(\"loads\", async () => {}, 60_000);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "it(\"loads\", async () => {}, 30000);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "test(\"loads\", async () => {}, LONG_TIMEOUT);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "test(\"loads\", async () => {}, 2 * 60_000);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "test(\"loads\", { timeout: 60_000 }, async () => {});",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "test(\"loads\", async () => {}, { timeout: 60_000 });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "test.each([1])(\"loads %i\", async () => {}, 20_000);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "test.each`value\n${1}`(\"loads $value\", async () => {}, 20_000);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "it.each`value\n${1}`(\"loads $value\", { timeout: 20_000 }, async () => {});",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "describe.each`value\n${1}`(\"loader $value\", () => {}, { timeout: 20_000 });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "test.skipIf(ci)(\"loads\", async () => {}, 20_000);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "describe(\"loader\", { timeout: 60_000 }, () => {});",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { test } from \"bun:test\";\ntest(\"loads\", async () => {}, 60_000);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { test as base } from \"@playwright/test\";\nconst test = base.extend({});\ntest(\"loads\", async () => {}, 60_000);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { test } from \"./fixtures\";\ntest(\"loads\", async () => {}, 60_000);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "vi.setConfig({ testTimeout: 45_000 });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "vi.setConfig({ hookTimeout: 45_000 });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "export default defineConfig({ test: { testTimeout: 30_000, hookTimeout: 60_000 } });",
+    "file": "fixture.tsx",
+    "count": 2
+  },
+  {
+    "code": "export default defineConfig({ test: { testTimeout: 60000, hookTimeout: 60000 } });",
+    "file": "fixture.tsx",
+    "count": 2
+  },
+  {
+    "code": "export default defineConfig({ test: { projects: [{ test: { name: 'e2e', testTimeout: 60_000 } }] } });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { defineConfig } from \"@playwright/test\";\nexport default defineConfig({ timeout: 600_000 });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { defineConfig } from \"@playwright/test\";\nexport default defineConfig({ globalTimeout: 3_600_000 });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { defineConfig } from \"@playwright/test\";\nexport default defineConfig({ projects: [{ name: \"chromium\", timeout: 600_000 }] });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { defineConfig } from \"@playwright/test\";\nimport baseConfig from \"./base.config\";\nexport default defineConfig(baseConfig, { retries: 0 }, { timeout: 500 });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { defineConfig } from \"@playwright/test\";\nimport baseConfig from \"./base.config\";\nexport default defineConfig(baseConfig, { projects: [{ name: \"firefox\", globalTimeout: 1 }] });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { test } from \"@playwright/test\";\ntest.describe.configure({ timeout: 60_000 });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { test } from \"@playwright/test\";\ntest.describe.configure({ timeout: 0 });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { test } from \"@playwright/test\";\ntest.describe.configure({ mode: \"serial\", timeout: 60_000 });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { test as base } from \"./fixtures\";\nconst test = base.extend({});\ntest.describe.configure({ timeout });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { test } from \"@playwright/test\";\ntest.setTimeout(60_000);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { test } from \"@playwright/test\";\ntest.setTimeout(0);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { test } from \"@playwright/test\";\ntest.slow();",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { test } from \"@playwright/test\";\ntest.slow(browserName === \"firefox\", \"firefox is slow\");",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { test } from \"@playwright/test\";\ntest.slow(({ browserName }) => browserName === \"firefox\", \"firefox is slow\");",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { test } from \"@playwright/test\";\ntest.info().setTimeout(60_000);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { test } from \"@playwright/test\";\ntest.info().slow();",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { test } from \"./fixtures\";\ntest.setTimeout(60_000);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { test as base } from \"./fixtures\";\nconst test = base.extend({});\ntest(\"x\", async () => { test.slow(); });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { test as it } from \"./fixtures\";\nit.setTimeout(60_000);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { test } from \"@playwright/test\";\ntest(\"x\", async ({ page }, testInfo) => { testInfo.setTimeout(60_000); });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { test } from \"@playwright/test\";\ntest(\"x\", async ({ page }, testInfo) => { testInfo.slow(); });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { test } from \"@playwright/test\";\ntest.beforeEach(async ({ page }, testInfo) => { testInfo.setTimeout(60_000); });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { test } from \"@playwright/test\";\ntest.only(\"x\", async ({ page }, testInfo) => { testInfo.slow(); });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { test } from \"@playwright/test\";\ntest(\"x\", async ({ page }, testInfo) => { await test.step(\"y\", async () => { testInfo.setTimeout(60_000); }); });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { it as check } from \"vitest\";\ncheck(\"case\", { timeout: 60_000 }, async () => {});",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { it as check } from \"vitest\";\ncheck(\"case\", async () => {}, 60_000);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { describe as group } from \"@jest/globals\";\ngroup(\"cases\", () => {}, 60_000);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const options = { timeout: 60_000 };\nit(\"case\", options, async () => {});",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const options = { concurrent: true, timeout: 60_000 } satisfies object;\nit(\"case\", options, async () => {});",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const limit = 60_000;\nit(\"case\", async () => {}, limit);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const body = async () => {};\nit(\"case\", body, 60_000);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { defineConfig as config } from \"@playwright/test\";\nexport default config({ timeout: 600_000 });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { test as check } from \"@playwright/test\";\ncheck.setTimeout(60_000);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "test(\"loads\", async () => {});",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "test(\"loads\", { tags: [\"slow\"] }, async () => {});",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "test(\"loads\", { concurrent: true }, function load() {});",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "test.each([1, 2])(\"loads %i\", async () => {});",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "test.each`value\n${1}`(\"loads $value\", async () => {});",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "it.concurrent.each`value\n${1}`(\"loads $value\", { tags: [\"slow\"] }, async () => {});",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "test.each`input\n${{ retry: 2, timeout: 30_000 }}`(\"loads $input\", async () => {});",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "beforeAll(async () => { await server.listen(); }, 60_000);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "afterAll(() => server.close(), 30_000);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "await expect.poll(() => count(), { timeout: 5_000 }).toBe(1);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "await vi.waitFor(() => expect(count()).toBe(1), { timeout: 5_000 });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "queue.retry({ delaySeconds: 30 });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const policy = { retry: { maxAttempts: 1 } };",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "vi.setConfig({ fakeTimers: { now: 0 } });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "function describe(value: string, suffix: string, options: { separator: string }) { return value + options.separator + suffix; }\nconst options = { separator: \" \" };\nexport const label = describe(\"first\", \"second\", options);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const suite = { add(name: string, input: string, expected: number) {} };\nsuite.add(\"parses dates\", \"2026-01-01\", 3);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const test = (name: string, input: string, at: Date) => name;\ntest('recording', 'r1', new Date());",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { defineConfig } from \"@playwright/test\";\nexport default defineConfig({ retries: 0 });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { defineConfig } from \"@playwright/test\";\nimport baseConfig from \"./base.config\";\nexport default defineConfig(baseConfig, { retries: 0, projects: [{ name: \"chromium\", retries: 0 }] });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { defineConfig } from \"@playwright/test\";\nexport default defineConfig({}, { retries: 2 }, { retries: 0 });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { defineConfig } from \"@playwright/test\";\nexport default defineConfig({ retries: 2 }, { retries: 0 }, { workers: 2 });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { defineConfig } from \"@playwright/test\";\nexport default defineConfig({ expect: { timeout: 10_000 }, use: { actionTimeout: 5_000 } });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { defineConfig } from \"vitest/config\";\nexport default defineConfig({ timeout: 600_000, globalTimeout: 3_600_000 });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "export default defineConfig({ timeout: 600_000 });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { defineConfig } from \"vitest/config\";\nexport default defineConfig({}, { retries: 2 });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "jest.retryTimes(0);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "export default defineConfig({ retries: 2 });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const flaky = { describe: { configure() {} } };\nflaky.describe.configure({ retries: 2 });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "setTimeout(resolve, 100);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "window.setTimeout(resolve, 100);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "globalThis.setTimeout(resolve, 100);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const test = { setTimeout() {}, slow() {} };\ntest.setTimeout(5_000);\ntest.slow();",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "function run(test) { test.setTimeout(5_000); test.slow(); }",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { clock } from \"./clock\";\nclock.setTimeout(resolve, 100);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { page } from \"./page\";\npage.setDefaultTimeout(5_000);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const flaky = { describe: { configure() {} } };\nflaky.describe.configure({ timeout: 1 });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { test } from \"@playwright/test\";\ntest.describe.configure({ mode: \"parallel\" });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { test } from \"@playwright/test\";\ntest(\"x\", async ({ page }, testInfo) => { const inner = (testInfo) => { testInfo.setTimeout(5); }; });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "function wait(page, testInfo) { testInfo.setTimeout(5); }",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "test.each(rows)(\"x\", (row, clock) => clock.setTimeout(5));",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "test(\"x\", (clock) => { clock.setTimeout(5); });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { test } from \"./fixtures\";\ntest.slow(\"loads\", async () => {});",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { test } from \"./fixtures\";\ntest.slow(`loads ${name}`, async () => {});",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const options = { concurrent: true };\nit(\"case\", options, async () => {});",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const options = { concurrent: true };\nasync function body() {}\nit(\"case\", options, body);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const options = { concurrent: true };\nconst body = async () => {};\nit(\"case\", options, body);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const options = { concurrent: true };\nconst body = async () => {};\nit(\"case\", body, options);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { describe } from \"./describe\";\ndescribe(\"cases\", () => {}, 60_000);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { describe } from \"./describe\";\ndescribe(\"cases\", { timeout: 60_000, retry: 2 }, () => {});",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { it } from \"../support/it\";\nit(\"case\", async () => {}, 60_000);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { defineConfig as config } from \"vitest/config\";\nexport default config({ retries: 2, timeout: 600_000 });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "test(\"builds\", async () => {}, 120_000);",
+    "file": "src/slow/build.test.ts",
+    "count": 0,
+    "allow": {
+      "src/slow/build.test.ts": 1
+    }
+  },
+  {
+    "code": "test(\"builds\", { timeout: 120_000 }, async () => {});",
+    "file": "src/slow/build.test.ts",
+    "count": 0,
+    "allow": {
+      "src/slow/build.test.ts": 1
+    }
+  },
+  {
+    "code": "export default defineConfig({ test: { testTimeout: 60_000, hookTimeout: 60_000 } });",
+    "file": "vitest.config.ts",
+    "count": 0,
+    "allow": {
+      "vitest.config.ts": 2
+    }
+  },
+  {
+    "code": "test(\"builds\", { retry: 2 }, async () => {});",
+    "file": "src/slow/build.test.ts",
+    "count": 2,
+    "stale": true,
+    "allow": {
+      "src/slow/build.test.ts": 1
+    }
+  },
+  {
+    "code": "test(\"builds\", async () => {}, 120_000);",
+    "file": "src/fast/build.test.ts",
+    "count": 1
+  },
+  {
+    "code": "test(\"builds\", async () => {});",
+    "file": "src/slow/build.test.ts",
+    "count": 1,
+    "stale": true,
+    "allow": {
+      "src/slow/build.test.ts": 1
+    }
+  },
+  {
+    "code": "test(\"builds\", async () => {}, 120_000);\ntest(\"links\", async () => {}, 120_000);",
+    "file": "src/slow/build.test.ts",
+    "count": 2,
+    "allow": {
+      "src/slow/build.test.ts": 1
+    }
+  },
+  {
+    "code": "import { test } from \"@playwright/test\";\ntest.setTimeout(120_000);",
+    "file": "src/slow/build.test.ts",
+    "count": 0,
+    "allow": {
+      "src/slow/build.test.ts": 1
+    }
+  },
+  {
+    "code": "import { test } from \"@playwright/test\";\ntest.slow();\ntest.setTimeout(1);",
+    "file": "src/slow/build.test.ts",
+    "count": 2,
+    "allow": {
+      "src/slow/build.test.ts": 1
+    }
+  },
+  {
+    "code": "import { test } from \"@playwright/test\";\ntest.slow(cond, \"why\");",
+    "file": "fixture.tsx",
+    "count": 1
+  }
+]

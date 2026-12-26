@@ -1,0 +1,214 @@
+[
+  {
+    "code": "const frame = <div className=\"@container flex flex-col @3xl:flex-row\" />;",
+    "file": "fixture.tsx",
+    "count": 1,
+    "messages": []
+  },
+  {
+    "code": "const frame = <div className=\"@3xl:flex-row flex @container\" />;",
+    "file": "fixture.tsx",
+    "count": 1,
+    "messages": []
+  },
+  {
+    "code": "const frame = <div className=\"@container hover:@md:underline\" />;",
+    "file": "fixture.tsx",
+    "count": 1,
+    "messages": []
+  },
+  {
+    "code": "const frame = <div className=\"@container @min-[400px]:grid\" />;",
+    "file": "fixture.tsx",
+    "count": 1,
+    "messages": []
+  },
+  {
+    "code": "const frame = <div className=\"@container @max-3xl:hidden\" />;",
+    "file": "fixture.tsx",
+    "count": 1,
+    "messages": []
+  },
+  {
+    "code": "const frame = <div className=\"@container/main @3xl:flex-row\" />;",
+    "file": "fixture.tsx",
+    "count": 1,
+    "messages": []
+  },
+  {
+    "code": "const frame = <div className=\"@container/main @3xl/main:flex-row\" />;",
+    "file": "fixture.tsx",
+    "count": 1,
+    "messages": []
+  },
+  {
+    "code": "const frame = <div className=\"@container-size @3xl:flex-row\" />;",
+    "file": "fixture.tsx",
+    "count": 1,
+    "messages": []
+  },
+  {
+    "code": "const frame = <div className={cn(\"@container flex\", \"@3xl:flex-row\")} />;",
+    "file": "fixture.tsx",
+    "count": 1,
+    "messages": []
+  },
+  {
+    "code": "const frame = <div className={cn(\"@container\", active && \"@lg:grid\")} />;",
+    "file": "fixture.tsx",
+    "count": 1,
+    "messages": []
+  },
+  {
+    "code": "const frame = <div className={`@container ${gap} @3xl:flex-row`} />;",
+    "file": "fixture.tsx",
+    "count": 1,
+    "messages": []
+  },
+  {
+    "code": "const frame = <Shell contentClassName=\"@container @3xl:p-8\" />;",
+    "file": "fixture.tsx",
+    "count": 1,
+    "messages": []
+  },
+  {
+    "code": "const frame = <div className=\"@container [.dark_&]:@md:grid\" />;",
+    "file": "fixture.tsx",
+    "count": 1,
+    "messages": []
+  },
+  {
+    "code": "const frame = <div className={clsx(\"@container\", twMerge(\"@md:block\"))} />;",
+    "file": "fixture.tsx",
+    "count": 1,
+    "messages": []
+  },
+  {
+    "code": "const frame = <section className=\"@container/page\"><div className=\"@container/side @md/side:grid\" /></section>;",
+    "file": "fixture.tsx",
+    "count": 1,
+    "messages": []
+  },
+  {
+    "code": "const frame = <div className={flag ? \"@container @md:block\" : \"flex\"} />;",
+    "file": "fixture.tsx",
+    "count": 1,
+    "messages": []
+  },
+  {
+    "code": "const frame = <div className={cn(\"@container\", flag ? \"@md:block\" : \"flex\")} />;",
+    "file": "fixture.tsx",
+    "count": 1,
+    "messages": []
+  },
+  {
+    "code": "const frame = <div className={cn(flag ? \"@container\" : \"flex\", other ? \"@md:block\" : \"grid\")} />;",
+    "file": "fixture.tsx",
+    "count": 1,
+    "messages": []
+  },
+  {
+    "code": "const frame = <div className=\"@container\"><div className=\"flex @3xl:flex-row\" /></div>;",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const frame = <div className=\"@container/main @3xl/side:flex-row\" />;",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const frame = <div className=\"@container-normal @3xl:flex-row\" />;",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const frame = <div className=\"flex md:flex-row\" />;",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const frame = <div className=\"@container flex md:flex-row\" />;",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const frame = <div className=\"@container\" data-state=\"@3xl:open\" />;",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const frame = <div className=\"@container\">{\"@3xl:flex\"}</div>;",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const classes = \"@container @3xl:flex-row\";",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const frame = <div className={flag ? \"@container\" : \"@md:block\"} />;",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const frame = <div className={cn(\"flex\", flag ? \"@container flex-col\" : \"@3xl:flex-row\")} />;",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const frame = <div className={`flex ${nested ? \"@sm:flex\" : \"@container\"}`} />;",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const frame = <div className={\"@container @xl:[&>*]:p-4\"} />;",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const frame = <div className=\"@container *:@md:grid\" />;",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const frame = <div className=\"@container @md:*:grid\" />;",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const frame = <div className=\"@container [&_li]:@md:grid\" />;",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const frame = <div className=\"@container\"><div className=\"@container @md:grid\" /></div>;",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const frame = <section className=\"@container/page\"><div><div className=\"@container @md/page:grid\" /></div></section>;",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const frame = <div className={cn(\"@container\", getColor(\"@md:block\"))} />;",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const frame = <div className={`@container ${tone(\"@md:block\")}`} />;",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const frame = <div className=\"@container flex flex-col @3xl:flex-row\" />;",
+    "count": 1,
+    "messages": [
+      "@3xl: never matches",
+      "Move @container to a wrapper element"
+    ],
+    "file": "fixture.tsx"
+  }
+]

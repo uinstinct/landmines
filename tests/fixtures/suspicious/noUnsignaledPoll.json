@@ -1,0 +1,630 @@
+[
+  {
+    "code": "await expect.poll(() => requests).not.toHaveLength(0);",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "await expect.poll(() => state.post).not.toHaveBeenCalledWith('old');",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "await expect.poll(() => spy).not.toHaveReturned();",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "await expect.poll(() => requests.length).toBe(1);",
+    "file": "fixture.test.ts",
+    "count": 1,
+    "allow": {
+      "ixture.test.ts": 1
+    }
+  },
+  {
+    "code": "await expect.poll(() => requests.length, { timeout: 5000 }).toBe(3);",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "await expect.poll(() => traffic.requests.length).toBe(1);",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "await expect.poll(() => requestedChunks.size).toBeGreaterThan(0);",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "await expect.poll(() => { return sent.length; }).toBe(2);",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "await expect.poll(() => received).toHaveLength(1);",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "await expect.poll(() => replayUploads.uploads).toHaveLength(2);",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "await expect.poll(() => onComplete.mock.calls.length).toBe(1);",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "await expect.poll(() => reload.mock.settledResults[0]?.type).toBe('rejected');",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "await expect\n  .poll(() => mutate.mock.calls.length)\n  .toBe(1);",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "await expect.poll(() => spy).toHaveBeenCalledTimes(1);",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "await expect.poll(() => state.post).toHaveBeenCalled();",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "await vi.waitFor(() => expect(preload).toHaveBeenCalledTimes(2));",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "await vi.waitFor(() => expect(state.post).toHaveBeenCalledOnce());",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "await vi.waitFor(() => expect(cancel).not.toHaveBeenCalledWith(1));",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "await vi.waitFor(() => expect(requests).toHaveLength(1));",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "await vi.waitFor(() => expect(releases.length).toBeGreaterThan(index));",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "await vi.waitFor(() => expect(cancel.mock.calls.length).toBeGreaterThan(0));",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "await vi.waitFor(() => { expect(fetcher).toHaveBeenCalled(); });",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "await vi.waitFor(() => workers.size, { timeout: 2000 });",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "await vi.waitUntil(() => requests.length > 0);",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "await vi.waitUntil(() => traffic.requests.size > 1, { timeout: 2000 });",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "await vi.waitUntil(() => { return onComplete.mock.calls.length > 0; });",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "await vi.waitUntil(() => !stopped && requests.length > 0);",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "await vi.waitUntil(() => sent.length);",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "await expect.poll(async () => (await commands.readFixture()).requests).toHaveLength(1);",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "await expect.poll(async () => (await commands.readFixture()).requests.length).toBe(1);",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "await expect.poll(async () => { return (await readFixture()).requests.size; }).toBe(1);",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "await vi.waitFor(async () => expect((await commands.readFixture()).requests).toHaveLength(1));",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "await vi.waitUntil(async () => (await commands.readFixture()).requests.length > 0);",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "await expect.poll(() => result.current.items).not.toHaveLength(0);",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "await expect.poll(() => result.current.save).not.toHaveBeenCalled();",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "await expect.poll(() => document.title).not.toBe('Loading');",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "await expect.poll(() => status).not.toStrictEqual({ ready: false });",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "const request = Promise.withResolvers(); await request.promise;",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "await expect.poll(() => result.current.items.length).toBe(2);",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "await vi.waitFor(() => expect(result.current.pendingReplies).toHaveLength(1));",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "await expect.poll(() => curves('overlaid-area').length).toBe(3);",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "await expect.poll(() => rows.elements().length).toBe(6);",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "await expect.poll(() => document.title).toBe('Slack');",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "await expect.poll(rowLabels).toStrictEqual(['a']);",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "await expect.poll(() => entered, { timeout: 5000 }).toBe(true);",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "await expect.poll(() => status).toStrictEqual({ ready: true });",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "await expect.poll(() => result.current.save).toHaveBeenCalled();",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "await expect.poll(() => clients.at(-1)).toBeDefined();",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "await expect.poll(() => client.isFetching()).toBe(0);",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "await expect.poll(() => network.snapshot().pending.length).toBe(1);",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "await vi.waitFor(() => expect(screen.getByText('Saved')).toBeVisible());",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "await vi.waitFor(() => expect(status).toBe('ready'));",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "await vi.waitFor(() => { const count = requests.length; expect(count).toBe(1); });",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "expect(requests).toHaveLength(1); expect(onComplete).toHaveBeenCalledOnce();",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "await vi.waitUntil(() => connected);",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "await vi.waitUntil(() => element.isVisible());",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "await vi.waitUntil(() => status.current === 'ready');",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "await vi.waitUntil(() => result.current.requests.length > 0);",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "await expect.poll(async () => (await page.locator('li').all()).length).toBe(3);",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "await expect.poll(async () => (await commands.readFixture()).current.requests.length).toBe(1);",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "await expect.poll(async () => (await commands.readFixture()).status).toBe('ready');",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "await expect.poll(async () => await commands.count()).toBe(1);",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "import { expect as check } from \"vitest\"; await check.poll(() => requests.length).toBe(1);",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "import { expect as check } from \"vitest\"; await check.poll(() => spy).toHaveBeenCalled();",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "import { vi as timers } from \"vitest\"; await timers.waitFor(() => expect(requests).toHaveLength(1));",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "import { expect as check, vi as timers } from \"vitest\"; await timers.waitFor(() => check(onCall).toHaveBeenCalledOnce());",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "import { expect as check, vitest as timers } from \"vitest\"; await timers.waitFor(() => check(releases.length).toBeGreaterThan(0));",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "import { vi as timers } from \"vitest\"; await timers.waitUntil(() => requests.length > 0);",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "import { vitest as timers } from \"vite-plus/test\"; await timers.waitUntil(() => requests.length > 0);",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "function verify(expect) { return expect.poll(() => requests.length).toBe(1); }",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "function verify(vi) { return vi.waitFor(() => expect(requests).toHaveLength(1)); }",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "import { expect } from \"./assertions\"; await expect.poll(() => requests.length).toBe(1);",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "import { vi } from \"./clock\"; await vi.waitFor(() => expect(requests).toHaveLength(1));",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "import { vi } from \"vitest\"; function verify(expect) { return vi.waitFor(() => expect(requests).toHaveLength(1)); }",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "import { expect as check } from \"vitest\"; await check.poll(() => result.current.items.length).toBe(2);",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "import { expect as check, vi as timers } from \"vitest\"; await timers.waitFor(() => check(status).toBe(\"ready\"));",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "import { expect as check } from \"vitest\"; { const check = localAssertion; await check.poll(() => requests.length).toBe(1); }",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "function verify(vi) { return vi.waitUntil(() => requests.length > 0); }",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "import { vi } from \"./clock\"; await vi.waitUntil(() => requests.length > 0);",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "import { vi as timers } from \"vitest\"; await timers.waitUntil(() => result.current.items.length > 0);",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "import { expect } from \"@playwright/test\"; await expect.poll(() => requests.length).toBe(1);",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "import { expect as check } from \"@playwright/test\"; await check.poll(() => requests.length).toBe(1);",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "import { expect } from \"playwright/test\"; await expect.poll(() => requests.length).toBe(1);",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "import { expect as check } from \"playwright/test\"; await check.poll(() => requests.length).toBe(1);",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "import { expect } from \"vite-plus/test\"; await expect.poll(() => requests.length).toBe(1);",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "import { expect as check } from \"vite-plus/test\"; await check.poll(() => requests.length).toBe(1);",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "import { expect as check, vi as timers } from \"vite-plus/test\"; await timers.waitFor(() => check(requests).toHaveLength(1));",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "import { expect, vi } from \"vite-plus/test\"; await vi.waitFor(() => expect(requests).toHaveLength(1));",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "import { expect as check } from \"@playwright/test\"; await check.poll(() => result.current.items.length).toBe(2);",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "import { expect as check, vi as timers } from \"vite-plus/test\"; await timers.waitFor(() => check(status).toBe(\"ready\"));",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "import { expect } from \"playwright/test\"; function verify(expect) { return expect.poll(() => requests.length).toBe(1); }",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "import { expect } from \"vite-plus\"; await expect.poll(() => requests.length).toBe(1);",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "async function waitForIngest(page) { const deadline = nowMillis() + 60_000; while (nowMillis() < deadline) { if (await page.getByText('x').isVisible()) return; await page.reload(); } }",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "export async function settled() { const deadline = Date.now() + 5000; while (Date.now() < deadline) { if (await ready()) return; await sleep(100); } throw new Error('timeout'); }",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "test('x', async () => { const end = performance.now() + 100; do { await tick(); } while (performance.now() < end); });",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "test('x', async () => { for (;;) { if (Date.now() > deadline) throw new Error('late'); if (await ready()) break; } });",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "test('x', async () => { while (true) { const rows = await query(); if (rows.length > 0 || clock.now() > limit) break; } });",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "test('x', async () => { for (let i = 0; new Date() < until; i++) { await probe(i); } });",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "test('x', async () => { const end = performance.now() + 50; while (performance.now() < end) {} });",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "test('x', async () => { for (let attempt = 0; attempt < 3; attempt++) { await send(); } });",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "test('x', async () => { while (Date.now() < deadline) { queue.push(() => fetchLater()); } });",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "test('x', async () => { while (Date.now() < deadline) { spin(async () => { await tick(); }); } });",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "test('x', async () => { for (let i = 0; i < 3; i++) { const started = Date.now(); await run(i); durations.push(Date.now() - started); } });",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "import { waitFor } from \"@testing-library/react\"; import { expect, vi } from \"vitest\"; const spy = vi.fn(); await waitFor(() => expect(spy).toHaveBeenCalledTimes(1));",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "import { waitFor } from \"@testing-library/react\"; await waitFor(() => { expect(spy).toHaveBeenCalledTimes(1); });",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "import { waitFor } from \"@testing-library/dom\"; await waitFor(() => expect(requests).toHaveLength(1));",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "import { waitFor as settle } from \"@testing-library/vue\"; await settle(() => expect(onSave).toHaveBeenCalled());",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "import { waitFor } from \"@testing-library/svelte\"; await waitFor(() => expect(fetcher.mock.calls.length).toBe(1));",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "import * as rtl from \"@testing-library/react\"; await rtl.waitFor(() => expect(spy).toHaveBeenCalledOnce());",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "import { waitFor } from \"@testing-library/react\"; await waitFor(() => expect(screen.getByText(\"Saved\")).toBeVisible());",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "import { waitFor } from \"@testing-library/react\"; await waitFor(() => expect(result.current.items).toHaveLength(1));",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "import { waitFor } from \"./helpers\"; await waitFor(() => expect(spy).toHaveBeenCalled());",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "await waitFor(() => expect(spy).toHaveBeenCalled());",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "import { waitFor } from \"@testing-library/react\"; function check(waitFor) { return waitFor(() => expect(spy).toHaveBeenCalled()); }",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "import { render } from \"@testing-library/react\"; await render(() => expect(spy).toHaveBeenCalled());",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "await expect.poll(() => requests.length).toBe(1);\nawait expect.poll(() => requests.length).toBe(2);",
+    "file": "fixture.test.ts",
+    "count": 0,
+    "allow": {
+      "fixture.test.ts": 2
+    }
+  },
+  {
+    "code": "await expect.poll(() => requests.length).toBe(1);\nawait expect.poll(() => requests.length).toBe(2);",
+    "file": "fixture.test.ts",
+    "count": 2,
+    "allow": {
+      "fixture.test.ts": 1
+    }
+  },
+  {
+    "code": "await expect.poll(() => requests.length).toBe(1);",
+    "file": "fixture.test.ts",
+    "count": 1,
+    "stale": true,
+    "allow": {
+      "fixture.test.ts": 3
+    }
+  },
+  {
+    "code": "export async function settled() { const deadline = Date.now() + 5000; while (Date.now() < deadline) { if (await ready()) return; await sleep(100); } throw new Error('timeout'); }",
+    "file": "helper.fixture.ts",
+    "count": 1
+  },
+  {
+    "code": "export async function settled() { const deadline = Date.now() + 5000; while (Date.now() < deadline) { if (await ready()) return; await sleep(100); } throw new Error('timeout'); }",
+    "file": "helper.test-utils.ts",
+    "count": 1
+  },
+  {
+    "code": "export async function settled() { const deadline = Date.now() + 5000; while (Date.now() < deadline) { if (await ready()) return; await sleep(100); } throw new Error('timeout'); }",
+    "file": "test/helper.ts",
+    "count": 1
+  },
+  {
+    "code": "export async function settled() { const deadline = Date.now() + 5000; while (Date.now() < deadline) { if (await ready()) return; await sleep(100); } throw new Error('timeout'); }",
+    "file": "e2e/fixtures/helper.ts",
+    "count": 1
+  },
+  {
+    "code": "export async function settled() { const deadline = Date.now() + 5000; while (Date.now() < deadline) { if (await ready()) return; await sleep(100); } throw new Error('timeout'); }",
+    "file": "src/deploy.ts",
+    "count": 0
+  }
+]

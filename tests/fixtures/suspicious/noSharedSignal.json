@@ -1,0 +1,109 @@
+[
+  {
+    "code": "const REQUEST = { redirect: 'manual', signal: AbortSignal.timeout(30_000) } as const; test('x', async () => { await fetch(url, { ...REQUEST }); });",
+    "file": "fixture.e2e.ts",
+    "count": 1
+  },
+  {
+    "code": "const signal = AbortSignal.timeout(1000); export function load() { return fetch(url, { signal }); }",
+    "file": "fixture.e2e.ts",
+    "count": 1
+  },
+  {
+    "code": "describe('x', () => { const signal = AbortSignal.timeout(5000); test('y', async () => { await fetch(url, { signal }); }); });",
+    "file": "fixture.e2e.ts",
+    "count": 1
+  },
+  {
+    "code": "let signal; signal = AbortSignal.timeout(10);",
+    "file": "fixture.e2e.ts",
+    "count": 1
+  },
+  {
+    "code": "export const options = { signal: AbortSignal.any([AbortSignal.timeout(10)]) };",
+    "file": "fixture.e2e.ts",
+    "count": 1
+  },
+  {
+    "code": "class Client { static signal = AbortSignal.timeout(10); }",
+    "file": "fixture.e2e.ts",
+    "count": 1
+  },
+  {
+    "code": "export function gatewayRequest() { return { redirect: 'manual', signal: AbortSignal.timeout(30_000) } as const; }",
+    "file": "fixture.e2e.ts",
+    "count": 0
+  },
+  {
+    "code": "test('x', async () => { const signal = AbortSignal.timeout(1000); await fetch(url, { signal }); });",
+    "file": "fixture.e2e.ts",
+    "count": 0
+  },
+  {
+    "code": "await ready(url, AbortSignal.timeout(25_000));",
+    "file": "fixture.e2e.ts",
+    "count": 0
+  },
+  {
+    "code": "export async function read(url, deadline = AbortSignal.timeout(10_000)) { return fetch(url, { signal: deadline }); }",
+    "file": "fixture.e2e.ts",
+    "count": 0
+  },
+  {
+    "code": "beforeEach(() => { controller = new AbortController(); });",
+    "file": "fixture.e2e.ts",
+    "count": 0
+  },
+  {
+    "code": "test('x', () => { const controller = new AbortController(); controller.abort(); });",
+    "file": "fixture.e2e.ts",
+    "count": 0
+  },
+  {
+    "code": "const request = () => ({ signal: AbortSignal.timeout(10) });",
+    "file": "fixture.e2e.ts",
+    "count": 0
+  },
+  {
+    "code": "const metadata = await fetch(url, { signal: AbortSignal.timeout(10_000) });",
+    "file": "fixture.e2e.ts",
+    "count": 0
+  },
+  {
+    "code": "const closed = await fetch(url, { signal: AbortSignal.timeout(1000) }).then(() => false);",
+    "file": "fixture.e2e.ts",
+    "count": 0
+  },
+  {
+    "code": "const shutdown = new AbortController(); process.once('SIGTERM', () => shutdown.abort());",
+    "file": "fixture.e2e.ts",
+    "count": 0
+  },
+  {
+    "code": "const controller = new AbortController(); test('x', async () => { await load(controller.signal); });",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "const controller = new AbortController(); const query = client(AbortSignal.timeout(60_000)); test('x', () => controller.abort());",
+    "file": "server.ts",
+    "count": 0
+  },
+  {
+    "code": "const a = AbortSignal.timeout(1); const b = AbortSignal.timeout(2);",
+    "file": "fixture.e2e.ts",
+    "count": 0,
+    "allow": {
+      "fixture.e2e.ts": 2
+    }
+  },
+  {
+    "code": "const a = AbortSignal.timeout(1);",
+    "file": "fixture.e2e.ts",
+    "count": 1,
+    "stale": true,
+    "allow": {
+      "fixture.e2e.ts": 2
+    }
+  }
+]

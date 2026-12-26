@@ -1,0 +1,3665 @@
+[
+  {
+    "code": "import { vi as tools } from \"vite-plus/test\"; tools.fn(() => 1);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { vitest } from \"vite-plus/test\"; vitest.stubGlobal(\"fetch\", fetcher);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import * as testing from \"vite-plus/test\"; testing.vi.mock(\"client\");",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import * as testing from \"vite-plus/test\"; const { vi: tools } = testing; tools.mock(\"client\");",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { vi } from \"vite-plus/test\"; const observer = vi.fn();",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { vi } from \"vite-plus\"; vi.mock(\"client\");",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { env, withEnv } from \"cloudflare:workers\"; withEnv({ ...env, TOKEN: { get: async () => \"key\" } }, run);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; use({ ...env, BOT_SIGNING_KEYS: { get: async () => \"key\" } });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { env as bindings } from \"cloudflare:workers\"; const original = bindings; const key = { get: async () => \"key\" }; use({ ...original, TOKEN: key });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; const replacement = { get() { return \"key\"; } }; use({ ...env.TOKEN, ...replacement });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { mockIPC } from \"@tauri-apps/api/mocks\"; mockIPC(() => null);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { mockWindows as windows } from \"@tauri-apps/api/mocks\"; const replace = windows; replace(\"main\");",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import * as mocks from \"@tauri-apps/api/mocks\"; mocks.mockIPC(() => null);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import * as mocks from \"@tauri-apps/api/mocks\"; const { mockWindows: windows } = mocks; windows(\"main\");",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { mockConvertFileSrc } from \"@tauri-apps/api/mocks\"; mockConvertFileSrc(\"linux\");",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const observer = vi.fn(); const { mockReturnValue } = observer; mockReturnValue(123);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const observer = vi.fn(); const { mockResolvedValue: replace } = observer; const alias = replace; alias(null);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const observer = vi.fn(); const { [\"mockImplementation\"]: replace } = observer; replace(() => null);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "globalThis[`fetch`] = replacement;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const key = `clipboard`; Object.defineProperty(navigator, key, { value: replacement });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "Object.assign(globalThis, enabled ? { fetch: replacement } : {});",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "Object.assign(globalThis, enabled && { fetch: replacement });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "Object.assign(globalThis, (prepare(), { fetch: replacement }));",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "Object.defineProperties(navigator, enabled ? { clipboard: { value: replacement } } : {});",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "globalThis.isTauri = true;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "window.__TAURI_INTERNALS__ = bridge;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; const verify = () => null; env.AUTH = { verify: verify.bind(null) };",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; function verify() {} const bound = verify.bind(null); env.AUTH.verify = bound;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; async function get() {} env.TOKEN = { get: get.bind(null).bind(null) };",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { withEnv } from \"cloudflare:workers\"; const get = () => \"token\"; const method = \"bind\"; withEnv({ TOKEN: { get: get[method](null) } }, run);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { runInDurableObject } from \"cloudflare:test\"; function send() {} runInDurableObject(stub, (instance) => { instance.send = send.bind(null); });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; const verify = function () {}; Object.assign(env.AUTH, { verify: verify.bind(null) });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; function verify() { return null; } env.AUTH = { verify };",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; async function verify() { return null; } const replacement = verify; env.AUTH.verify = replacement;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { withEnv } from \"cloudflare:workers\"; function get() { return \"token\"; } withEnv({ TOKEN: { get } }, run);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { runInDurableObject } from \"cloudflare:test\"; function send() {} runInDurableObject(stub, (instance) => { instance.send = send; });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; env.AUTH = { verify }; function verify() { return null; }",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { runInDurableObject } from \"cloudflare:test\"; runInDurableObject(stub, async (instance) => { instance.containerFetch = async () => new Response(); });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { runInDurableObject as run } from \"cloudflare:test\"; run(stub, (instance, state) => { state.storage.setAlarm = async () => {}; });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { runInDurableObject } from \"cloudflare:test\"; runInDurableObject(stub, (instance) => { const target = instance; Reflect.set(target, \"fetch\", () => null); });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { runInDurableObject } from \"cloudflare:test\"; runInDurableObject(stub, (instance, state) => { const { storage } = state; Object.assign(storage, { put: async () => {} }); });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { runInDurableObject } from \"cloudflare:test\"; const run = runInDurableObject; run(stub, function (instance) { Object.defineProperty(instance, \"fetch\", { value: () => null }); });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { runInDurableObject } from \"cloudflare:test\"; runInDurableObject.call(null, stub, (instance) => { instance.fetch = () => null; });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; env.AUTH = enabled ? { verify: () => null } : native;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; env.AUTH = enabled ? native : { verify: () => null };",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; env.AUTH = existing || { verify: () => null };",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; env.AUTH = { verify: () => null } ?? existing;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; env.AUTH = enabled && { verify: () => null };",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; env.AUTH = (prepare(), { verify: () => null });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { withEnv } from \"cloudflare:workers\"; withEnv(enabled ? { AUTH: { verify: () => null } } : defaults, run);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; const replacement = enabled ? { verify: () => null } : native; Reflect.set(env, \"AUTH\", replacement);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; env.AUTH = { ...(enabled ? { verify: () => null } : {}) };",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; Object.defineProperty(env.AUTH, \"verify\", { value: enabled ? () => null : native });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; env.AUTH = { verify: async () => null };",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { env as bindings } from \"cloudflare:workers\"; bindings.AUTH.verify = () => null;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; const { AUTH } = env; AUTH.verify = function () {};",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; const bindings = env; Object.assign(bindings, { TOKEN: { get: async () => \"token\" } });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; Reflect.set(env, \"AUTH\", { verify() { return null; } });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; Object.defineProperty(env.AUTH, \"verify\", { value: () => null });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; Reflect.defineProperty(env, \"TOKEN\", { value: { get: () => \"token\" } });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; Object.defineProperties(env, { AUTH: { value: { verify: () => null } } });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; const get = () => \"token\"; env.TOKEN = { get };",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; const replacement = { verify: () => null }; env.AUTH = { ...replacement };",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { withEnv } from \"cloudflare:workers\"; withEnv({ AUTH: { verify: () => null } }, run);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { withEnv as scoped } from \"cloudflare:workers\"; const useEnv = scoped; useEnv({ TOKEN: { get: () => \"token\" } }, run);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; const set = Reflect.set.bind(Reflect, env.AUTH, \"verify\"); set(() => null);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "globalThis.AbortController = Controller;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "window.AbortSignal = Signal;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "AbortSignal.timeout = timeout;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const { AbortSignal: signal } = globalThis; signal.any = any;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "Object.assign(AbortSignal, { abort });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const signal = AbortSignal; Reflect.set(signal, 'timeout', timeout);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "delete AbortSignal.timeout;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "Object.defineProperty(AbortSignal.prototype, 'aborted', { get: aborted });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "Object.defineProperty(AbortSignal.prototype, 'reason', { value: reason });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "AbortSignal.prototype.throwIfAborted = check;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "AbortController.prototype.abort = abort;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "Reflect.deleteProperty(AbortController.prototype, 'signal');",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "let tools = vi; tools.mock('client');",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "var tools = vi; tools.fn(() => 1);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "let key = 'clipboard'; Reflect.set(navigator, key, clipboard);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "let { defineProperty: define } = Object; define(navigator, 'clipboard', { value: clipboard });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "var { mock: replace } = vi; replace('client');",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "let target = navigator; target.clipboard = clipboard;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "let args = ['client']; vi.mock.apply(vi, args);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "let replacement = { fetch: request }; Object.assign(window, { ...replacement });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "vi.mock.call(vi, \"client\");",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "vi.fn.call(vi, () => 1);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "vi.fn.apply(vi, [() => 1]);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const args = [\"client\"]; vi.mock.apply(vi, args);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const create = vi.fn.bind(vi, () => 1); create();",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "vi.fn.bind(vi)(() => 1);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const create = vi.fn.bind(vi); const alias = create; alias(() => 1);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const create = vi.fn.bind(vi); const bound = create.bind(null, () => 1); bound();",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const create = vi.fn.bind(vi); create.call(null, () => 1);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const create = vi.fn.bind(vi); create.apply(null, [() => 1]);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "Reflect.apply(vi.mock, vi, [\"client\"]);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const { apply } = Reflect; apply(vi.fn, vi, [() => 1]);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const method = \"call\"; vi.mock[method](vi, \"client\");",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "client.send.mockResolvedValue.call(client.send, {});",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "client.send.mockImplementation.apply(client.send, [send]);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const replace = client.send.mockReturnValue.bind(client.send); replace(1);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "Object.defineProperty.call(Object, navigator, \"clipboard\", { value: clipboard });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "Reflect.set.apply(Reflect, [window, \"fetch\", request]);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const assign = Object.assign.bind(Object, navigator); assign({ gpu });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "Reflect.apply(Object.defineProperty, Object, [document, \"hidden\", { value: true }]);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const remove = Reflect.deleteProperty.bind(Reflect, window, \"fetch\"); remove();",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const key = \"clipboard\"; Object.defineProperty(navigator, key, { value: clipboard });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const key = \"fetch\"; const alias = key; window[alias] = request;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const key = \"gpu\" as const; delete navigator[key];",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const hostKey = \"navigator\"; const key = \"credentials\"; globalThis[hostKey][key] = credentials;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { vi } from \"vitest\"; const method = \"mock\"; vi[method](\"client\");",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { vi } from \"vitest\"; const method = \"fn\"; const { [method]: create } = vi; create(() => 1);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const key = \"clipboard\"; const { [key]: board } = navigator; board.readText = read;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const objects = Object; objects.defineProperty(navigator, \"clipboard\", { value: clipboard });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const { defineProperty: define } = Object; define(navigator, \"clipboard\", { value: clipboard });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const define = Reflect.defineProperty; const alias = define; alias(document, \"hidden\", { value: true });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const { set } = Reflect; set(navigator, \"gpu\", gpu);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const key = \"deleteProperty\"; const remove = Reflect[key]; remove(window, \"fetch\");",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const { Object: objects } = globalThis; const { assign } = objects; assign(window, { fetch: request });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const replacement = { fetch: request }; Object.assign(window, { ...replacement });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const key = \"clipboard\"; const replacement = { [key]: { value: clipboard } }; Object.defineProperties(navigator, { ...replacement });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const replacement = { fetch: request }; const nested = { ...replacement }; Object.assign(window, { ...nested });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const replacement = { ...replacement, fetch: request }; Object.assign(window, { ...replacement });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import * as api from \"vitest\"; const { vi: tools } = api; tools.mock(\"client\");",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import * as api from \"@jest/globals\"; const { jest: tools } = api; tools.fn(() => 1);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import * as api from \"vitest\"; const source = api; const { vitest: tools } = source; const alias = tools; alias.stubGlobal(\"fetch\", request);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const { clipboard } = navigator; clipboard.writeText = write;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const { navigator: host } = window; const { clipboard: board } = host; Reflect.set(board, \"readText\", read);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const { [\"credentials\"]: credentials } = navigator; credentials.get = get;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const { document: page } = globalThis; delete page.visibilityState;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "Object.defineProperty(Navigator.prototype, \"clipboard\", { value: clipboard });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "Document.prototype.querySelector = find;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const NativeNavigator = Navigator; Reflect.deleteProperty(NativeNavigator.prototype, \"userAgentData\");",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const page = globalThis.Document.prototype; Object.assign(page, { createElement });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const host = navigator as Navigator; Object.defineProperty(host, \"clipboard\", { value: clipboard });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const host = navigator!; host.credentials = credentials;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const host = navigator satisfies Navigator; host.gpu = gpu;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { vi } from \"vitest\"; const tools = vi as typeof vi; tools.mock(\"client\");",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "delete globalThis.CompressionStream;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const host = navigator; delete host.clipboard;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "Reflect.deleteProperty(window, \"fetch\");",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const entropy = crypto; Reflect.deleteProperty(entropy, \"randomUUID\");",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "Object.defineProperty(document, \"visibilityState\", { get: () => \"hidden\" });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const page = document; Reflect.set(page, \"hidden\", true);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "Object.assign(navigator, { clipboard: clipboard });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "Object.defineProperties(window.navigator, { gpu: { value: gpu } });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "globalThis.document.modelContext = context;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const host = navigator; host.credentials = credentials;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const nativeNavigator = navigator; Object.defineProperty(nativeNavigator, \"userAgentData\", { value: hints });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "Reflect.set(window.navigator, \"userAgentData\", hints);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "navigator.userAgentData = hints;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "Object.defineProperty(window, \"document\", { value: page });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const root = globalThis; root.scrollTo = scroll;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "navigator.clipboard.writeText = write;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const clipboard = window.navigator.clipboard; Reflect.set(clipboard, \"readText\", read);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const host = navigator; const credentials = host.credentials; Object.defineProperty(credentials, \"get\", { value: get });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "Object.assign(navigator.permissions, { query });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "Object.defineProperties(navigator.storage, { estimate: { value: estimate } });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const hints = navigator.userAgentData; hints.getHighEntropyValues = read;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "localStorage.getItem = read;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "Reflect.defineProperty(globalThis.sessionStorage, \"setItem\", { value: write });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "Date.now = now;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const clock = performance; clock.now = now;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "Object.defineProperty(Math, \"random\", { value: random });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const entropy = globalThis.crypto; Object.assign(entropy, { randomUUID });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "Reflect.set(Storage.prototype, \"setItem\", write);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const navigation = window.history; navigation.pushState = push;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "document.querySelector = find;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "Object.defineProperty(window.navigator, \"webdriver\", { value: false });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "globalThis.addEventListener = listen;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import * as api from \"vitest\"; const tools = api; tools.vi.fn(() => 42);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import * as api from \"@jest/globals\"; const tools = api; tools.jest.mock(\"client\");",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "Object.defineProperty(globalThis, \"CompressionStream\", { value: undefined });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "Reflect.defineProperty(window, \"ResizeObserver\", { value: Observer });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "Reflect.set(globalThis, \"requestIdleCallback\", callback);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const host = window; Object.assign(host, { localStorage: storage });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const props = { WebSocket: { value: Socket } }; Object.defineProperties(globalThis, props);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "globalThis.Notification = NotificationImplementation;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "window[\"matchMedia\"] = media;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "requestAnimationFrame = frame;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const root = globalThis; root.fetch = request;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const root = window; Reflect.set(root, \"fetch\", request);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const root = self; const replacement = { fetch: request }; Object.assign(root, replacement);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const descriptors = { fetch: { value: request } }; Object.defineProperties(globalThis, descriptors);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { vi } from \"vitest\"; const tools = vi; tools.mock(\"client\");",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const tools = vi; const alias = tools; alias.fn(() => 42);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import * as api from \"vitest\"; const tools = api.vi; tools.stubGlobal(\"fetch\", request);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const tools = vi; const { fn: fake } = tools; fake(() => 42);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { vi } from \"vitest\"; const replace = vi.mock; replace(\"client\");",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { vi } from \"vitest\"; const { fn: fake } = vi; fake(() => 42);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { vi } from \"vitest\"; const { mock } = vi; mock(\"client\");",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const replace = vi.stubGlobal; const alias = replace; alias(\"fetch\", request);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const resolve = send.mockResolvedValue; resolve({});",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { vi } from \"vitest\"; vi.stubGlobal(\"fetch\", async () => new Response());",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { vi as tools } from \"vitest\"; tools.fn(() => 42);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { vitest as tools } from \"vitest\"; tools.fn(() => 42);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import * as tools from \"vitest\"; tools.vi.stubGlobal(\"fetch\", request);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import * as tools from \"@jest/globals\"; tools.jest.fn(() => 42);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { jest as tools } from \"@jest/globals\"; tools.fn(() => 42);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { rs } from \"@rstest/core\"; rs.fn(() => 42);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { rstest as tools } from \"@rstest/core\"; tools.mock(\"client\");",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { rs as mocker } from \"effect-rstest\"; mocker.stubGlobal(\"fetch\", request);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import * as api from \"@rstest/core\"; api.rs.doMock(\"client\", () => ({}));",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "rs.mock(\"client\");",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "rstest.fn(() => 42);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "vi.mock(\"client\", () => ({ send: () => true }));",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "vi.mock(\"client\");",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "vi.doMock(\"client\", () => ({ send: () => true }));",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "vi.importMock(\"client\");",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "vi.mockObject(client);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "jest.replaceProperty(process, \"env\", {});",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "jest.createMockFromModule(\"client\");",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "jest.genMockFromModule(\"client\");",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "jest.setMock(\"client\", {});",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "jest.enableAutomock();",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "vi[\"stubGlobal\"](\"IntersectionObserver\", Observer);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "vi.fn(async () => undefined);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "vi.spyOn(client, \"send\").mockResolvedValue({});",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "vi.spyOn(globalThis, \"fetch\").mockImplementation(async () => new Response());",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "send.mockRejectedValueOnce(new Error());",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "send.mockReturnValueOnce(42);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "send.mockImplementationOnce(() => 42);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "send.mockReturnThis();",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "send.withImplementation(() => 42, () => run());",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "workflow.mockStepResult({ name: \"publish\" }, true);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "workflow.mockStepError({ name: \"publish\" }, new Error(\"failed\"));",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "send[\"mockReturnValue\"](42);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "globalThis.fetch = async () => new Response();",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "window[\"fetch\"] = request;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "fetch = request;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "Object.defineProperty(globalThis, \"fetch\", { value: request });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "Reflect.defineProperty(globalThis, \"fetch\", { value: request });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "Reflect.set(globalThis, \"fetch\", request);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "Object.defineProperties(window, { fetch: { value: request } });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "Object.defineProperties(self, { [\"fetch\"]: { get: () => request } });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "Object.assign(globalThis, { fetch: request });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "Object.assign(window, {}, { [\"fetch\"]: request });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; use({ ...env, TOKEN: \"configured-value\" });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; use({ ...env, TOKEN: env.OTHER_TOKEN });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; function inspect(env) { return { ...env, onEvent() {} }; }",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const settings = {}; use({ ...settings, onEvent() {} });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { clearMocks } from \"@tauri-apps/api/mocks\"; clearMocks();",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { mockIPC } from \"./application\"; mockIPC();",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import * as native from \"@tauri-apps/api/core\"; native.invoke(\"window\");",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const mocks = { mockIPC: observe }; mocks.mockIPC();",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const key = chooseKey(); globalThis[key] = replacement;",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "globalThis[`custom${suffix}`] = value;",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "Object.assign(globalThis, enabled ? { fixtureValue: 1 } : {});",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "Object.assign(navigator, (prepare({ clipboard: replacement }), { fixtureValue: 1 }));",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const { mockClear: clear } = observer; clear();",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const mockReturnValue = transform; mockReturnValue(123);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; function verify() { return null; } verify = realVerify; env.AUTH = { verify };",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; import { verify } from \"./auth\"; env.AUTH = { verify };",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; function verify() { return null; } function configure(verify) { env.AUTH = { verify }; }",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; function verify(verify) { env.AUTH = { verify }; }",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; import { verify } from \"./auth\"; env.AUTH = { verify: verify.bind(null) };",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; function verify() {} function configure(verify) { env.AUTH = { verify: verify.bind(null) }; }",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; function create() { return native; } env.AUTH = create();",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; const factory = { bind() { return native; } }; env.AUTH = factory.bind();",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { runInDurableObject } from \"cloudflare:test\"; runInDurableObject(stub, async (instance, state) => { await state.storage.put(\"key\", \"value\"); });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { runInDurableObject } from \"cloudflare:test\"; runInDurableObject(stub, (instance) => { instance.env.TOKEN = \"token\"; });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { runInDurableObject } from \"cloudflare:test\"; runInDurableObject(stub, (instance) => { vi.spyOn(instance, \"fetch\"); });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { runInDurableObject } from \"other\"; runInDurableObject(stub, (instance) => { instance.fetch = () => null; });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { runInDurableObject } from \"cloudflare:test\"; runInDurableObject(stub, (instance) => { function configure(instance) { instance.fetch = () => null; } });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { runInDurableObject } from \"cloudflare:test\"; function configure(runInDurableObject) { runInDurableObject(stub, (instance) => { instance.fetch = () => null; }); }",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; env.AUTH = enabled ? new Auth(context, env) : existing;",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { withEnv } from \"cloudflare:workers\"; withEnv(enabled ? { TOKEN: \"token\" } : {}, run);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; env.AUTH = existing || new Auth(context, env);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; env.AUTH = (() => null, native);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; env.AUTH = (() => null) ? native : other;",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; const replacement = enabled ? replacement : native; env.AUTH = replacement;",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; env.AUTH = new Auth(context, env);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; env.TOKEN = \"token\";",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; Reflect.deleteProperty(env, \"AUTH\");",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; Object.assign(env, { TOKEN: \"token\", ENABLED: false });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { withEnv } from \"cloudflare:workers\"; withEnv({ TOKEN: \"token\" }, async () => run());",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { withEnv } from \"cloudflare:workers\"; withEnv({ AUTH: new Auth(context, env) }, run);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { env } from \"other\"; env.AUTH = { verify: () => null };",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "function configure(env) { env.AUTH = { verify: () => null }; }",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; function configure(env) { env.AUTH = { verify: () => null }; }",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; const replacement = { ...replacement, TOKEN: \"token\" }; Object.assign(env, replacement);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const controller = new AbortController(); controller.abort();",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const signal = AbortSignal.timeout(10); signal.throwIfAborted();",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "AbortSignal.any([AbortSignal.abort(), new AbortController().signal]);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "vi.spyOn(AbortSignal, 'timeout');",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "vi.spyOn(AbortController.prototype, 'abort');",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "function configure(AbortSignal) { AbortSignal.timeout = timeout; }",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const AbortController = localController; AbortController.prototype.abort = abort;",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "let { mock: replace } = vi; replace = custom; replace('client');",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "let tools = vi; tools = custom; tools.mock('client');",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "var tools = vi; var tools = custom; tools.mock('client');",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "let key = 'clipboard'; key = '__CONFIG__'; Reflect.set(navigator, key, config);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "let { defineProperty: define } = Object; define = custom; define(navigator, 'clipboard', { value: clipboard });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "let target = navigator; target = config; target.clipboard = clipboard;",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "let tools = { mock() {} }; tools.mock('client');",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "let observe = vi.spyOn; observe(navigator.clipboard, 'readText');",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "let create = vi.fn; create();",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "vi.fn.call(vi);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "vi.fn.apply(vi, []);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "vi.fn.apply(vi, [undefined]);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "vi.fn.apply(vi, [, () => 1]);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const create = vi.fn.bind(vi); create();",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "vi.fn.bind(vi, () => 1);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "vi.mock.bind(vi, \"client\");",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "vi.spyOn.call(vi, client, \"send\");",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "Reflect.apply(vi.spyOn, vi, [client, \"send\"]);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const observe = vi.spyOn.bind(vi, client); observe(\"send\");",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "vi.mock.call(vi, \"client\", { spy: true });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "vi.mock.apply(vi, [\"client\", { spy: true }]);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const observe = vi.mock.bind(vi, \"client\", { spy: true }); observe();",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "Reflect.apply(vi.mock, vi, [\"client\", { spy: true }]);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const vi = { mock() {} }; vi.mock.call(vi, \"client\");",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "function instrument(Object) { Object.defineProperty.call(Object, navigator, \"clipboard\", { value: clipboard }); }",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "function instrument(Reflect) { Reflect.apply(vi.mock, vi, [\"client\"]); }",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const navigator = {}; const assign = Object.assign.bind(Object, navigator); assign({ gpu });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "Object.defineProperty.call(Object, window, \"__CONFIG__\", { value: config });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const assign = Object.assign.bind(Object, config); assign({ fetch: request });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const create = alias; const alias = create; create();",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const key = \"__CONFIG__\"; Object.defineProperty(window, key, { value: config });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const key = \"fetch\"; const window = {}; window[key] = request;",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "function update(Object) { const define = Object.defineProperty; define(navigator, \"clipboard\", { value: clipboard }); }",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "function update(Reflect) { const { set } = Reflect; set(navigator, \"gpu\", gpu); }",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const objects = { defineProperty() {} }; objects.defineProperty(navigator, \"clipboard\", { value: clipboard });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const define = Object.defineProperty; const navigator = {}; define(navigator, \"clipboard\", { value: clipboard });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const { assign } = Object; const replacement = { __CONFIG__: config }; assign(window, { ...replacement });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const replacement = { fetch: request }; Object.assign(config, { ...replacement });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const replacement = { ...replacement }; Object.assign(window, { ...replacement });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const key = \"readText\"; navigator.clipboard[key]();",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { vi } from \"vitest\"; const key = \"spyOn\"; vi[key](navigator.clipboard, \"readText\");",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const key = \"mock\"; const vi = { mock() {} }; vi[key](\"client\");",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const { defineProperty } = Object; const key = \"__CONFIG__\"; defineProperty(window, key, { value: config });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "function run(navigator) { const { clipboard } = navigator; clipboard.writeText = write; }",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const navigator = custom; const host = navigator as Navigator; host.clipboard = clipboard;",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "function run(Navigator) { Navigator.prototype.clipboard = clipboard; }",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const Document = custom; Object.defineProperty(Document.prototype, \"querySelector\", { value: find });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const { clipboard } = navigator; clipboard.writeText(\"actual text\");",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const { document: page } = globalThis; page.title = \"Actual title\";",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const host = navigator as Navigator; host.clipboard.writeText(\"actual text\");",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "Object.assign(Document.prototype, { applicationConfiguration: configuration });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const api = { vi: custom }; const { vi: tools } = api; tools.fn(() => 1);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import * as api from \"vitest\"; const { vi: tools } = api; tools.fn();",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import * as api from \"vitest\"; const { vi: tools } = api; tools.mock(\"client\", { spy: true });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const { clipboard: first } = second; const { clipboard: second } = first; first.writeText = write;",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "delete document.documentElement.dataset[\"platform\"];",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "Reflect.deleteProperty(globalThis, \"__APP_API_URL__\");",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "document.cookie = \"session=present\";",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "document.title = \"Ready\";",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const node = document; node.body.textContent = \"Ready\";",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "function run(document) { document.visibilityState = \"hidden\"; }",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const navigator = { clipboard: null }; navigator.clipboard = clipboard;",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const navigator = { userAgentData: null }; navigator.userAgentData = hints;",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const navigator = { clipboard: {} }; navigator.clipboard.writeText = write;",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "function run(localStorage) { localStorage.getItem = read; }",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const first = second.clipboard; const second = first.clipboard; first.writeText = write;",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "localStorage.setItem(\"name\", \"value\");",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "navigator.clipboard.writeText(\"value\");",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const Date = { now }; Date.now = read;",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "function run(Storage) { Storage.prototype.setItem = write; }",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "history.pushState({}, \"\", \"/settings\");",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "document.addEventListener(\"click\", listener);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "Object.assign(document, { appConfiguration: configuration });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const first = second; const second = first; first.fetch = request;",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "function run(window) { const root = window; root.fetch = request; }",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const root = globalThis; const options = { setting: true }; Object.assign(root, options);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const api = { vi: { fn: callback => callback } }; const tools = api; tools.vi.fn(() => 42);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const tools = vi; tools.fn();",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const tools = vi; tools.mock(\"client\", { spy: true });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const vi = { fn: callback => callback }; const tools = vi; tools.fn(() => 42);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const first = second; const second = first; first.fn(() => 42);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { vi } from \"vitest\"; const received = vi.fn();",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const fake = vi.fn; fake();",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const { mock: observe } = vi; observe(\"client\", { spy: true });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const { fn: run } = custom; run(() => 42);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const call = other; const other = call; call(() => 42);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "function run(mock) { mock(\"client\"); }",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "vi.fn(undefined);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "vi.spyOn(console, \"info\");",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "vi.spyOn(globalThis, \"fetch\");",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "vi.mock(import(\"client\"), { spy: true });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "vi.doMock(\"client\", { spy: true });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "vi.mockObject(client, { spy: true });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "vi.mocked(client);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "vi.stubEnv(\"NODE_ENV\", \"test\");",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "vi.useFakeTimers(); vi.setSystemTime(0);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "vi.restoreAllMocks(); vi.clearAllMocks();",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "send.mockReset();",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const vi = { fn: callback => callback }; vi.fn(() => 42);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "function run(vi) { vi.stubGlobal('fetch', request); }",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "Object.defineProperty(globalThis, \"appConfiguration\", { value: configuration });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "Object.assign(globalThis, { appConfiguration: configuration });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "globalThis.appConfiguration = configuration;",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "function setup(CompressionStream) { CompressionStream = stream; }",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "function setup(window) { window.ResizeObserver = Observer; }",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const client = { fetch: request }; client.fetch = request;",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "function run(fetch) { fetch = request; }",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "function run(globalThis) { globalThis.fetch = request; }",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "Object.defineProperty(client, \"fetch\", { value: request });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "Reflect.set(client, \"fetch\", request);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "Object.defineProperties(globalThis, { setting: { value: true } });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "function run(Reflect) { Reflect.set(globalThis, \"fetch\", request); }",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "Object.assign(globalThis, { testSetting: true });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { http, HttpResponse } from \"msw\"; http.get(\"/api\", () => HttpResponse.json({ ok: true }));",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { rs } from \"@rstest/core\"; rs.mock(\"client\", { spy: true });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { rstest as observe } from \"effect-rstest\"; observe.fn();",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const rs = { fn: callback => callback }; rs.fn(() => 42);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "function run(rstest) { rstest.stubGlobal(\"fetch\", request); }",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { rs } from \"./helpers\"; rs.mock(\"client\");",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "FileReader.prototype.readAsText = replacement;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const reader = FileReader.prototype; reader.readAsArrayBuffer = replacement;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const { prototype: reader } = FileReader; const method = `readAsDataURL`; Reflect.set(reader, method, replacement);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "Object.assign(FileReader.prototype, { abort: replacement });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "delete FileReader.prototype.readAsBinaryString;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "IntersectionObserver.prototype.observe = replacement;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const observer = IntersectionObserver.prototype; Object.defineProperty(observer, 'unobserve', { value: replacement });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const { IntersectionObserver: Observer } = globalThis; const method = 'takeRecords'; Observer.prototype[method] = replacement;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "Reflect.deleteProperty(IntersectionObserver.prototype, 'disconnect');",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "ResizeObserver.prototype.observe = replacement;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const { prototype: observer } = ResizeObserver; Object.assign(observer, { unobserve: replacement });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "Object.defineProperties(ResizeObserver.prototype, { disconnect: { value: replacement } });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "MutationObserver.prototype.observe = replacement;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const observer = MutationObserver.prototype; observer[`takeRecords`] = replacement;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "Reflect.set(MutationObserver.prototype, 'disconnect', replacement);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "new FileReader().readAsText(file);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const observer = new IntersectionObserver(callback); observer.observe(element); observer.unobserve(element); observer.disconnect(); observer.takeRecords();",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const observer = new ResizeObserver(callback); observer.observe(element); observer.unobserve(element); observer.disconnect();",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const observer = new MutationObserver(callback); observer.observe(element, options); observer.disconnect(); observer.takeRecords();",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "vi.spyOn(FileReader.prototype, 'readAsText');",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "vi.spyOn(IntersectionObserver.prototype, 'observe');",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "vi.spyOn(ResizeObserver.prototype, 'disconnect');",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "vi.spyOn(MutationObserver.prototype, 'takeRecords');",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "function configure(FileReader) { FileReader.prototype.readAsText = replacement; }",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { IntersectionObserver } from './application'; IntersectionObserver.prototype.observe = replacement;",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const ResizeObserver = ApplicationObserver; ResizeObserver.prototype.observe = replacement;",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "function configure(MutationObserver) { Object.assign(MutationObserver.prototype, { observe: replacement }); }",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const method = chooseMethod(); FileReader.prototype[method] = replacement;",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "FileReader.prototype.readAsText = instrumentedRead;",
+    "file": "browser.ts",
+    "count": 0
+  },
+  {
+    "code": "Object.assign(IntersectionObserver.prototype, { observe: instrumentedObserve });",
+    "file": "browser.ts",
+    "count": 0
+  },
+  {
+    "code": "Object.defineProperty(ResizeObserver.prototype, 'disconnect', { value: instrumentedDisconnect });",
+    "file": "browser.ts",
+    "count": 0
+  },
+  {
+    "code": "MutationObserver.prototype.takeRecords = instrumentedTakeRecords;",
+    "file": "browser.ts",
+    "count": 0
+  },
+  {
+    "code": "export default { outboundService: () => Response.json({ tools: [] }) };",
+    "file": "vitest.config.mts",
+    "count": 1
+  },
+  {
+    "code": "export default { serviceBindings: { API: async () => new Response(\"ok\") } };",
+    "file": "vitest.config.mts",
+    "count": 1
+  },
+  {
+    "code": "async function reply() { return Response.redirect(\"https://example.com\"); } export default { outboundService: reply };",
+    "file": "vitest.config.mts",
+    "count": 1
+  },
+  {
+    "code": "const reply = () => Response.error(); const alias = reply; export default { serviceBindings: { API: alias } };",
+    "file": "vitest.config.mts",
+    "count": 1
+  },
+  {
+    "code": "function response(request) { if (request) return Response.json({}); return new Response(); } export default { outboundService: (request) => response(request) };",
+    "file": "vitest.config.mts",
+    "count": 1
+  },
+  {
+    "code": "function response() { return new Response(); } function upstream(name) { return async (request) => response(request, name); } export default { serviceBindings: { API: upstream(\"api\") } };",
+    "file": "vitest.config.mts",
+    "count": 1
+  },
+  {
+    "code": "const responder = async () => { const value = Response.json({}); return await value; }; const bindings = { API: responder }; export default { serviceBindings: { ...bindings } };",
+    "file": "vitest.config.mts",
+    "count": 1
+  },
+  {
+    "code": "const key = \"outboundService\"; export default { [key]: () => enabled ? new Response() : fetch(url) };",
+    "file": "vitest.config.mts",
+    "count": 1
+  },
+  {
+    "code": "export default { outboundService: () => { switch (mode) { case \"ok\": return new Response(); default: return fetch(url); } } };",
+    "file": "vitest.config.mts",
+    "count": 1
+  },
+  {
+    "code": "export default { outboundService: () => { try { return fetch(url); } catch { return Response.error(); } } };",
+    "file": "vitest.config.mts",
+    "count": 1
+  },
+  {
+    "code": "export default { serviceBindings: { API: \"actual-worker\", STORAGE: { name: \"storage\" } } };",
+    "file": "vitest.config.ts",
+    "count": 0
+  },
+  {
+    "code": "export default { outboundService: (request) => fetch(request), serviceBindings: { API: (request) => env.ASSETS.fetch(request) } };",
+    "file": "vitest.config.ts",
+    "count": 0
+  },
+  {
+    "code": "import { http, getResponse } from \"msw\"; const handlers = [http.get(\"*\", () => Response.json({}))]; export default { outboundService: (request) => getResponse(handlers, request) };",
+    "file": "vitest.config.ts",
+    "count": 0
+  },
+  {
+    "code": "import { http, getResponse } from \"msw\"; export default { serviceBindings: { API: (request) => getResponse([http.all(\"*\", () => new Response())], request) } };",
+    "file": "vitest.config.ts",
+    "count": 0
+  },
+  {
+    "code": "import { http, getResponse } from \"msw\"; function upstream(name) { const handlers = [http.all(\"*\", () => new Response(name))]; return async (request) => { const response = await getResponse(handlers, request); if (!response) throw new Error(name); return response; }; } export default { serviceBindings: { API: upstream(\"api\") } };",
+    "file": "vitest.config.ts",
+    "count": 0
+  },
+  {
+    "code": "const Response = custom; export default { outboundService: () => Response.json({}) };",
+    "file": "vitest.config.ts",
+    "count": 0
+  },
+  {
+    "code": "export default { outboundService: () => { function unused() { return new Response(); } return fetch(url); } };",
+    "file": "vitest.config.ts",
+    "count": 0
+  },
+  {
+    "code": "function recursive() { return recursive(); } export default { outboundService: recursive };",
+    "file": "vitest.config.ts",
+    "count": 0
+  },
+  {
+    "code": "const original = router.navigate; router.navigate = async () => { throw new Error('failed'); }; try { await run(); } finally { router.navigate = original; }",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const alias = router; const original = alias.navigate; router.navigate = () => undefined; alias.navigate = original;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const key = 'navigate'; const original = router[key]; router[`navigate`] = function () {}; router.navigate = original;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const original = client.send; function replacement() { return false; } client.send = replacement; client.send = original;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const original = client.send; client.send = (...args) => Reflect.apply(original, this, args); client.send = original;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const original = client.send; client.send = async function (...args) { return Reflect.apply(original, this, args); }; client.send = original;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const original = client.send; client.send = function* (...args) { return Reflect.apply(original, this, args); }; client.send = original;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const original = client.send; client.send = function (...args) { args.reverse(); return Reflect.apply(original, this, args); }; client.send = original;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const original = client.send; client.send = function (...args) { Reflect.set(args, 0, 'changed'); return Reflect.apply(original, this, args); }; client.send = original;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const original = client.send; client.send = function (...args) { Reflect.apply(original, this, args); return false; }; client.send = original;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const original = client.send; client.send = function (...args) { Reflect.apply(original, this, args); throw new Error('failed'); }; client.send = original;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const original = client.send; client.send = function (...args) { args[0] = 'changed'; return Reflect.apply(original, this, args); }; client.send = original;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const original = client.send; client.send = function (...args) { return Reflect.apply(original, other, args); }; client.send = original;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const original = client.send; client.send = function (...args) { throw new Error('failed'); return Reflect.apply(original, this, args); }; client.send = original;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { client } from './client'; const original = client.send; client.send = () => false; client.send = original;",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const original = router.navigate; router.navigate = () => false; other.navigate = original;",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const original = router.navigate; router.navigate = () => false; router.refresh = original;",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const original = router.navigate; other.navigate = () => false; router.navigate = original;",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const original = router.navigate; function configure(router) { router.navigate = () => false; } router.navigate = original;",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const original = router.navigate; router.navigate = () => false; function restore(original) { router.navigate = original; }",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const original = router.navigate; router.navigate = original;",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const callbacks = {}; callbacks.onReady = () => false;",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const original = client.send; client.send = function (...args) { calls.push(args); return Reflect.apply(original, this, args); }; client.send = original;",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const original = client.send; client.send = function (...args) { return Reflect.apply(original, this, args); }; client.send = original;",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const original = configuration.options; configuration.options = { onReady: () => {} }; configuration.options = original;",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const original = window.onmessage; window.onmessage = () => {}; window.onmessage = original;",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const original = document.onclick; document.onclick = () => {}; document.onclick = original;",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { configuration } from './configuration'; configuration.callback = () => false;",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const key = selectKey(); const original = router[key]; router[key] = () => false; router[key] = original;",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import type {Page as BrowserPage} from \"@playwright/test\"; async function attach(page: BrowserPage) { await page.route(\"**/*\", route => route.fulfill({body: \"fake\"})); }",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import type {Route} from \"playwright\"; async function handler(route: Route) { await route.fulfill({status: 503}); }",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { Hono } from \"hono\"; new Hono().request(\"/\", {}, {API: {fetch: async () => new Response(\"fake\")}});",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { Hono as Router } from \"hono\"; const app = new Router().get(\"/\", handler); const bindings = {TOKEN: {get: () => \"secret\"}}; app.request(\"/\", {}, bindings);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { OpenAPIHono } from \"@hono/zod-openapi\"; function app() { return new OpenAPIHono().route(\"/\", routes); } app().request(\"/\", {}, {AUTH_SERVICE: {authorize: () => true}});",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { Hono } from \"hono\"; const app = new Hono(); function bindings() { return {AUTH: {verify: () => true}}; } app.request(\"/\", {}, bindings());",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { Hono } from \"hono\"; const app = new Hono(); function fixture() { const env = {AUTH: {verify: () => true}}; return {env}; } function send(env) { return app.request(\"/\", {}, env); } const {env} = fixture(); send(env);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { Hono } from \"another-router\"; new Hono().request(\"/\", {}, {API: {get: () => null}});",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { Hono } from \"hono\"; function run(Hono) { new Hono().request(\"/\", {}, {API: {get: () => null}}); }",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { Hono } from \"hono\"; new Hono().request(\"/\", {}, {TOKEN: \"value\", FLAGS: {enabled: true}});",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { Hono } from \"hono\"; import {env} from \"cloudflare:workers\"; new Hono().request(\"/\", {}, env);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { Hono } from \"hono\"; import {Service} from \"./service\"; new Hono().request(\"/\", {}, {API: new Service()});",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { Hono } from \"hono\"; import {FrontierAuth} from \"../src/frontier-auth\"; new Hono().request(\"/\", {}, {AUTH_SERVICE: new FrontierAuth(state, env)});",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { Hono } from \"hono\"; import {env} from \"cloudflare:workers\"; new Hono().request(\"/\", {}, {EVENTS_SERVICE: env.EVENTS_SERVICE});",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { Hono } from \"hono\"; const handlers = {onEvent() {}}; new Hono().request(\"/\", {}, handlers);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { Hono } from \"hono\"; function circular() { return circular().env; } new Hono().request(\"/\", {}, circular());",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import Knock from \"@knocklabs/node\"; new Knock({ fetch: () => Promise.resolve(Response.json({})) });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import Knock from \"@knocklabs/node\"; const response = new Response(); new Knock({ fetch: async () => response });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import Knock from \"@knocklabs/node\"; import { HttpResponse } from \"msw\"; new Knock({ fetch: () => HttpResponse.json({}) });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import Knock from \"@knocklabs/node\"; import { HttpResponse as Response } from \"msw\"; new Knock({ fetch: () => new Response(\"ok\") });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import Knock from \"@knocklabs/node\"; import * as MSW from \"msw\"; new Knock({ fetch: () => MSW.HttpResponse.text(\"ok\") });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import Knock from \"@knocklabs/node\"; new Knock({ fetch: async () => Response.json({}) });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import Client from \"@knocklabs/node\"; const Alias = Client; const fetcher = async () => new Response(\"ok\"); const options = { fetch: fetcher }; new Alias(options);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { Knock as Client } from \"@knocklabs/node\"; new Client({ fetch() { return Response.json({}); } });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import * as SDK from \"@knocklabs/node\"; new SDK.Knock({ fetch: () => Response.error() });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import * as SDK from \"@knocklabs/node\"; const { default: Client } = SDK; new Client({ fetch: () => Response.redirect(\"https://example.test\") });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import Knock from \"@knocklabs/node\"; const options = { fetch: () => Response.json({}) }; new Knock({ ...options, apiKey: \"test\" });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import Knock from \"@knocklabs/node\"; const options = { fetch: () => Response.json({}) }; new Knock({ fetch, ...options });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import Knock from \"@knocklabs/node\"; function response() { return Response.json({}); } new Knock({ fetch: async () => response() });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import Knock from \"@knocklabs/node\"; new Knock({ fetch: async request => request.method === \"GET\" ? Response.json({ connections: [] }) : Response.json({ workflow_run_id: \"run\" }) });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import Knock from \"@knocklabs/node\"; function options() { return { fetch: () => new Response() }; } new Knock(options());",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import Knock from \"@knocklabs/node\"; new Knock(enabled ? { fetch: () => Response.json({}) } : { fetch });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import Knock from \"@knocklabs/node\"; new Knock({ fetch: (...args) => Promise.resolve(fetch(...args)) });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import Knock from \"@knocklabs/node\"; const Promise = other; new Knock({ fetch: () => Promise.resolve(Response.json({})) });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import Knock from \"@knocklabs/node\"; new Knock({ apiKey: \"test\" });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import Knock from \"@knocklabs/node\"; new Knock({ fetch });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import Knock from \"@knocklabs/node\"; new Knock({ fetch: globalThis.fetch.bind(globalThis) });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import Knock from \"@knocklabs/node\"; const observed = vi.spyOn(globalThis, \"fetch\"); new Knock({ fetch: observed });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import Knock from \"@knocklabs/node\"; new Knock({ fetch: (...args) => fetch(...args) });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import Knock from \"@knocklabs/node\"; const old = { fetch: () => Response.json({}) }; new Knock({ ...old, fetch });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import Knock from \"@knocklabs/node\"; const old = { fetch: () => Response.json({}) }; const actual = { fetch }; new Knock({ ...old, ...actual });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import Knock from \"@knocklabs/node\"; const old = { fetch: () => Response.json({}) }; new Knock({ ...old, ...unknown });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import Knock from \"unrelated\"; new Knock({ fetch: () => Response.json({}) });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import Knock from \"@knocklabs/node\"; function run(Knock) { new Knock({ fetch: () => Response.json({}) }); }",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import Knock from \"@knocklabs/node\"; new Knock({ onResponse: () => Response.json({}), fetch });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import Knock from \"@knocklabs/node\"; const options = { ...options }; new Knock(options);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const transport: typeof fetch = async () => Response.json({});",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const transport: typeof globalThis.fetch = () => Promise.resolve(new Response(\"ok\"));",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const transport: typeof window.fetch = async () => Response.error();",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "type Transport = typeof fetch; const transport: Transport = async () => Response.json({});",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "type Original = typeof fetch; type Transport = Original; const transport: Transport = async () => new Response();",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { HttpResponse } from \"msw\"; const transport: typeof fetch = async () => HttpResponse.json({});",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "type Transport = typeof fetch; function run(fetch) { const transport: Transport = async () => new Response(); }",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const native = globalThis.fetch; const transport: typeof native = async () => Response.json({});",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "const factory = () => Response.json({});",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const factory: () => Response = () => Response.json({});",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "type Factory = () => Promise<Response>; const factory: Factory = async () => new Response();",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const transport: typeof fetch = fetch;",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const transport: typeof fetch = (...args) => fetch(...args);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const transport: typeof fetch = vi.spyOn(globalThis, \"fetch\");",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const transport: typeof fetch = globalThis.fetch.bind(globalThis);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "function run(fetch) { const transport: typeof fetch = async () => Response.json({}); }",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "function run(globalThis) { const transport: typeof globalThis.fetch = async () => Response.json({}); }",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "function run(window) { const transport: typeof window.fetch = async () => Response.json({}); }",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { fetch } from \"other\"; const transport: typeof fetch = async () => Response.json({});",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "type Transport = typeof fetch; function run() { type Transport = () => Promise<Response>; const transport: Transport = async () => new Response(); }",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "type First = Second; type Second = First; const transport: First = async () => new Response();",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const observer: MockInstance<typeof fetch> = vi.spyOn(globalThis, \"fetch\");",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { mock } from \"bun:test\"; mock.module(\"./client\", () => ({ send: () => true }));",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { mock as fake } from \"bun:test\"; fake.module(\"client\", () => ({}));",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { mock } from \"bun:test\"; const { module: replace } = mock; replace(\"client\", () => ({}));",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { mock } from \"bun:test\"; mock.module.call(mock, \"client\", () => ({}));",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import * as bt from \"bun:test\"; bt.mock.module(\"client\", () => ({}));",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import * as bt from \"bun:test\"; const { mock } = bt; mock.module(\"client\", () => ({}));",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { mock } from \"bun:test\"; mock(() => 42);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { mock as fake } from \"bun:test\"; fake(async () => undefined);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { mock } from \"bun:test\"; const create = mock; create(() => 42);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import * as bt from \"bun:test\"; bt.mock(() => 42);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import * as bt from \"bun:test\"; const { mock: fake } = bt; fake(() => 42);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { mock } from \"bun:test\"; mock().mockReturnValue(42);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { spyOn } from \"bun:test\"; spyOn(client, \"send\").mockResolvedValue({});",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import * as bt from \"bun:test\"; bt.spyOn(globalThis, \"fetch\").mockImplementation(async () => new Response());",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { vi } from \"bun:test\"; vi.fn(() => 42);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { vi } from \"bun:test\"; vi.mock(\"client\", () => ({}));",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { jest } from \"bun:test\"; jest.fn(() => 42);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { jest as tools } from \"bun:test\"; tools.mock(\"client\", () => ({}));",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import * as bt from \"bun:test\"; bt.vi.fn(() => 42);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import * as bt from \"bun:test\"; const { jest: tools } = bt; tools.fn(() => 42);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { vi } from \"bun:test\"; vi.mock(\"client\", { spy: true });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import * as bt from \"bun:test\"; bt.jest.mock(\"client\", { spy: true });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { mock } from \"bun:test\"; mock.module(\"client\", { spy: true });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { mock } from \"bun:test\"; const observer = mock();",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { mock } from \"bun:test\"; mock(undefined);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import * as bt from \"bun:test\"; bt.mock();",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { spyOn } from \"bun:test\"; spyOn(console, \"info\");",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import * as bt from \"bun:test\"; bt.spyOn(globalThis, \"fetch\");",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { mock } from \"bun:test\"; mock.restore(); mock.clearAllMocks();",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { vi } from \"bun:test\"; vi.fn(); vi.spyOn(client, \"send\");",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { jest } from \"bun:test\"; jest.fn(); jest.restoreAllMocks();",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { mock } from \"./helpers\"; mock(() => 42); mock.module(\"client\", () => ({}));",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import * as helpers from \"./helpers\"; helpers.mock(() => 42);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { mock } from \"bun:test\"; function run(mock) { mock(() => 42); }",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "const mock = (value) => value; mock(() => 42);",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "worker.fetch(request, { CACHE: { get: async () => \"x\" } } as unknown as Env, {} as ExecutionContext);",
+    "file": "worker.test.ts",
+    "count": 2
+  },
+  {
+    "code": "new Counter({ storage: { get: async () => 1 } } as unknown as DurableObjectState, env);",
+    "file": "worker.test.ts",
+    "count": 1
+  },
+  {
+    "code": "const step = { do: async (_name: string, fn: () => unknown) => fn() } as unknown as WorkflowStep;",
+    "file": "worker.test.ts",
+    "count": 1
+  },
+  {
+    "code": "workflow.run({ payload: {} } as WorkflowEvent<unknown>, step);",
+    "file": "worker.test.ts",
+    "count": 1
+  },
+  {
+    "code": "const context = {} as ExecutionContext;",
+    "file": "worker.test.ts",
+    "count": 1
+  },
+  {
+    "code": "const context = <ExecutionContext>{ waitUntil() {} };",
+    "file": "worker.test.ts",
+    "count": 1
+  },
+  {
+    "code": "const cache = { get: async () => null } satisfies Partial<KVNamespace> as KVNamespace;",
+    "file": "worker.test.ts",
+    "count": 1
+  },
+  {
+    "code": "const db = ({ prepare: () => statement }) as D1Database;",
+    "file": "worker.test.ts",
+    "count": 1
+  },
+  {
+    "code": "const bucket = { get: async () => null }! as R2Bucket;",
+    "file": "worker.test.ts",
+    "count": 1
+  },
+  {
+    "code": "const storage = { get: async () => 1 } as unknown as DurableObjectStorage;",
+    "file": "worker.test.ts",
+    "count": 1
+  },
+  {
+    "code": "const service = { fetch: async () => new Response() } satisfies Fetcher;",
+    "file": "worker.test.ts",
+    "count": 1
+  },
+  {
+    "code": "const namespace = { idFromName: () => id } as unknown as DurableObjectNamespace;",
+    "file": "worker.test.ts",
+    "count": 1
+  },
+  {
+    "code": "class FakeQueue implements Queue { async send() {} }",
+    "file": "worker.test.ts",
+    "count": 1
+  },
+  {
+    "code": "const FakeKv = class implements KVNamespace {};",
+    "file": "worker.test.ts",
+    "count": 1
+  },
+  {
+    "code": "class FakeContext implements Partial<ExecutionContext>, ExecutionContext {}",
+    "file": "worker.test.ts",
+    "count": 1
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; worker.fetch(request, { ...env } as Env, context);",
+    "file": "worker.test.ts",
+    "count": 0
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; const bindings = { ...env, TOKEN: \"token\" } as unknown as Env;",
+    "file": "worker.test.ts",
+    "count": 0
+  },
+  {
+    "code": "import { createExecutionContext } from \"cloudflare:test\"; const context = createExecutionContext() as ExecutionContext;",
+    "file": "worker.test.ts",
+    "count": 0
+  },
+  {
+    "code": "const context = existing as unknown as ExecutionContext;",
+    "file": "worker.test.ts",
+    "count": 0
+  },
+  {
+    "code": "const options = { retries: 1 } as QueueOptions;",
+    "file": "worker.test.ts",
+    "count": 0
+  },
+  {
+    "code": "const queue = { items: [] } as unknown as Cloudflare.Queue;",
+    "file": "worker.test.ts",
+    "count": 0
+  },
+  {
+    "code": "class Counter implements Disposable { [Symbol.dispose]() {} }",
+    "file": "worker.test.ts",
+    "count": 0
+  },
+  {
+    "code": "class Jobs extends Queue {}",
+    "file": "worker.test.ts",
+    "count": 0
+  },
+  {
+    "code": "export const context = {} as ExecutionContext;",
+    "file": "worker.ts",
+    "count": 0
+  },
+  {
+    "code": "export class MemoryQueue implements Queue { async send() {} }",
+    "file": "worker.ts",
+    "count": 0
+  },
+  {
+    "code": "import { expect, it, vi } from \"vite-plus/test\";\n\nimport { helper } from \"@/util\";\n\nvi.mock(\"@/util\", () => ({ helper: 2 }));\nconst fetchStub = vi.fn(async () => new Response(\"{}\"));\nvi.stubGlobal(\"fetch\", fetchStub);\n\nit(\"reads helper\", () => {\n  expect(helper).toBe(2);\n});",
+    "file": "money.test.ts",
+    "count": 3
+  },
+  {
+    "code": "import { expect } from \"vite-plus/test\"; globalThis.fetch = replacement;",
+    "file": "support.ts",
+    "count": 1
+  },
+  {
+    "code": "globalThis.history.pushState = push; Object.defineProperty(navigator, \"clipboard\", { value: clipboard }); Document.prototype.querySelector = find; Object.defineProperty(Navigator.prototype, \"clipboard\", { value: clipboard }); const key = \"clipboard\"; const { defineProperty } = Object; defineProperty(Navigator.prototype, key, { value: clipboard }); const replacement = { querySelector: find }; Object.assign(Document.prototype, { ...replacement }); const assign = Object.assign.bind(Object, Document.prototype); assign({ querySelector: find }); Object.defineProperty.call(Object, navigator, \"clipboard\", { value: clipboard }); Reflect.apply(Reflect.set, Reflect, [navigator, \"gpu\", gpu]);",
+    "file": "navigation.ts",
+    "count": 0
+  },
+  {
+    "code": "globalThis.history.pushState = push; Object.defineProperty(navigator, \"clipboard\", { value: clipboard }); Document.prototype.querySelector = find; Object.defineProperty(Navigator.prototype, \"clipboard\", { value: clipboard }); const key = \"clipboard\"; const { defineProperty } = Object; defineProperty(Navigator.prototype, key, { value: clipboard }); const replacement = { querySelector: find }; Object.assign(Document.prototype, { ...replacement }); const assign = Object.assign.bind(Object, Document.prototype); assign({ querySelector: find }); Object.defineProperty.call(Object, navigator, \"clipboard\", { value: clipboard }); Reflect.apply(Reflect.set, Reflect, [navigator, \"gpu\", gpu]);",
+    "file": "browser.ts",
+    "count": 0
+  },
+  {
+    "code": "globalThis.history.pushState = push; Object.defineProperty(navigator, \"clipboard\", { value: clipboard }); Document.prototype.querySelector = find; Object.defineProperty(Navigator.prototype, \"clipboard\", { value: clipboard }); const key = \"clipboard\"; const { defineProperty } = Object; defineProperty(Navigator.prototype, key, { value: clipboard }); const replacement = { querySelector: find }; Object.assign(Document.prototype, { ...replacement }); const assign = Object.assign.bind(Object, Document.prototype); assign({ querySelector: find }); Object.defineProperty.call(Object, navigator, \"clipboard\", { value: clipboard }); Reflect.apply(Reflect.set, Reflect, [navigator, \"gpu\", gpu]);",
+    "file": "runtime.ts",
+    "count": 0
+  },
+  {
+    "code": " globalThis.history.pushState = push;",
+    "file": "browser.test.ts",
+    "count": 1
+  },
+  {
+    "code": " globalThis.history.pushState = push;",
+    "file": "browser.fixture.ts",
+    "count": 1
+  },
+  {
+    "code": "import { vi } from \"vitest\"; globalThis.history.pushState = push;",
+    "file": "browser.ts",
+    "count": 1
+  },
+  {
+    "code": "import { test } from \"node:test\"; globalThis.history.pushState = push;",
+    "file": "browser.ts",
+    "count": 1
+  },
+  {
+    "code": "import { test } from \"bun:test\"; globalThis.history.pushState = push;",
+    "file": "browser.ts",
+    "count": 1
+  },
+  {
+    "code": "import { test } from \"@rstest/core\"; globalThis.history.pushState = push;",
+    "file": "browser.ts",
+    "count": 1
+  },
+  {
+    "code": "import { it } from \"effect-rstest\"; globalThis.history.pushState = push;",
+    "file": "browser.ts",
+    "count": 1
+  },
+  {
+    "code": "vi.mock(\"client\");",
+    "file": "browser.ts",
+    "count": 1
+  },
+  {
+    "code": "const host = <Navigator>navigator; host.clipboard = clipboard;",
+    "file": "native.test.ts",
+    "count": 1
+  },
+  {
+    "code": "export default { outboundService: () => new Response() };",
+    "file": "runtime.config.ts",
+    "count": 0
+  },
+  {
+    "code": "const NativeResponse = Response; export default { outboundService: () => new NativeResponse(\"ok\") };",
+    "file": "vitest.config.ts",
+    "count": 1
+  },
+  {
+    "code": "const NativeResponse = Response; export default { outboundService: () => new NativeResponse(\"ok\") };",
+    "file": "vitest.config.mts",
+    "count": 1
+  },
+  {
+    "code": "const NativeResponse = Response; export default { outboundService: () => new NativeResponse(\"ok\") };",
+    "file": "vitest.config.cts",
+    "count": 1
+  },
+  {
+    "code": "const NativeResponse = Response; export default { outboundService: () => new NativeResponse(\"ok\") };",
+    "file": "vitest.config.js",
+    "count": 1
+  },
+  {
+    "code": "const NativeResponse = Response; export default { outboundService: () => new NativeResponse(\"ok\") };",
+    "file": "vitest.config.mjs",
+    "count": 1
+  },
+  {
+    "code": "const NativeResponse = Response; module.exports = { outboundService: () => new NativeResponse(\"ok\") };",
+    "file": "vitest.config.cjs",
+    "count": 1
+  },
+  {
+    "code": "const NativeResponse = Response; export default { outboundService: () => new NativeResponse(\"ok\") };",
+    "file": "windows\\vitest.config.ts",
+    "count": 1
+  },
+  {
+    "code": "const original = router.navigate; router.navigate = () => false; router.navigate = original;",
+    "file": "runtime.ts",
+    "count": 0
+  },
+  {
+    "code": "import {chromium as engine} from \"@playwright/test\"; const browser = await engine.launch(); const context = await browser.newContext(); const page = await context.newPage(); await page.route(\"**/*\", async route => {await route.fulfill({body: \"fake\"});});",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import {chromium as engine} from \"@playwright/test\"; const browser = await engine.launch(); const context = await browser.newContext(); const page = await context.newPage(); await page.route(\"**/*\", async route => {await route.fulfill(enabled ? {body: \"fake\"} : native);});",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import {chromium as engine} from \"@playwright/test\"; const browser = await engine.launch(); const context = await browser.newContext(); const page = await context.newPage(); await page.route(\"**/*\", async route => {await route.fulfill(options || {json: {ok: true}});});",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import {chromium as engine} from \"@playwright/test\"; const browser = await engine.launch(); const context = await browser.newContext(); const page = await context.newPage(); await page.route(\"**/*\", async route => {await route.fulfill({body: enabled ? originalBody : \"fallback\"});});",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import {chromium as engine} from \"@playwright/test\"; const browser = await engine.launch(); const context = await browser.newContext(); const page = await context.newPage(); await page.route(\"**/*\", async route => {await route.fulfill({status: response.status ?? 503});});",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import {chromium as engine} from \"@playwright/test\"; const browser = await engine.launch(); const context = await browser.newContext(); const page = await context.newPage(); await page.route(\"**/*\", async route => {const response = {status: 503, body: \"offline\"}; await route.fulfill(response);});",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import {chromium as engine} from \"@playwright/test\"; const browser = await engine.launch(); const context = await browser.newContext(); const page = await context.newPage(); await page.route(\"**/*\", async route => {const alias = route; await alias[\"fulfill\"]({json: {ok: true}});});",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import {chromium as engine} from \"@playwright/test\"; const browser = await engine.launch(); const context = await browser.newContext(); const page = await context.newPage(); await page.route(\"**/*\", async route => {const payload = {body: \"fake\"}; await route.fulfill({...payload});});",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import {chromium as engine} from \"@playwright/test\"; const browser = await engine.launch(); const context = await browser.newContext(); const page = await context.newPage(); await page.route(\"**/*\", async route => {const status = 503; await route.fulfill({[\"status\"]: status});});",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import {chromium} from \"playwright\"; const browser = await chromium.launch(); const page = await browser.newPage(); await page.route(\"**/*\", async route => {await route.continue();});",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import {chromium} from \"playwright\"; const browser = await chromium.launch(); const page = await browser.newPage(); await page.route(\"**/*\", async route => {await route.fallback();});",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import {chromium} from \"playwright\"; const browser = await chromium.launch(); const page = await browser.newPage(); await page.route(\"**/*\", async route => {const response = await route.fetch(); await route.fulfill({response});});",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import {chromium} from \"playwright\"; const browser = await chromium.launch(); const page = await browser.newPage(); await page.route(\"**/*\", async route => {const response = await getResponse(handlers, request); await route.fulfill({status: response.status, headers: Object.fromEntries(response.headers), body: Buffer.from(await response.arrayBuffer())});});",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import {chromium} from \"playwright\"; const browser = await chromium.launch(); const page = await browser.newPage(); await page.route(\"**/*\", async route => {function nested(route) { return route.fulfill({body: \"unrelated\"}); }});",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import {chromium} from \"playwright\"; const browser = await chromium.launch(); const page = await browser.newPage(); await page.route(\"**/*\", async route => {const response = {...response}; await route.fulfill(response);});",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import {chromium} from \"playwright\"; const page = router; page.route(\"/order\", route => route.fulfill({status: 200, body: \"domain value\"}));",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "export default {outboundService: () => new Response(\"fake\"), serviceBindings: {API: () => Response.json({ok: true})}};",
+    "file": "vitest.native.config.mts",
+    "count": 2
+  },
+  {
+    "code": "import {getResponse, http} from \"msw\"; const handlers = [http.all(\"*\", () => new Response(\"network\"))]; export default {outboundService: request => getResponse(handlers, request), serviceBindings: {API: \"actual-worker\", STORAGE: {name: \"storage\"}}};",
+    "file": "vitest.native.config.mts",
+    "count": 0
+  },
+  {
+    "code": "import {nativeBinding} from \"./bindings\"; export default {serviceBindings: {API: nativeBinding}, outboundService: request => fetch(request)};",
+    "file": "vitest.native.config.mts",
+    "count": 0
+  },
+  {
+    "code": "export default {outboundService: () => new Response(\"fake\"), serviceBindings: {API: () => Response.json({ok: true})}};",
+    "file": "vitest.r2.config.mts",
+    "count": 2
+  },
+  {
+    "code": "import {getResponse, http} from \"msw\"; const handlers = [http.all(\"*\", () => new Response(\"network\"))]; export default {outboundService: request => getResponse(handlers, request), serviceBindings: {API: \"actual-worker\", STORAGE: {name: \"storage\"}}};",
+    "file": "vitest.r2.config.mts",
+    "count": 0
+  },
+  {
+    "code": "import {nativeBinding} from \"./bindings\"; export default {serviceBindings: {API: nativeBinding}, outboundService: request => fetch(request)};",
+    "file": "vitest.r2.config.mts",
+    "count": 0
+  },
+  {
+    "code": "export default {outboundService: () => new Response(\"fake\"), serviceBindings: {API: () => Response.json({ok: true})}};",
+    "file": "vitest.flags.config.ts",
+    "count": 2
+  },
+  {
+    "code": "import {getResponse, http} from \"msw\"; const handlers = [http.all(\"*\", () => new Response(\"network\"))]; export default {outboundService: request => getResponse(handlers, request), serviceBindings: {API: \"actual-worker\", STORAGE: {name: \"storage\"}}};",
+    "file": "vitest.flags.config.ts",
+    "count": 0
+  },
+  {
+    "code": "import {nativeBinding} from \"./bindings\"; export default {serviceBindings: {API: nativeBinding}, outboundService: request => fetch(request)};",
+    "file": "vitest.flags.config.ts",
+    "count": 0
+  },
+  {
+    "code": "export default {outboundService: () => new Response(\"fake\"), serviceBindings: {API: () => Response.json({ok: true})}};",
+    "file": "vitest.permissions.config.cts",
+    "count": 2
+  },
+  {
+    "code": "import {getResponse, http} from \"msw\"; const handlers = [http.all(\"*\", () => new Response(\"network\"))]; export default {outboundService: request => getResponse(handlers, request), serviceBindings: {API: \"actual-worker\", STORAGE: {name: \"storage\"}}};",
+    "file": "vitest.permissions.config.cts",
+    "count": 0
+  },
+  {
+    "code": "import {nativeBinding} from \"./bindings\"; export default {serviceBindings: {API: nativeBinding}, outboundService: request => fetch(request)};",
+    "file": "vitest.permissions.config.cts",
+    "count": 0
+  },
+  {
+    "code": "export default {outboundService: () => new Response(\"fake\"), serviceBindings: {API: () => Response.json({ok: true})}};",
+    "file": "vitest.browser.integration.config.mjs",
+    "count": 2
+  },
+  {
+    "code": "import {getResponse, http} from \"msw\"; const handlers = [http.all(\"*\", () => new Response(\"network\"))]; export default {outboundService: request => getResponse(handlers, request), serviceBindings: {API: \"actual-worker\", STORAGE: {name: \"storage\"}}};",
+    "file": "vitest.browser.integration.config.mjs",
+    "count": 0
+  },
+  {
+    "code": "import {nativeBinding} from \"./bindings\"; export default {serviceBindings: {API: nativeBinding}, outboundService: request => fetch(request)};",
+    "file": "vitest.browser.integration.config.mjs",
+    "count": 0
+  },
+  {
+    "code": "export default {outboundService: () => new Response(\"fake\"), serviceBindings: {API: () => Response.json({ok: true})}};",
+    "file": "vitest.local-worker.config.js",
+    "count": 2
+  },
+  {
+    "code": "import {getResponse, http} from \"msw\"; const handlers = [http.all(\"*\", () => new Response(\"network\"))]; export default {outboundService: request => getResponse(handlers, request), serviceBindings: {API: \"actual-worker\", STORAGE: {name: \"storage\"}}};",
+    "file": "vitest.local-worker.config.js",
+    "count": 0
+  },
+  {
+    "code": "import {nativeBinding} from \"./bindings\"; export default {serviceBindings: {API: nativeBinding}, outboundService: request => fetch(request)};",
+    "file": "vitest.local-worker.config.js",
+    "count": 0
+  },
+  {
+    "code": "export default {outboundService: () => new Response(\"actual service\")};",
+    "file": "runtime.native.config.ts",
+    "count": 0
+  },
+  {
+    "code": "export default {outboundService: () => new Response(\"actual service\")};",
+    "file": "vitest-native.config.ts",
+    "count": 0
+  },
+  {
+    "code": "export default {outboundService: () => new Response(\"actual service\")};",
+    "file": "vitest.native.runtime.ts",
+    "count": 0
+  },
+  {
+    "code": "module.exports = {outboundService: () => new Response(\"fake\")};",
+    "file": "vitest.local-worker.config.cjs",
+    "count": 1
+  },
+  {
+    "code": "const {getResponse, http} = require(\"msw\"); const handlers = [http.all(\"*\", () => new Response(\"network\"))]; module.exports = {outboundService: request => getResponse(handlers, request), serviceBindings: {API: \"actual-worker\"}};",
+    "file": "vitest.local-worker.config.cjs",
+    "count": 0
+  },
+  {
+    "code": "import { createApp } from \"@acme/http\"; const app = createApp()({service:\"gateway\"}); app.request(\"/\", {}, {QUEUE: {send: async () => {}}});",
+    "file": "fixture.tsx",
+    "appFactories": [
+      {
+        "name": "createApp",
+        "from": "@acme/http"
+      }
+    ],
+    "count": 1
+  },
+  {
+    "code": "import { createApp } from \"@acme/http\"; const app = createApp()({service:\"gateway\"}); app.request(\"/\", {}, {QUEUE: {send: async () => {}}});",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import app from \"../src\"; app.request(\"/\", {}, {AUTH_SERVICE: {authenticate: () => null}});",
+    "file": "src/workers/gateway/test/entry.test.ts",
+    "count": 1
+  },
+  {
+    "code": "import app from \"../src/index\"; app.request(\"/\", {}, {AUTH_SERVICE: {authenticate: () => null}});",
+    "file": "src/workers/gateway/test/entry.test.ts",
+    "count": 1
+  },
+  {
+    "code": "import app from \"../src/index.ts\"; app.request(\"/\", {}, {AUTH_SERVICE: {authenticate: () => null}});",
+    "file": "src/workers/gateway/test/entry.test.ts",
+    "count": 1
+  },
+  {
+    "code": "import app from \"../client\"; app.request(\"/\", {}, {AUTH_SERVICE: {authenticate: () => null}});",
+    "file": "src/workers/gateway/test/entry.test.ts",
+    "count": 0
+  },
+  {
+    "code": "import app from \"../src\"; app.request(\"/\", {}, {AUTH_SERVICE: {authenticate: () => null}});",
+    "file": "src/frontend/app/test/entry.test.ts",
+    "count": 0
+  },
+  {
+    "code": "import {Hono} from \"hono\"; import {env} from \"cloudflare:workers\"; const app = new Hono(); const bindings = {...env, API: {fetch: async () => new Response()}}; app.request(\"/\", {}, bindings); app.request(\"/again\", {}, bindings);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import Knock from \"@knocklabs/node\"; const options = { fetch: () => Response.json({}) }; new Knock(options); new Knock({ ...options });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import Knock from \"@knocklabs/node\"; const transport: typeof fetch = async () => Response.json({}); new Knock({ fetch: transport });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "vi.mock('client', { spy: true });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "vi['mock'](import('client'), { 'spy': true });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { vi } from 'vitest'; vi.mock(import('client'), { spy: true });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "import { vi as observe } from 'vitest'; observe.mock('client', { spy: true });",
+    "file": "fixture.tsx",
+    "count": 0
+  },
+  {
+    "code": "vi.mock('client');",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "vi.mock('client', () => ({ get: () => null }));",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "vi.mock('client', { spy: false });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "vi.mock('client', { spy: true, factory: replacement });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "vi.mock('client', { spy: true, ...options });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "vi.mock('client', { get spy() { return true; } });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "vi.mock('client', { spy: true }, replacement);",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "jest.mock('client', { spy: true });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { jest as vi } from '@jest/globals'; vi.mock('client', { spy: true });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { vi as mocker } from 'vitest'; mocker.mock('client', () => ({}));",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "vi.unstable_mockModule('client', { spy: true });",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "vi.mock(\"client\");\nvi.stubGlobal(\"fetch\", fetcher);",
+    "file": "src/legacy/api.test.ts",
+    "count": 0,
+    "allow": {
+      "src/legacy/api.test.ts": 2
+    }
+  },
+  {
+    "code": "vi.mock(\"client\");\nvi.stubGlobal(\"fetch\", fetcher);\nvi.stubGlobal(\"localStorage\", storage);",
+    "file": "src/legacy/api.test.ts",
+    "count": 3,
+    "allow": {
+      "src/legacy/api.test.ts": 2
+    }
+  },
+  {
+    "code": "vi.mock(\"client\");",
+    "file": "src/legacy/api.test.ts",
+    "count": 1,
+    "stale": true,
+    "allow": {
+      "src/legacy/api.test.ts": 2
+    }
+  },
+  {
+    "code": "expect(1).toBe(1);",
+    "file": "src/legacy/api.test.ts",
+    "count": 1,
+    "stale": true,
+    "allow": {
+      "src/legacy/api.test.ts": 1
+    }
+  },
+  {
+    "code": "vi.mock(\"client\");\nvi.stubGlobal(\"fetch\", fetcher);",
+    "file": "src/other/api.test.ts",
+    "count": 2
+  },
+  {
+    "code": "import { createApp } from \"@acme/http\"; const app = createApp()({service:\"gateway\"}); app.request(\"/\", {}, {QUEUE: {send: async () => {}}});",
+    "file": "src/legacy/api.test.ts",
+    "appFactories": [
+      {
+        "name": "createApp",
+        "from": "@acme/http"
+      }
+    ],
+    "count": 0,
+    "allow": {
+      "src/legacy/api.test.ts": 1
+    }
+  },
+  {
+    "code": "import { createApp } from \"@acme/http\"; const app = createApp()({service:\"gateway\"}); app.request(\"/\", {}, {QUEUE: {send: async () => {}}});",
+    "file": "src/other/api.test.ts",
+    "appFactories": [
+      {
+        "name": "createApp",
+        "from": "@acme/http"
+      }
+    ],
+    "count": 1
+  },
+  {
+    "code": "const original = router.navigate; router.navigate = () => false; router.navigate = original;",
+    "file": "src/legacy/api.test.ts",
+    "count": 0,
+    "allow": {
+      "src/legacy/api.test.ts": 1
+    }
+  },
+  {
+    "code": "const original = router.navigate; router.navigate = () => false; router.navigate = original;",
+    "file": "src/legacy/api.test.ts",
+    "count": 1,
+    "stale": true,
+    "allow": {
+      "src/legacy/api.test.ts": 2
+    }
+  },
+  {
+    "code": "vi.stubGlobal(\"fetch\", fetcher);\nglobalThis.fetch = async () => new Response();\ndelete globalThis.localStorage;\nimport { env } from \"cloudflare:workers\"; use({ ...env, TOKEN: { get: async () => \"key\" } });",
+    "file": "src/legacy/api.test.ts",
+    "count": 0,
+    "allow": {
+      "src/legacy/api.test.ts": 4
+    }
+  },
+  {
+    "code": "vi.stubGlobal(\"fetch\", fetcher);\nglobalThis.fetch = async () => new Response();\ndelete globalThis.localStorage;\nimport { env } from \"cloudflare:workers\"; use({ ...env, TOKEN: { get: async () => \"key\" } });",
+    "file": "src/legacy/api.test.ts",
+    "count": 4,
+    "allow": {
+      "src/legacy/api.test.ts": 3
+    }
+  },
+  {
+    "code": "import { vi } from \"vitest\"; vi.stubGlobal(\"fetch\", vi.fn());",
+    "file": "fixture.tsx",
+    "count": 1
+  },
+  {
+    "code": "import { test } from \"vitest\"; test(\"x\", () => { const item = create(); const run = item.run; item.run = (p) => run(p); item.run = run; });",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "import { test } from \"vitest\"; test(\"x\", () => { const item = create(); const run = item.inner.run; item.inner.run = (p) => run(p); item.inner.run = run; });",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "import { test } from \"vitest\"; test(\"x\", () => { let item = create(); const run = item.run; item.run = (p) => run(p); item.run = run; });",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "import { test } from \"vitest\"; test(\"x\", () => { const item = new Item(); const run = item.run; item.run = (p) => run(p); item.run = run; });",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "import { test } from \"vitest\"; test(\"x\", () => { const item = { run() {} }; const run = item.run; item.run = (p) => run(p); item.run = run; });",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "import { test } from \"vitest\"; const item = create(); test(\"x\", () => { const run = item.run; item.run = (p) => run(p); item.run = run; });",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "import { test } from \"vitest\"; test(\"x\", () => { const source = create(); const item = source; const run = item.run; item.run = (p) => run(p); item.run = run; });",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "import { test } from \"vitest\"; test(\"x\", () => { const a = create(); const b = create(); const run = a.run; b.run = (p) => run(p); b.run = run; });",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "import { test } from \"vitest\"; test(\"x\", () => { const a = a.run; const b = b.run; const run = a.run; b.run = (p) => run(p); b.run = run; });",
+    "file": "fixture.test.ts",
+    "count": 0
+  }
+]

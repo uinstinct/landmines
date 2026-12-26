@@ -1,0 +1,112 @@
+[
+  {
+    "code": "test(\"x\", async () => { await expect.poll(() => client.getQueryState([\"k\"])?.status).toBe(\"success\"); expect(hook.result.current).toStrictEqual(value); });",
+    "file": "fixture.browser.test.js",
+    "count": 1
+  },
+  {
+    "code": "test(\"x\", async () => { await expect.poll(() => observed.at(-1)).toStrictEqual({}); expect(requests).toHaveLength(1); expect(hook.result.current).toStrictEqual([]); });",
+    "file": "fixture.browser.test.js",
+    "count": 1
+  },
+  {
+    "code": "test(\"x\", async () => { await vi.waitFor(() => expect(spy).toHaveBeenCalled()); expect(hook.result.current.items).toHaveLength(1); });",
+    "file": "fixture.browser.test.js",
+    "count": 1
+  },
+  {
+    "code": "test(\"x\", async () => { await vi.waitUntil(() => store.getState().ready); expect(hook.result.current).toBe(1); });",
+    "file": "fixture.browser.test.js",
+    "count": 1
+  },
+  {
+    "code": "test(\"x\", async () => { const state = await vi.waitFor(() => store.getState()); expect(hook.result.current).toBe(state); });",
+    "file": "fixture.browser.test.js",
+    "count": 1
+  },
+  {
+    "code": "test(\"x\", async () => { await expect.poll(() => other.result.current).toBe(1); expect(hook.result.current).toBe(1); });",
+    "file": "fixture.browser.test.js",
+    "count": 1
+  },
+  {
+    "code": "test(\"x\", async () => { await expect.poll(() => cache.status).toBe(1); await requested(1); expect(requests).toHaveLength(1); expect(hook.result.current).toStrictEqual(value); });",
+    "file": "fixture.browser.test.js",
+    "count": 1
+  },
+  {
+    "code": "test(\"x\", async () => { await expect.poll(() => cache.status).toBe(1); await received.promise; expect(hook.result.current).toBe(1); });",
+    "file": "fixture.browser.test.js",
+    "count": 1
+  },
+  {
+    "code": "test(\"x\", async () => { await expect.poll(() => client.getQueryState([\"k\"])?.status, { timeout: 5000 }).toBe(\"success\"); expect(hook.result.current?.state).toBe(\"downtime\"); });",
+    "file": "fixture.browser.test.js",
+    "count": 1
+  },
+  {
+    "code": "test(\"x\", async () => { await expect.poll(() => hook.result.current).toBe(1); expect(hook.result.current).toBe(1); });",
+    "file": "fixture.browser.test.js",
+    "count": 0
+  },
+  {
+    "code": "test(\"x\", async () => { await expect.poll(() => hook.result.current.items.map(({ id }) => id)).toStrictEqual([]); expect(hook.result.current.feed).toBe(x); });",
+    "file": "fixture.browser.test.js",
+    "count": 0
+  },
+  {
+    "code": "test(\"x\", async () => { await vi.waitFor(() => expect(hook.result.current).toBe(1)); expect(hook.result.current).toBe(1); });",
+    "file": "fixture.browser.test.js",
+    "count": 0
+  },
+  {
+    "code": "test(\"x\", async () => { const hook = await renderHook(() => useX()); expect(hook.result.current).toBeNull(); });",
+    "file": "fixture.browser.test.js",
+    "count": 0
+  },
+  {
+    "code": "test(\"x\", async () => { await hook.rerender({}); expect(hook.result.current).toBe(1); });",
+    "file": "fixture.browser.test.js",
+    "count": 0
+  },
+  {
+    "code": "test(\"x\", async () => { await expect.poll(() => other).toBe(1); await act(() => {}); expect(hook.result.current).toBe(1); });",
+    "file": "fixture.browser.test.js",
+    "count": 0
+  },
+  {
+    "code": "test(\"x\", async () => { await expect.poll(() => other).toBe(1); await expect.element(screen.getByText(\"x\")).toBeVisible(); expect(hook.result.current).toBe(1); });",
+    "file": "fixture.browser.test.js",
+    "count": 0
+  },
+  {
+    "code": "test(\"x\", async () => { await expect.poll(() => other).toBe(1); const hook = await renderHook(() => useX()); expect(hook.result.current).toBe(1); });",
+    "file": "fixture.browser.test.js",
+    "count": 0
+  },
+  {
+    "code": "test(\"x\", async () => { await expect.poll(() => other).toBe(1); await expect(hook.result.current).resolves.toBe(1); });",
+    "file": "fixture.browser.test.js",
+    "count": 0
+  },
+  {
+    "code": "test(\"x\", async () => { expect(hook.result.current).toBe(1); });",
+    "file": "fixture.browser.test.js",
+    "count": 0
+  },
+  {
+    "code": "test(\"x\", async () => { await expect.poll(() => other).toBe(1); expect(hook.result).toBeDefined(); });",
+    "file": "fixture.browser.test.js",
+    "count": 0
+  },
+  {
+    "code": "test(\"x\", async () => { await expect.poll(() => other).toBe(1); expect(result.current).toBe(1); });",
+    "file": "fixture.browser.test.js",
+    "count": 0
+  },
+  {
+    "code": "test(\"x\", async () => { await expect.poll(() => other).toBe(1); expect(hook.result.current).toBe(1); });",
+    "file": "fixture.test.js",
+    "count": 0
+  }
+]

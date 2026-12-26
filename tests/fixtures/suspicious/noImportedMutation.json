@@ -1,0 +1,258 @@
+[
+  {
+    "code": "import { deadline } from \"./request\"; deadline.milliseconds = 50;",
+    "file": "fixture.test.js",
+    "count": 1
+  },
+  {
+    "code": "import { deadline } from \"./request\"; test(\"x\", () => { deadline.milliseconds = 50; });",
+    "file": "fixture.test.js",
+    "count": 1
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; env.DEPLOY_ENV = \"production\";",
+    "file": "fixture.test.js",
+    "count": 1
+  },
+  {
+    "code": "import { auth } from \"./fixture\"; auth.claims.org.role = \"3\";",
+    "file": "fixture.test.js",
+    "count": 1
+  },
+  {
+    "code": "import { uploads } from \"./fixture\"; uploads.requests.length = 0;",
+    "file": "fixture.test.js",
+    "count": 1
+  },
+  {
+    "code": "import * as request from \"./request\"; request.deadline.milliseconds = 50;",
+    "file": "fixture.test.js",
+    "count": 1
+  },
+  {
+    "code": "import config from \"motion\"; config.useManualTiming = true;",
+    "file": "fixture.test.js",
+    "count": 1
+  },
+  {
+    "code": "import { counters } from \"./state\"; counters.total += 1;",
+    "file": "fixture.test.js",
+    "count": 1
+  },
+  {
+    "code": "import { counters } from \"./state\"; counters.total++;",
+    "file": "fixture.test.js",
+    "count": 1
+  },
+  {
+    "code": "import { counters } from \"./state\"; --counters.total;",
+    "file": "fixture.test.js",
+    "count": 1
+  },
+  {
+    "code": "import * as state from \"./state\"; state.counters.total--;",
+    "file": "fixture.test.js",
+    "count": 1
+  },
+  {
+    "code": "import { counter } from \"./counter\"; test(\"x\", () => { counter.count++; });",
+    "file": "fixture.test.js",
+    "count": 1
+  },
+  {
+    "code": "import { counter } from \"./counter\"; counter.count--;",
+    "file": "fixture.test.js",
+    "count": 1
+  },
+  {
+    "code": "import counter from \"./counter\"; ++counter.nested.count;",
+    "file": "fixture.test.js",
+    "count": 1
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; Object.assign(env, { DEPLOY_ENV: \"production\" });",
+    "file": "fixture.test.js",
+    "count": 1
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; Object.defineProperty(env, \"FLAGS\", { value: 1 });",
+    "file": "fixture.test.js",
+    "count": 1
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; Object.defineProperties(env, { FLAGS: { value: 1 } });",
+    "file": "fixture.test.js",
+    "count": 1
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; Reflect.deleteProperty(env, \"DEPLOY_ENV\");",
+    "file": "fixture.test.js",
+    "count": 1
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; Reflect.set(env, \"DEPLOY_ENV\", \"production\");",
+    "file": "fixture.test.js",
+    "count": 1
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; Reflect.defineProperty(env, \"FLAGS\", { value: 1 });",
+    "file": "fixture.test.js",
+    "count": 1
+  },
+  {
+    "code": "import * as request from \"./request\"; Object.assign(request.deadline, { milliseconds: 50 });",
+    "file": "fixture.test.js",
+    "count": 1
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; delete env.DEPLOY_ENV;",
+    "file": "fixture.test.js",
+    "count": 1
+  },
+  {
+    "code": "import { counter } from \"./counter\"; delete counter.count;",
+    "file": "fixture.test.js",
+    "count": 1
+  },
+  {
+    "code": "import * as state from \"./state\"; test(\"x\", () => { delete state.counter[\"count\"]; });",
+    "file": "fixture.test.js",
+    "count": 1
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; afterEach(() => Object.assign(env, original));",
+    "file": "fixture.test.js",
+    "count": 1
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; const copy = Object.assign({}, env, { DEPLOY_ENV: \"production\" });",
+    "file": "fixture.test.js",
+    "count": 0
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; const copy = { ...env }; Object.assign(copy, { DEPLOY_ENV: \"production\" });",
+    "file": "fixture.test.js",
+    "count": 0
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; const copy = { ...env }; Reflect.deleteProperty(copy, \"DEPLOY_ENV\");",
+    "file": "fixture.test.js",
+    "count": 0
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; Reflect.get(env, \"DEPLOY_ENV\"); Object.keys(env);",
+    "file": "fixture.test.js",
+    "count": 0
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; const copy = { ...env }; delete copy.DEPLOY_ENV;",
+    "file": "fixture.test.js",
+    "count": 0
+  },
+  {
+    "code": "import { withEnv } from \"cloudflare:workers\"; withEnv({ DEPLOY_ENV: \"production\" }, () => 1);",
+    "file": "fixture.test.js",
+    "count": 0
+  },
+  {
+    "code": "import { counter } from \"./counter\"; let count = counter.count; count++;",
+    "file": "fixture.test.js",
+    "count": 0
+  },
+  {
+    "code": "import { counter } from \"./counter\"; const copy = { ...counter }; copy.count--; delete copy.count;",
+    "file": "fixture.test.js",
+    "count": 0
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; Object.assign(env, { A: \"1\" });",
+    "file": "fixture.fixture.js",
+    "count": 1
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; Object.assign(env, { A: \"1\" });",
+    "file": "helpers.test-utils.js",
+    "count": 1
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; Object.assign(env, { A: \"1\" });",
+    "file": "nested/dir/env.spec.js",
+    "count": 1
+  },
+  {
+    "code": "import { deadline } from \"./request\"; test(\"x\", () => { const deadline = { milliseconds: 0 }; deadline.milliseconds = 50; });",
+    "file": "fixture.test.js",
+    "count": 0
+  },
+  {
+    "code": "const local = { milliseconds: 0 }; local.milliseconds = 50;",
+    "file": "fixture.test.js",
+    "count": 0
+  },
+  {
+    "code": "import { requestK2 } from \"./request\"; requestK2({ deadlineMs: 50 });",
+    "file": "fixture.test.js",
+    "count": 0
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; const copy = { ...env }; copy.DEPLOY_ENV = \"production\";",
+    "file": "fixture.test.js",
+    "count": 0
+  },
+  {
+    "code": "import { deadline } from \"./request\"; expect(deadline.milliseconds).toBe(30_000);",
+    "file": "fixture.test.js",
+    "count": 0
+  },
+  {
+    "code": "let value; value = 1;",
+    "file": "fixture.test.js",
+    "count": 0
+  },
+  {
+    "code": "import { deadline } from \"./request\"; deadline.milliseconds = 50;",
+    "file": "fixture.js",
+    "count": 0
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; Object.assign(env, { A: \"1\" }); Reflect.deleteProperty(env, \"A\");",
+    "file": "src/legacy/env.test.js",
+    "count": 0,
+    "allow": {
+      "src/legacy/env.test.js": 2
+    }
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; Object.assign(env, { A: \"1\" }); Reflect.deleteProperty(env, \"A\"); env.B = \"2\";",
+    "file": "src/legacy/env.test.js",
+    "count": 3,
+    "allow": {
+      "src/legacy/env.test.js": 2
+    }
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; env.A = \"1\"; env.B = \"2\";",
+    "file": "src/legacy/env.test.js",
+    "count": 0,
+    "allow": {
+      "src/legacy/env.test.js": 2
+    }
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; env.A = \"1\"; env.B = \"2\"; env.C = \"3\";",
+    "file": "src/legacy/env.test.js",
+    "count": 3,
+    "allow": {
+      "src/legacy/env.test.js": 2
+    }
+  },
+  {
+    "code": "import { env } from \"cloudflare:workers\"; env.A = \"1\";",
+    "file": "src/legacy/env.test.js",
+    "count": 1,
+    "stale": true,
+    "allow": {
+      "src/legacy/env.test.js": 2
+    }
+  }
+]
