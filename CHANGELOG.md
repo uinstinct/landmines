@@ -1,5 +1,13 @@
 # biome-plugin-landmines
 
+## 0.2.0
+
+### Minor Changes
+
+- Enable the nine remaining Baseline Project Rules, bringing Check to all 34
+  rules. Document installation and migration for coding agents, and verify
+  compatibility and clean tarball installs in CI.
+
 ## 0.1.0
 
 ### Minor Changes

@@ -1,13 +1,76 @@
 # biome-plugin-landmines
 
-Landmines lint rules for Biome projects. This port uses
-[@interfere/landmines 0.5.0](https://www.npmjs.com/package/@interfere/landmines/v/0.5.0)
-as its baseline. Upstream is copyright Interfere, Inc. See [LICENSE](LICENSE).
+Run Landmines in a Biome project to catch unreliable tests, hidden failures,
+and repository clutter. The port targets
+[@interfere/landmines 0.5.0](https://www.npmjs.com/package/@interfere/landmines/v/0.5.0).
+Upstream is copyright Interfere, Inc. See [LICENSE](LICENSE).
+
+## Install and run
+
+From the repository root, use Node 22.18 or later and Biome 2.6.12 or later.
+Keep your existing Biome installation if it meets that requirement.
+
+```sh
+npm install -D biome-plugin-landmines
+npm exec -- landmines check --json
+```
+
+If the project needs Biome, also install it with
+`npm install -D @biomejs/biome@^2.6.12`.
+
+Add Landmines to the existing lint command. For a project that already
+runs `biome check` can use the following script.
+
+```json
+{
+  "scripts": {
+    "lint": "biome check && landmines check"
+  }
+}
+```
+
+Add the following instructions to your project's `AGENTS.md`.
+
+> Run `npm exec -- landmines check --json` from the repository root before
+> finishing a change. Use each finding's file, rule and message to fix its
+> cause. If Check exits 2, resolve the setup error printed to stderr and
+> rerun. Run `npm run lint` for the project's full lint checks.
+
+In CI, run the same lint script after installing dependencies from your
+lockfile.
+
+```yaml
+- run: npm ci
+- run: npm run lint
+```
+
+## Check command
+
+```text
+landmines check [paths...] [--json] [--fix]
+```
+
+- With no paths, Check covers the repository using Biome's file selection,
+  including nested configurations and Git ignore rules when enabled. Run
+  `landmines check packages/app --json` to narrow the selection. A Project
+  Rule can report on a related file outside the selected paths.
+- Text is the default. With `--json`, stdout contains one object with
+  `summary.errors`, `summary.warnings` and `findings`. Each finding has a
+  `rule`, `severity`, `message` and repository-relative `file`, plus
+  `line` and `column` when available.
+- `--fix` applies the safe whitespace edits from
+  `paddingBetweenStatements` and reports the remaining findings.
+
+| Exit | Meaning |
+| --- | --- |
+| 0 | Check completed without errors. Warnings pass. |
+| 1 | Check reported an error-level finding or a parse error. |
+| 2 | Check failed to run. Read stderr for the cause. |
 
 ## Settings
 
 Put `landmines.config.js` at the repository root. Export a plain JavaScript
-object without Node APIs or package imports.
+object that Biome can load, using literals and no Node APIs or imports.
 
 ```js
 export default {
@@ -20,90 +83,131 @@ export default {
 };
 ```
 
-The default preset is `recommended`. Select `correctness`, `suspicious`,
-`pedantic`, `style`, `restriction`, or `all` in `presets` to change the
-selection. Use an empty array to enable only the rules listed in `rules`.
-Individual rules override presets and take `"off"`, `"warn"`, `"error"`, or
-`[severity, options]`. Project Rules also accept `ignore` in their options.
+The default `recommended` preset enables correctness and suspicious rules.
+The other presets are `correctness`, `suspicious`, `pedantic`, `style`,
+`restriction` and `all`. Use `presets: []` to start with no rules.
+Individual overrides accept `"off"`, `"warn"`, `"error"` or
+`[severity, options]`. Each Project Rule accepts `ignore` globs against
+repository-relative paths. Use the Landmines names below in settings.
+Invalid settings, including rules unavailable in your installed release,
+cause exit 2.
 
-## Project Rules
+## Native Rules in Biome and editors
 
-`landmines check` runs Project Rules on the JavaScript and TypeScript files
-selected by Biome, including when you pass specific paths. Project Rules
-can follow imports to read supporting files. The `ignore` option matches
-project-relative file paths. Use it for Project Rule exceptions.
+Plain `biome check` and Biome editors run only the Native Rules explicitly
+registered in your Biome configuration. Run `landmines check` for the Project
+Rules and automatic preset expansion.
 
-Plain `biome check` and Biome's editor integration run Native Rules only.
-The Baseline's fixed-sleep allowance message points to `landmines.config.js`
-in this port.
-
-## Development
-
-Use Node 22.18 or later, Biome 2.6.12 or later, and Bun. Install dependencies
-with `bun install`. Run `bun run test` to build the package and exercise
-settings through the CLI, and `bun run typecheck` to check types.
-
-## Correctness rules in Biome
-
-Check includes all six correctness rules in the `correctness` and
-`recommended` presets. To run one of these Native Rules in Biome directly or
-in your editor, list its file under `plugins` in your Biome config. For example,
-a root config can use:
+For a Biome config at the repository root, register the desired plugin files.
 
 ```json
 {
-  "plugins": ["./node_modules/biome-plugin-landmines/dist/native/noSilentCatch.js"]
+  "plugins": [
+    "./node_modules/biome-plugin-landmines/dist/native/noSilentCatch.js",
+    "./node_modules/biome-plugin-landmines/dist/native/suspicious/noTestDoubles.js",
+    "./node_modules/biome-plugin-landmines/dist/native/style-restriction/maxFileLines.js"
+  ]
 }
 ```
 
-Use the camelCase name for the other plugin filenames and for suppressions,
-such as `// biome-ignore lint/plugin/noSilentCatch: the runtime owns the promise`.
-Plain Biome runs the configured Native Rules only. With a local installation,
-these plugins look for rule overrides in the `landmines.config.js` above
-the outermost `node_modules` in their installed path. Check uses the root and
-validated settings it has already resolved.
+Use `dist/native/` for correctness, `dist/native/suspicious/` for
+suspicious, and `dist/native/style-restriction/` for the other Native Rules.
+The filename is the Landmines name followed by `.js`. Direct registration
+enables the listed rules and reads explicit overrides from the
+`landmines.config.js` above the installation's outermost `node_modules`.
 
-### Differences from Baseline 0.5.0
+Use a named suppression for a Native Rule and include a reason.
 
-| Upstream rule | Biome rule |
-| --- | --- |
-| `no-conditional-expect` | `noConditionalExpect` |
-| `no-project-max-workers` | `noProjectMaxWorkers` |
-| `no-self-container-query` | `noSelfContainerQuery` |
-| `no-silent-catch` | `noSilentCatch` |
-| `no-stale-render-assertion` | `noStaleRenderAssertion` |
-| `strict-msw` | `strictMsw` |
+```ts
+// biome-ignore lint/plugin/noSilentCatch: The runtime logs this rejection.
+void job.catch(() => {});
+```
 
-Stale allowances point to `landmines.config.js` and use the camelCase rule
-name. Biome supplies diagnostic locations and syntax errors. In particular,
-use a JSX-capable extension for JSX fixtures. Check matches Baseline verdicts
-and counts across the ported correctness cases.
+For Project Rule exceptions, use settings such as `ignore`.
 
-## Suspicious rules in Biome
+## Rule names and release milestones
 
-Check includes all nine Native Suspicious Rules in the `suspicious` and
-`recommended` presets. To run one directly in Biome or in your editor, list
-its plugin file under `plugins`, for example
-`./node_modules/biome-plugin-landmines/dist/native/suspicious/noTestDoubles.js`.
-Use the Biome name in settings and in suppressions such as
-`biome-ignore lint/plugin/noTestDoubles`.
+Release **0.1.0** contains 21 Native Rules and four Project Rules, including
+all of `recommended`. Release **0.2.0** adds nine Project Rules for a total
+of 34.
 
-| Upstream rule | Biome rule |
-| --- | --- |
-| `no-clipboard-read-text` | `noClipboardReadText` |
-| `no-elapsed-time-bound` | `noElapsedTimeBound` |
-| `no-flake-masking` | `noFlakeMasking` |
-| `no-imported-mutation` | `noImportedMutation` |
-| `no-parameter-branch` | `noParameterBranch` |
-| `no-shared-signal` | `noSharedSignal` |
-| `no-styling-class-assertion` | `noStylingClassAssertion` |
-| `no-test-doubles` | `noTestDoubles` |
-| `no-unsignaled-poll` | `noUnsignaledPoll` |
+<!-- BEGIN GENERATED RULE TABLE -->
+| Upstream | Landmines | Category | Default severity | Engine | Since |
+| --- | --- | --- | --- | --- | --- |
+| `no-conditional-expect` | `noConditionalExpect` | correctness | error | native | 0.1.0 |
+| `no-project-max-workers` | `noProjectMaxWorkers` | correctness | error | native | 0.1.0 |
+| `no-self-container-query` | `noSelfContainerQuery` | correctness | error | native | 0.1.0 |
+| `no-silent-catch` | `noSilentCatch` | correctness | error | native | 0.1.0 |
+| `no-stale-render-assertion` | `noStaleRenderAssertion` | correctness | error | native | 0.1.0 |
+| `strict-msw` | `strictMsw` | correctness | error | native | 0.1.0 |
+| `declared-test-inputs` | `declaredTestInputs` | pedantic | warn | project | 0.2.0 |
+| `max-exports-per-module` | `maxExportsPerModule` | pedantic | warn | project | 0.1.0 |
+| `max-file-lines` | `maxFileLines` | pedantic | warn | native | 0.1.0 |
+| `max-files-per-directory` | `maxFilesPerDirectory` | pedantic | warn | project | 0.2.0 |
+| `no-prefix-cluster` | `noPrefixCluster` | pedantic | warn | project | 0.2.0 |
+| `colocated-tests` | `colocatedTests` | restriction | error | project | 0.2.0 |
+| `no-comments` | `noComments` | restriction | error | native | 0.1.0 |
+| `no-github-scripts` | `noGithubScripts` | restriction | error | project | 0.2.0 |
+| `no-scripts-directory` | `noScriptsDirectory` | restriction | error | project | 0.2.0 |
+| `package-exports` | `packageExports` | restriction | error | project | 0.2.0 |
+| `package-scripts` | `packageScripts` | restriction | warn | project | 0.2.0 |
+| `test-dir-only-cross-functional` | `testDirOnlyCrossFunctional` | restriction | error | project | 0.2.0 |
+| `test-file-names` | `testFileNames` | restriction | error | native | 0.1.0 |
+| `no-explicit-return-types` | `noExplicitReturnTypes` | style | warn | native | 0.1.0 |
+| `no-inline-hex-encoding` | `noInlineHexEncoding` | style | warn | native | 0.1.0 |
+| `padding-between-statements` | `paddingBetweenStatements` | style | warn | native | 0.1.0 |
+| `no-clipboard-read-text` | `noClipboardReadText` | suspicious | error | native | 0.1.0 |
+| `no-cold-import-in-test` | `noColdImportInTest` | suspicious | error | project | 0.1.0 |
+| `no-cold-start-in-test` | `noColdStartInTest` | suspicious | error | project | 0.1.0 |
+| `no-elapsed-time-bound` | `noElapsedTimeBound` | suspicious | error | native | 0.1.0 |
+| `no-fixed-sleep` | `noFixedSleep` | suspicious | error | project | 0.1.0 |
+| `no-flake-masking` | `noFlakeMasking` | suspicious | error | native | 0.1.0 |
+| `no-imported-mutation` | `noImportedMutation` | suspicious | error | native | 0.1.0 |
+| `no-parameter-branch` | `noParameterBranch` | suspicious | error | native | 0.1.0 |
+| `no-shared-signal` | `noSharedSignal` | suspicious | error | native | 0.1.0 |
+| `no-styling-class-assertion` | `noStylingClassAssertion` | suspicious | error | native | 0.1.0 |
+| `no-test-doubles` | `noTestDoubles` | suspicious | error | native | 0.1.0 |
+| `no-unsignaled-poll` | `noUnsignaledPoll` | suspicious | error | native | 0.1.0 |
+<!-- END GENERATED RULE TABLE -->
 
-Check exercises 1,160 Baseline cases for these rules through the built CLI.
-Biome supplies diagnostic ranges and syntax errors. The parity suite uses
-`module.exports` for the upstream `vitest.config.cjs` case that used
-`export default`, so Check can exercise the rule on valid CommonJS.
-Stale allowance messages name the camelCase rule and point to
-`landmines.config.js`. Configure `noTestDoubles`'s `appFactories` and per-file
-`allow` counts in the rule options.
+## Overlap with Biome
+
+Check reports Landmines findings and parse errors. Your regular Biome
+command still handles its built-in lint rules and formatting.
+
+| Landmines rule | Related Biome rule | Shared coverage |
+| --- | --- | --- |
+| `noConditionalExpect` | [`noConditionalExpect`](https://biomejs.dev/linter/rules/no-conditional-expect/) | Conditional assertions in tests. Landmines also checks assertions inside test fakes. |
+| `noSilentCatch` | [`noEmptyBlockStatements`](https://biomejs.dev/linter/rules/no-empty-block-statements/javascript/) | Empty rejection callback blocks. Landmines also checks expressions such as `() => undefined` when the promise is discarded. |
+| `noImportedMutation` | [`useValidNamespaceImports`](https://biomejs.dev/linter/rules/use-valid-namespace-imports/javascript/) | Writes to namespace import members. Landmines also checks mutations through named and default imports. |
+| `maxFileLines` | [`noExcessiveLinesPerFile`](https://biomejs.dev/linter/rules/no-excessive-lines-per-file/javascript/) | File length limits. Landmines excludes tests and generated files and supports per-file allowances. |
+
+When both report the same issue in your pipeline, choose which rule's
+coverage and options you want and disable the other in its settings.
+
+## Differences from Baseline 0.5.0
+
+- Names are camelCase. Messages about stale allowances and fixed sleeps
+  refer to the corresponding Landmines rule and `landmines.config.js`.
+- Biome supplies syntax diagnostics and Native Rule locations. Use JSX-capable
+  extensions for JSX and valid CommonJS syntax in `.cjs` files. The parity
+  suite uses `module.exports` for the Baseline's CommonJS Vitest config case.
+- Project Rules use Biome's selected source files in place of upstream's
+  Oxlint ignore settings. Findings for related files such as manifests or
+  workflow scripts point to those files directly. Use settings for Project
+  Rule exceptions.
+- `noComments` accepts Biome suppression directives alongside the Baseline
+  directives.
+- `testFileNames` uses the nearest package manifest during Check. Direct Biome
+  use estimates the owning package from the plugin installation root, which
+  can affect results for nested packages.
+- `paddingBetweenStatements` fixes run through `landmines check --fix`.
+  The fix uses Biome's syntax and suppression decisions to apply whitespace edits.
+
+## Development
+
+Run `bun install`, `bun run typecheck` and `bun run test`. After changing
+the registry, run `bun run build` and `node docs/generate-rule-table.mjs`.
+After building, run `node tests/pack-install.mjs` to install the tarball in
+a clean project and exercise Check through the installed command.
+CI uses the minimum Biome on changes and the latest Biome on its weekly run.
