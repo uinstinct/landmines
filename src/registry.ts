@@ -5,7 +5,7 @@ export type Category = (typeof categories)[number];
 export type Preset = (typeof presets)[number];
 export type Severity = "warn" | "error";
 export type RuleKind = "native" | "project";
-export const release = "0.2.0" as const;
+export const release = "0.1.0" as const;
 type Release = "0.1.0" | "0.2.0";
 
 function rule(
