@@ -16,6 +16,12 @@
 sometimes they get them by hiding a problem instead of fixing it. Landmines
 finds those spots and tells the agent how to fix them properly.
 
+<p align="center">
+  <a href="docs/video/landmines.mp4"><img src="docs/video/landmines.gif" alt="A field of green checks under the line “Your agent says it’s done.” A click sets off a mine. Landmines flags five problems in a test, the agent fixes them, and the count drops from 5 errors to 0." width="800"></a>
+  <br>
+  <sub><a href="docs/video/landmines.mp4">Watch with sound</a> · 30 seconds · Music: “Cipher” by <a href="https://incompetech.com">Kevin MacLeod</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></sub>
+</p>
+
 | When your agent… | Landmines tells it to… | Rule |
 | --- | --- | --- |
 | retries a flaky test until it passes | fix what makes it flaky | `noFlakeMasking` |
