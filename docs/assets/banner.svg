@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" role="img" aria-label="Landmines for Biome: lint rules that keep AI-written code honest">
+<rect width="1200" height="340" rx="16" fill="#14171c"/>
+<rect x="832" y="28" width="44" height="44" rx="6" fill="#222831" stroke="#2f3742"/>
+<rect x="880" y="28" width="44" height="44" rx="6" fill="#222831" stroke="#2f3742"/>
+<rect x="928" y="28" width="44" height="44" rx="6" fill="#222831" stroke="#2f3742"/>
+<rect x="976" y="28" width="44" height="44" rx="6" fill="#222831" stroke="#2f3742"/>
+<path d="M993.0 63.0v-26" stroke="#c9d1d9" stroke-width="3" stroke-linecap="round"/><path d="M994.0 37.0l16 7l-16 7z" fill="#ffb454"/>
+<rect x="1024" y="28" width="44" height="44" rx="6" fill="#181c22" stroke="#2f3742"/>
+<text x="1046.0" y="58.0" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="22" font-weight="700" fill="#6cb6ff">1</text>
+<rect x="1072" y="28" width="44" height="44" rx="6" fill="#181c22" stroke="#2f3742"/>
+<rect x="1120" y="28" width="44" height="44" rx="6" fill="#181c22" stroke="#2f3742"/>
+<rect x="832" y="76" width="44" height="44" rx="6" fill="#222831" stroke="#2f3742"/>
+<rect x="880" y="76" width="44" height="44" rx="6" fill="#222831" stroke="#2f3742"/>
+<path d="M897.0 111.0v-26" stroke="#c9d1d9" stroke-width="3" stroke-linecap="round"/><path d="M898.0 85.0l16 7l-16 7z" fill="#ffb454"/>
+<rect x="928" y="76" width="44" height="44" rx="6" fill="#181c22" stroke="#2f3742"/>
+<text x="950.0" y="106.0" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="22" font-weight="700" fill="#7ee787">2</text>
+<rect x="976" y="76" width="44" height="44" rx="6" fill="#181c22" stroke="#2f3742"/>
+<text x="998.0" y="106.0" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="22" font-weight="700" fill="#6cb6ff">1</text>
+<rect x="1024" y="76" width="44" height="44" rx="6" fill="#181c22" stroke="#2f3742"/>
+<text x="1046.0" y="106.0" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="22" font-weight="700" fill="#6cb6ff">1</text>
+<rect x="1072" y="76" width="44" height="44" rx="6" fill="#181c22" stroke="#2f3742"/>
+<text x="1094.0" y="106.0" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="22" font-weight="700" fill="#6cb6ff">1</text>
+<rect x="1120" y="76" width="44" height="44" rx="6" fill="#181c22" stroke="#2f3742"/>
+<text x="1142.0" y="106.0" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="22" font-weight="700" fill="#6cb6ff">1</text>
+<rect x="832" y="124" width="44" height="44" rx="6" fill="#222831" stroke="#2f3742"/>
+<rect x="880" y="124" width="44" height="44" rx="6" fill="#181c22" stroke="#2f3742"/>
+<text x="902.0" y="154.0" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="22" font-weight="700" fill="#7ee787">2</text>
+<rect x="928" y="124" width="44" height="44" rx="6" fill="#181c22" stroke="#2f3742"/>
+<text x="950.0" y="154.0" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="22" font-weight="700" fill="#6cb6ff">1</text>
+<rect x="976" y="124" width="44" height="44" rx="6" fill="#181c22" stroke="#2f3742"/>
+<text x="998.0" y="154.0" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="22" font-weight="700" fill="#6cb6ff">1</text>
+<rect x="1024" y="124" width="44" height="44" rx="6" fill="#181c22" stroke="#2f3742"/>
+<text x="1046.0" y="154.0" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="22" font-weight="700" fill="#6cb6ff">1</text>
+<rect x="1072" y="124" width="44" height="44" rx="6" fill="#181c22" stroke="#2f3742"/>
+<text x="1094.0" y="154.0" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="22" font-weight="700" fill="#7ee787">2</text>
+<rect x="1120" y="124" width="44" height="44" rx="6" fill="#222831" stroke="#2f3742"/>
+<path d="M1137.0 159.0v-26" stroke="#c9d1d9" stroke-width="3" stroke-linecap="round"/><path d="M1138.0 133.0l16 7l-16 7z" fill="#ffb454"/>
+<rect x="832" y="172" width="44" height="44" rx="6" fill="#222831" stroke="#2f3742"/>
+<rect x="880" y="172" width="44" height="44" rx="6" fill="#181c22" stroke="#2f3742"/>
+<text x="902.0" y="202.0" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="22" font-weight="700" fill="#7ee787">2</text>
+<rect x="928" y="172" width="44" height="44" rx="6" fill="#181c22" stroke="#2f3742"/>
+<text x="950.0" y="202.0" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="22" font-weight="700" fill="#6cb6ff">1</text>
+<rect x="976" y="172" width="44" height="44" rx="6" fill="#181c22" stroke="#2f3742"/>
+<text x="998.0" y="202.0" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="22" font-weight="700" fill="#7ee787">2</text>
+<rect x="1024" y="172" width="44" height="44" rx="6" fill="#da3633" stroke="#2f3742"/>
+<g stroke="#14171c" stroke-width="3" stroke-linecap="round"><path d="M1032.0 194.0h28M1046.0 180.0v28M1036.0 184.0l20 20M1056.0 184.0l-20 20"/></g><circle cx="1046.0" cy="194.0" r="9" fill="#14171c"/><circle cx="1043.0" cy="191.0" r="2.5" fill="#fff"/>
+<rect x="1072" y="172" width="44" height="44" rx="6" fill="#181c22" stroke="#2f3742"/>
+<text x="1094.0" y="202.0" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="22" font-weight="700" fill="#7ee787">2</text>
+<rect x="1120" y="172" width="44" height="44" rx="6" fill="#222831" stroke="#2f3742"/>
+<rect x="832" y="220" width="44" height="44" rx="6" fill="#222831" stroke="#2f3742"/>
+<rect x="880" y="220" width="44" height="44" rx="6" fill="#222831" stroke="#2f3742"/>
+<rect x="928" y="220" width="44" height="44" rx="6" fill="#222831" stroke="#2f3742"/>
+<path d="M945.0 255.0v-26" stroke="#c9d1d9" stroke-width="3" stroke-linecap="round"/><path d="M946.0 229.0l16 7l-16 7z" fill="#ffb454"/>
+<rect x="976" y="220" width="44" height="44" rx="6" fill="#181c22" stroke="#2f3742"/>
+<text x="998.0" y="250.0" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="22" font-weight="700" fill="#7ee787">2</text>
+<rect x="1024" y="220" width="44" height="44" rx="6" fill="#181c22" stroke="#2f3742"/>
+<text x="1046.0" y="250.0" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="22" font-weight="700" fill="#6cb6ff">1</text>
+<rect x="1072" y="220" width="44" height="44" rx="6" fill="#222831" stroke="#2f3742"/>
+<rect x="1120" y="220" width="44" height="44" rx="6" fill="#222831" stroke="#2f3742"/>
+<rect x="832" y="268" width="44" height="44" rx="6" fill="#222831" stroke="#2f3742"/>
+<rect x="880" y="268" width="44" height="44" rx="6" fill="#222831" stroke="#2f3742"/>
+<rect x="928" y="268" width="44" height="44" rx="6" fill="#222831" stroke="#2f3742"/>
+<rect x="976" y="268" width="44" height="44" rx="6" fill="#222831" stroke="#2f3742"/>
+<rect x="1024" y="268" width="44" height="44" rx="6" fill="#222831" stroke="#2f3742"/>
+<rect x="1072" y="268" width="44" height="44" rx="6" fill="#222831" stroke="#2f3742"/>
+<rect x="1120" y="268" width="44" height="44" rx="6" fill="#222831" stroke="#2f3742"/>
+<text x="64" y="158" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="92" font-weight="800" letter-spacing="-3" fill="#f0f3f6">Landmines</text>
+<text x="68" y="212" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="28" fill="#a9b4c0">Your coding agent says it’s done.</text>
+<text x="68" y="248" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="28" fill="#a9b4c0">Landmines checks what it hid.</text>
+</svg>
