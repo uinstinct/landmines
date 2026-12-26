@@ -4,7 +4,13 @@ import { editorRule, reporter, roots, type NativeSetting } from "./support.js";
 const functions = nodeKinds("JS_FUNCTION_DECLARATION", "JS_FUNCTION_EXPORT_DEFAULT_DECLARATION",
   "JS_FUNCTION_EXPRESSION", "JS_ARROW_FUNCTION_EXPRESSION", "JS_METHOD_CLASS_MEMBER",
   "JS_METHOD_OBJECT_MEMBER", "JS_GETTER_CLASS_MEMBER", "JS_GETTER_OBJECT_MEMBER");
-const references = nodeKinds("JS_REFERENCE_IDENTIFIER", "JS_STATIC_MEMBER_EXPRESSION");
+const references = nodeKinds("JS_REFERENCE_IDENTIFIER", "JS_STATIC_MEMBER_EXPRESSION", "JS_IDENTIFIER_ASSIGNMENT",
+  "JS_IDENTIFIER_BINDING", "TS_IDENTIFIER_BINDING", "TS_TYPE_PARAMETER_NAME", "TS_LITERAL_ENUM_MEMBER_NAME",
+  "JS_NAME", "JS_LITERAL_MEMBER_NAME");
+const heritage = nodeKinds("TS_EXTENDS_CLAUSE", "TS_IMPLEMENTS_CLAUSE");
+const declarationNames = nodeKinds("JS_VARIABLE_DECLARATOR", "JS_FUNCTION_DECLARATION", "JS_FUNCTION_EXPRESSION",
+  "JS_FUNCTION_EXPORT_DEFAULT_DECLARATION", "JS_CLASS_DECLARATION", "JS_CLASS_EXPRESSION",
+  "JS_CLASS_EXPORT_DEFAULT_DECLARATION");
 
 type Implementation = JsNodeByKind[typeof functions extends NodeKindSet<infer K extends keyof JsNodeByKind> ? K : never];
 
@@ -32,10 +38,23 @@ function isLazy(node: Implementation) {
   return name === "suspend" || name === "lazy";
 }
 
+// The Baseline counts every identifier outside the positions excluded here,
+// including type names such as core.input, as a use that needs an annotation.
 function valueName(node: AnyJsAstNode) {
-  if (node.kind !== "JS_REFERENCE_IDENTIFIER") return;
-  if (["JS_IDENTIFIER_EXPRESSION", "JS_SHORTHAND_PROPERTY_OBJECT_MEMBER"].includes(node.parent?.kind ?? "")) {
-    return node.valueToken;
+  const { parent } = node;
+  switch (node.kind) {
+    case "JS_REFERENCE_IDENTIFIER":
+      return parent?.kind !== "TS_REFERENCE_TYPE" || heritage.has(parent.parent?.parent) ? node.text : undefined;
+    case "JS_IDENTIFIER_BINDING": return declarationNames.has(parent) ? undefined : node.text;
+    case "JS_NAME":
+      return parent?.kind === "TS_QUALIFIED_NAME" || parent?.kind === "TS_NAMED_TUPLE_TYPE_ELEMENT" ? node.text : undefined;
+    case "JS_LITERAL_MEMBER_NAME":
+      return parent?.kind === "TS_METHOD_SIGNATURE_TYPE_MEMBER" || (parent?.kind === "JS_PROPERTY_CLASS_MEMBER" &&
+        parent.modifiers.some(({ kind }) => kind === "JS_ACCESSOR_MODIFIER")) ? node.text : undefined;
+    case "JS_IDENTIFIER_ASSIGNMENT":
+    case "TS_IDENTIFIER_BINDING":
+    case "TS_TYPE_PARAMETER_NAME":
+    case "TS_LITERAL_ENUM_MEMBER_NAME": return node.text;
   }
 }
 

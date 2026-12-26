@@ -24,8 +24,10 @@ function declaration(statement: AnyJsAstNode) {
 
 function isAssertion(statement: AnyJsAstNode) {
   if (statement.kind !== "JS_EXPRESSION_STATEMENT") return false;
-  let expression = unwrap(statement.expression);
-  if (expression?.kind !== "JS_CALL_EXPRESSION") return false;
+  const outer = unwrap(statement.expression);
+  if (outer?.kind !== "JS_CALL_EXPRESSION") return false;
+  // The Baseline requires a call on what expect() returned, so a bare expect(value) is not an assertion.
+  let expression = unwrap(outer.callee);
   while (expression) {
     if (expression.kind === "JS_CALL_EXPRESSION") {
       const callee = unwrap(expression.callee);

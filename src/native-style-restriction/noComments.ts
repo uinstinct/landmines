@@ -30,6 +30,8 @@ const documentationNodes = nodeKinds(
   "TS_CONSTRUCT_SIGNATURE_TYPE_MEMBER", "TS_INDEX_SIGNATURE_TYPE_MEMBER",
   "TS_PROPERTY_SIGNATURE_CLASS_MEMBER", "TS_METHOD_SIGNATURE_CLASS_MEMBER", "TS_INDEX_SIGNATURE_CLASS_MEMBER",
 );
+const statementLists = nodeKinds("JS_MODULE_ITEM_LIST", "JS_STATEMENT_LIST");
+const files = nodeKinds(...roots);
 const implementationBodies = nodeKinds("JS_BLOCK_STATEMENT", "JS_FUNCTION_BODY", "JS_STATIC_INITIALIZATION_BLOCK_CLASS_MEMBER");
 
 function value(comment: TriviaPiece) {
@@ -56,6 +58,10 @@ function isPublicMember(node: AnyJsAstNode) {
   return true;
 }
 
+function isTopLevel(node: AnyJsAstNode) {
+  return statementLists.has(node.parent) && files.has(node.parent.parent);
+}
+
 function isArrowBody(parent: AnyJsAstNode, child: AnyJsAstNode) {
   return parent.kind === "JS_ARROW_FUNCTION_EXPRESSION" &&
     parent.body?.kind === child.kind && parent.body.text === child.text;
@@ -74,16 +80,15 @@ function publicDeclarations(statements: readonly AnyJsAstNode[], model: Semantic
     exposed.add(signature);
     pending.push(node);
   };
-  const statementKinds = nodeKinds("JS_MODULE_ITEM_LIST", "JS_STATEMENT_LIST");
   for (const binding of model.allExportedBindings()) {
     const declaration = binding.syntax().ancestors().find((node) =>
-      statementKinds.has(node.parent) && !implementationBodies.has(node.parent?.parent));
-    if (declaration) add(declaration);
+      statementLists.has(node.parent) && !implementationBodies.has(node.parent?.parent));
+    if (declaration && isTopLevel(declaration)) add(declaration);
   }
   for (const statement of statements) {
     if (ambient || statement.kind === "JS_EXPORT" ||
       (statement.kind === "TS_DECLARE_STATEMENT" && ["TS_GLOBAL_DECLARATION", "TS_MODULE_DECLARATION",
-        "TS_NAMESPACE_DECLARATION"].includes(statement.declaration?.kind ?? ""))) add(statement);
+        "TS_NAMESPACE_DECLARATION", "TS_EXTERNAL_MODULE_DECLARATION"].includes(statement.declaration?.kind ?? ""))) add(statement);
   }
 
   function findTypeReferences(node: AnyJsAstNode) {
@@ -131,9 +136,7 @@ export function configure(setting: NativeSetting) {
 
       function visit(node: AnyJsAstNode, inherited: boolean) {
         const declaration = exposed.size > 0 && (
-          node.parent?.kind === "JS_MODULE_ITEM_LIST" ||
-          node.parent?.kind === "JS_STATEMENT_LIST" ||
-          typeDeclarations.has(node)
+          isTopLevel(node) || typeDeclarations.has(node)
         ) && exposed.has(key(node));
         const visible = (inherited || declaration) && isPublicMember(node);
         if (visible && (declaration || documentationNodes.has(node))) anchor = true;
@@ -142,7 +145,8 @@ export function configure(setting: NativeSetting) {
             visit(child, visible && !isArrowBody(node, child));
             continue;
           }
-          if (visible && node.kind === "JS_EXPORT" && child.kind === "EXPORT_KW") anchor = true;
+          // A doc before a nested export keyword documents no public member in the Baseline.
+          if (visible && node.kind === "JS_EXPORT" && isTopLevel(node) && child.kind === "EXPORT_KW") anchor = true;
           comments.push(...child.leadingComments());
           flush();
           comments.push(...child.trailingComments());

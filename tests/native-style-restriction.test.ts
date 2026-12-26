@@ -87,6 +87,8 @@ const explicitReturns = [
   "function* count(): Generator<number> { yield 1; }",
   "const counter = { count(): number { return 1; } };",
   "class Counter { count(): number { return 1; } }",
+  "function count(value: unknown): number { return value as count; }",
+  "function count(value: Counts): number { return value.count; }",
   "class Counter { get count(): number { return 1; } }",
   "export default function count(): number { return 1; }",
   "const items = [1].map((n): number => n + 1);",
@@ -112,6 +114,10 @@ const inferredReturns = [
   "interface Counter { count(): number; }",
   "type Counter = () => number;",
   "class Counter { constructor() {} }",
+  "function input<T>(value: T): core.input<T> { return value as core.input<T>; }",
+  "function count(value: unknown): number { return value as Items.count.total; }",
+  "function count(): number { interface Local extends count {} return 1; }",
+  "function count(value: unknown): number { return [value].map((count) => count).length; }",
   "function fact(n: number): number { return n <= 1 ? 1 : n * fact(n - 1); }",
   "const fact = (n: number): number => (n <= 1 ? 1 : n * fact(n - 1));",
   "const walk = Effect.fn('walk')(function* (n: number): Effect.fn.Return<number> { if (n <= 0) return 0; return 1 + (yield* walk(n - 1)); });",
@@ -242,6 +248,7 @@ const separatedGroups = [
   ["vi.stubGlobal('x', 1);", "vi.stubGlobal('y', 2);"],
   ["const x = 1;", "work(x);"],
   ["work();", "expect(x).toBe(1);"],
+  ["expect(x);", "expect(y).toBe(1);"],
   ["expect(x).toBe(1);", "await expect.poll(read).toBe(2);"],
   ["expect.poll(read).toBe(1);", "expect.poll(read).toBe(2);"],
   ["expect(x).resolves.toBe(1);", "expect(y).rejects.toBe(2);"],
@@ -363,8 +370,13 @@ const forbidden = [
 ];
 
 
-test('preserves exported public API documentation: %s', () => {
-  const cases = [
+const documentationCases = [
+  {
+    title: "preserves exported public API documentation",
+    path: "packages/public/sdk/src/subject.tsx",
+    options: { publicApi: ["/packages/public/"] },
+    reported: false,
+    cases: [
       "/** Counts items. */\nexport function count() { return 1; }",
       "/** Counts items. */\n// oxlint-disable-next-line no-unused-vars\nexport function count() { return 1; }",
       "/** Counts items. */\n/* eslint-disable no-unused-vars */\n// prettier-ignore\nexport function count() { return 1; }",
@@ -393,18 +405,16 @@ test('preserves exported public API documentation: %s', () => {
       "export class Counter { /** Fires on change. */ @Event() changed!: EventEmitter<number>; }",
       "export class Counter { /** Counts items. */ @Method() async count() { return 1; } }",
       "@Component({ tag: 'ui-counter' })\n/** Counts items. */\nexport class Counter {}",
-    ];
-  const path = "packages/public/sdk/src/subject.tsx";
-  const files = Object.fromEntries(cases.map((code, index) => {
-    const separator = path.lastIndexOf("/");
-    return [path.slice(0, separator + 1) + index + "/" + path.slice(separator + 1), code];
-  }));
-  const findings = checkFiles("noComments", files, { publicApi: ["/packages/public/"] });
-  expect([...new Set(findings.map(({ file }) => file))].sort()).toEqual([]);
-});
-
-test('rejects internal documentation in public packages: %s', () => {
-  const cases = [
+      "export {};\n/** Augments the API. */\ndeclare module \"api\" { /** Options. */ interface Options { /** Retry limit. */ retries: number; } }",
+      "export declare namespace Api { /** Options. */ interface Options { /** Retry limit. */ retries: number; } }",
+    ],
+  },
+  {
+    title: "rejects internal documentation in public packages",
+    path: "packages/public/sdk/src/subject.tsx",
+    options: { publicApi: ["/packages/public/"] },
+    reported: true,
+    cases: [
       "/** Internal helper. */\nfunction count() { return 1; }",
       "/** Internal options. */\ninterface Options { retries: number; }",
       "export function count() { /** Internal step. */ const value = 1; return value; }",
@@ -422,72 +432,54 @@ test('rejects internal documentation in public packages: %s', () => {
       "/** Internal component. */\n@Component({ tag: 'ui-counter' })\nclass Counter {}",
       "// Counts items.\n@Component({ tag: 'ui-counter' })\nexport class Counter {}",
       "export class Counter { /** Internal field. */ @State() private count = 1; }",
-    ];
-  const path = "packages/public/sdk/src/subject.tsx";
-  const files = Object.fromEntries(cases.map((code, index) => {
-    const separator = path.lastIndexOf("/");
-    return [path.slice(0, separator + 1) + index + "/" + path.slice(separator + 1), code];
-  }));
-  const findings = checkFiles("noComments", files, { publicApi: ["/packages/public/"] });
-  expect([...new Set(findings.map(({ file }) => file))].sort()).toEqual(Object.keys(files).sort());
-});
-
-test('preserves ambient public contracts: %s', () => {
-  const cases = [
+      "export declare namespace Api {\n  /** Precedes the export keyword. */\n  export interface Options { retries: number; }\n}",
+      "declare module \"api\" {\n  /** Precedes the export keyword. */\n  export interface Options { retries: number; }\n}",
+    ],
+  },
+  {
+    title: "preserves ambient public contracts",
+    path: "packages/public/sdk/src/environment.d.ts",
+    options: { publicApi: ["/packages/public/"] },
+    reported: false,
+    cases: [
       "/** SDK environment. */\ninterface ImportMetaEnv { /** Enables tracing. */ readonly VITE_TRACING?: string; }",
       "export {};\ndeclare global { /** SDK environment. */ interface ImportMetaEnv { /** Enables tracing. */ readonly VITE_TRACING?: string; } }",
-    ];
-  const path = "packages/public/sdk/src/environment.d.ts";
-  const files = Object.fromEntries(cases.map((code, index) => {
-    const separator = path.lastIndexOf("/");
-    return [path.slice(0, separator + 1) + index + "/" + path.slice(separator + 1), code];
-  }));
-  const findings = checkFiles("noComments", files, { publicApi: ["/packages/public/"] });
-  expect([...new Set(findings.map(({ file }) => file))].sort()).toEqual([]);
-});
-
-test('treats every file as public API without publicApi: %s', () => {
-  const cases = [
+    ],
+  },
+  {
+    title: "treats every file as public API without publicApi",
+    path: "src/count.ts",
+    options: {},
+    reported: false,
+    cases: [
       "/** Counts items. */\nexport function count() { return 1; }",
       "/** Options. */\nexport interface Options { /** Retry limit. */ retries: number; }",
-    ];
-  const path = "src/count.ts";
-  const files = Object.fromEntries(cases.map((code, index) => {
-    const separator = path.lastIndexOf("/");
-    return [path.slice(0, separator + 1) + index + "/" + path.slice(separator + 1), code];
-  }));
-  const findings = checkFiles("noComments", files, {});
-  expect([...new Set(findings.map(({ file }) => file))].sort()).toEqual([]);
-});
-
-test('rejects exported documentation outside publicApi: %s', () => {
-  const cases = ["/** Counts items. */\nexport function count() { return 1; }"];
-  const path = "src/internal/count.ts";
-  const files = Object.fromEntries(cases.map((code, index) => {
-    const separator = path.lastIndexOf("/");
-    return [path.slice(0, separator + 1) + index + "/" + path.slice(separator + 1), code];
-  }));
-  const findings = checkFiles("noComments", files, { publicApi: ["/packages/public/"] });
-  expect([...new Set(findings.map(({ file }) => file))].sort()).toEqual(Object.keys(files).sort());
-});
-
-test('preserves allowed comment prefixes: %s', () => {
-  const cases = [
+    ],
+  },
+  {
+    title: "rejects exported documentation outside publicApi",
+    path: "src/internal/count.ts",
+    options: { publicApi: ["/packages/public/"] },
+    reported: true,
+    cases: ["/** Counts items. */\nexport function count() { return 1; }"],
+  },
+  {
+    title: "preserves allowed comment prefixes",
+    path: "src/input.tsx",
+    options: { allow: ["WARNING", "SAFETY"] },
+    reported: false,
+    cases: [
       "// WARNING: Retrying this operation charges the customer twice.\ncharge();",
       "// SAFETY: the caller validated the payload.\nexport const value = input as Payload;",
       "export const value =\n  // SAFETY: the caller validated the payload.\n  input as Payload;",
-    ];
-  const path = "src/input.tsx";
-  const files = Object.fromEntries(cases.map((code, index) => {
-    const separator = path.lastIndexOf("/");
-    return [path.slice(0, separator + 1) + index + "/" + path.slice(separator + 1), code];
-  }));
-  const findings = checkFiles("noComments", files, { allow: ["WARNING", "SAFETY"] });
-  expect([...new Set(findings.map(({ file }) => file))].sort()).toEqual([]);
-});
-
-test('rejects comments outside allowed prefixes: %s', () => {
-  const cases = [
+    ],
+  },
+  {
+    title: "rejects comments outside allowed prefixes",
+    path: "src/input.tsx",
+    options: { allow: ["WARNING", "SAFETY"] },
+    reported: true,
+    cases: [
       "// SAFETY:\nexport const value = input as Payload;",
       "// safety: the caller validated the payload.\nexport const value = input as Payload;",
       "/* SAFETY: the caller validated the payload. */\nexport const value = input as Payload;",
@@ -495,44 +487,32 @@ test('rejects comments outside allowed prefixes: %s', () => {
       "// SAFETY: the caller validated the payload.\n// More rationale\nexport const value = input as Payload;",
       "// SAFETYNET: the caller validated the payload.\nexport const value = input as Payload;",
       "// NOTE: the caller validated the payload.\nexport const value = input as Payload;",
-    ];
-  const path = "src/input.tsx";
-  const files = Object.fromEntries(cases.map((code, index) => {
-    const separator = path.lastIndexOf("/");
-    return [path.slice(0, separator + 1) + index + "/" + path.slice(separator + 1), code];
-  }));
-  const findings = checkFiles("noComments", files, { allow: ["WARNING", "SAFETY"] });
-  expect([...new Set(findings.map(({ file }) => file))].sort()).toEqual(Object.keys(files).sort());
-});
-
-test('rejects WARNING: when allow omits it: %s', () => {
-  const cases = [
+    ],
+  },
+  {
+    title: "rejects WARNING: when allow omits it",
+    path: "src/input.tsx",
+    options: { allow: ["SAFETY"] },
+    reported: true,
+    cases: [
       "// WARNING: Retrying this operation charges the customer twice.\ncharge();",
-    ];
-  const path = "src/input.tsx";
-  const files = Object.fromEntries(cases.map((code, index) => {
-    const separator = path.lastIndexOf("/");
-    return [path.slice(0, separator + 1) + index + "/" + path.slice(separator + 1), code];
-  }));
-  const findings = checkFiles("noComments", files, { allow: ["SAFETY"] });
-  expect([...new Set(findings.map(({ file }) => file))].sort()).toEqual(Object.keys(files).sort());
-});
-
-test('allows SAFETY: when allow lists only it: %s', () => {
-  const cases = [
+    ],
+  },
+  {
+    title: "allows SAFETY: when allow lists only it",
+    path: "src/input.tsx",
+    options: { allow: ["SAFETY"] },
+    reported: false,
+    cases: [
       "// SAFETY: the caller validated the payload.\nexport const value = input as Payload;",
-    ];
-  const path = "src/input.tsx";
-  const files = Object.fromEntries(cases.map((code, index) => {
-    const separator = path.lastIndexOf("/");
-    return [path.slice(0, separator + 1) + index + "/" + path.slice(separator + 1), code];
-  }));
-  const findings = checkFiles("noComments", files, { allow: ["SAFETY"] });
-  expect([...new Set(findings.map(({ file }) => file))].sort()).toEqual([]);
-});
-
-test('preserves public heritage contract documentation: %s', () => {
-  const cases = [
+    ],
+  },
+  {
+    title: "preserves public heritage contract documentation",
+    path: "packages/public/sdk/src/subject.tsx",
+    options: { publicApi: ["/packages/public/"] },
+    reported: false,
+    cases: [
       "/** Base options. */\ninterface Base { /** @deprecated Use attempts. */ retries: number; }\nexport interface Options extends Base {}",
       "interface Middle extends Base {}\n/** Base options. */\ninterface Base { /** Retry limit. */ retries: number; }\nexport interface Options extends Middle {}",
       "/** Values accepted by the contract. */\ninterface Base<T> { /** Current value. */ value: T; }\nexport interface Options extends Base<string> {}",
@@ -541,45 +521,39 @@ test('preserves public heritage contract documentation: %s', () => {
       "/** Counter contract. */\ninterface Contract { /** Current count. */ count: number; }\nexport class Counter implements Contract { count = 0; }",
       "/** Generic value contract. */\ninterface Contract<T> { /** Current value. */ value: T; }\nexport class Value implements Contract<string> { value = ''; }",
       "/** Counter contract. */\ntype Contract = { /** Current count. */ count: number; };\nclass Counter implements Contract { count = 0; }\nexport { Counter };",
-    ];
-  const path = "packages/public/sdk/src/subject.tsx";
-  const files = Object.fromEntries(cases.map((code, index) => {
-    const separator = path.lastIndexOf("/");
-    return [path.slice(0, separator + 1) + index + "/" + path.slice(separator + 1), code];
-  }));
-  const findings = checkFiles("noComments", files, { publicApi: ["/packages/public/"] });
-  expect([...new Set(findings.map(({ file }) => file))].sort()).toEqual([]);
-});
-
-test('keeps internal contracts outside public heritage: %s', () => {
-  const cases = [
+    ],
+  },
+  {
+    title: "keeps internal contracts outside public heritage",
+    path: "packages/public/sdk/src/subject.tsx",
+    options: { publicApi: ["/packages/public/"] },
+    reported: true,
+    cases: [
       "interface Base { /** Internal value. */ value: number; }\ninterface Internal extends Base {}\nexport const value = 1;",
       "interface Base { /** Internal value. */ value: number; }\nexport function create() { class Internal implements Base { value = 1; } return new Internal().value; }",
       "interface Base { /** Unused outer value. */ value: number; }\nexport interface Options<Base> { value: Base; }",
       "interface Base { /** Internal value. */ value: number; }\nexport class Value { private value: Base = { value: 1 }; }",
       "interface Base { /** Unused outer value. */ value: number; }\nexport class Value<Base> { value: Base; constructor(value: Base) { this.value = value; } }",
-    ];
-  const path = "packages/public/sdk/src/subject.tsx";
-  const files = Object.fromEntries(cases.map((code, index) => {
-    const separator = path.lastIndexOf("/");
-    return [path.slice(0, separator + 1) + index + "/" + path.slice(separator + 1), code];
-  }));
-  const findings = checkFiles("noComments", files, { publicApi: ["/packages/public/"] });
-  expect([...new Set(findings.map(({ file }) => file))].sort()).toEqual(Object.keys(files).sort());
-});
-
-test('does not expose heritage outside publicApi: %s', () => {
-  const cases = [
+    ],
+  },
+  {
+    title: "does not expose heritage outside publicApi",
+    path: "packages/internal/sdk/src/subject.tsx",
+    options: { publicApi: ["/packages/public/"] },
+    reported: true,
+    cases: [
       "/** Base options. */\ninterface Base { /** @deprecated Use attempts. */ retries: number; }\nexport interface Options extends Base {}",
       "/** Counter contract. */\ninterface Contract { /** Current count. */ count: number; }\nexport class Counter implements Contract { count = 0; }",
-    ];
-  const path = "packages/internal/sdk/src/subject.tsx";
-  const files = Object.fromEntries(cases.map((code, index) => {
-    const separator = path.lastIndexOf("/");
-    return [path.slice(0, separator + 1) + index + "/" + path.slice(separator + 1), code];
-  }));
-  const findings = checkFiles("noComments", files, { publicApi: ["/packages/public/"] });
-  expect([...new Set(findings.map(({ file }) => file))].sort()).toEqual(Object.keys(files).sort());
+    ],
+  },
+];
+
+test.each(documentationCases)("noComments $title", ({ path, options, reported, cases }) => {
+  const separator = path.lastIndexOf("/") + 1;
+  const files = Object.fromEntries(cases.map((code, index) =>
+    [`${path.slice(0, separator)}${index}/${path.slice(separator)}`, code]));
+  const findings = checkFiles("noComments", files, options);
+  expect([...new Set(findings.map(({ file }) => file))].sort()).toEqual(reported ? Object.keys(files).sort() : []);
 });
 
 test("Check keeps functional comments and reports ordinary prose", () => {
