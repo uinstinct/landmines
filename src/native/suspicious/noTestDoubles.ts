@@ -35,16 +35,23 @@ function sameBinding(context: Context, a: Node | undefined, b: Node | undefined)
 }
 
 function sameMember(context: Context, a: Node | undefined, b: Node | undefined): boolean {
-  const first = constant(context, a);
-  const second = constant(context, b);
-  const left = receiver(first);
-  const right = receiver(second);
-  if (left && right) {
-    const key = property(context, first);
-    return key !== undefined && key === property(context, second) && sameMember(context, left, right);
+  let first = constant(context, a);
+  let second = constant(context, b);
+  const seen = new Set<string>();
+  while (first && second && !seen.has(identity(first))) {
+    const key = identity(first);
+    if (key === identity(second)) return true;
+    seen.add(key);
+    if (bareName(first) && bareName(second)) {
+      return bareName(first) === bareName(second) &&
+        identity(bindingOf(context, first)?.syntax()) === identity(bindingOf(context, second)?.syntax());
+    }
+    const name = property(context, first);
+    if (!receiver(first) || !receiver(second) || name === undefined || name !== property(context, second)) return false;
+    first = constant(context, receiver(first));
+    second = constant(context, receiver(second));
   }
-  return !!bareName(first) && bareName(first) === bareName(second) &&
-    identity(bindingOf(context, first)?.syntax()) === identity(bindingOf(context, second)?.syntax());
+  return false;
 }
 
 function delegates(context: Context, replacement: Node, saved: Node) {

@@ -3616,5 +3616,50 @@
     "code": "import { vi } from \"vitest\"; vi.stubGlobal(\"fetch\", vi.fn());",
     "file": "fixture.tsx",
     "count": 1
+  },
+  {
+    "code": "import { test } from \"vitest\"; test(\"x\", () => { const item = create(); const run = item.run; item.run = (p) => run(p); item.run = run; });",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "import { test } from \"vitest\"; test(\"x\", () => { const item = create(); const run = item.inner.run; item.inner.run = (p) => run(p); item.inner.run = run; });",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "import { test } from \"vitest\"; test(\"x\", () => { let item = create(); const run = item.run; item.run = (p) => run(p); item.run = run; });",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "import { test } from \"vitest\"; test(\"x\", () => { const item = new Item(); const run = item.run; item.run = (p) => run(p); item.run = run; });",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "import { test } from \"vitest\"; test(\"x\", () => { const item = { run() {} }; const run = item.run; item.run = (p) => run(p); item.run = run; });",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "import { test } from \"vitest\"; const item = create(); test(\"x\", () => { const run = item.run; item.run = (p) => run(p); item.run = run; });",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "import { test } from \"vitest\"; test(\"x\", () => { const source = create(); const item = source; const run = item.run; item.run = (p) => run(p); item.run = run; });",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "import { test } from \"vitest\"; test(\"x\", () => { const a = create(); const b = create(); const run = a.run; b.run = (p) => run(p); b.run = run; });",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "import { test } from \"vitest\"; test(\"x\", () => { const a = a.run; const b = b.run; const run = a.run; b.run = (p) => run(p); b.run = run; });",
+    "file": "fixture.test.ts",
+    "count": 0
   }
 ]
