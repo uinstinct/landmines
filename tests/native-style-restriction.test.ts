@@ -661,7 +661,7 @@ test("Check treats file size allowlists as ceilings and reports stale entries", 
     ["grew.ts", "This file grew to 503 lines; its allowlist entry grew.ts permits 502. Split the file instead of raising the entry."],
     ["long.ts", "This file has 501 lines (limit 500). Split it by responsibility."],
     ["src/header.ts", "This file has 501 lines (limit 500). Split it by responsibility."],
-    ["stale.ts", "This file has 500 lines, within the 500 limit; remove its max-file-lines allowlist entry stale.ts."],
+    ["stale.ts", "This file has 500 lines, within the 500 limit; remove its maxFileLines allowlist entry stale.ts."],
   ]);
 });
 

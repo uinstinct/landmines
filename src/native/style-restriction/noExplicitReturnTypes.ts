@@ -1,6 +1,8 @@
 import { ast, defineRule, nodeKinds, type AnyJsAstNode, type JsNodeByKind, type NodeKindSet } from "@biomejs/runtime/plugin";
-import { editorRule, reporter, roots, type NativeSetting } from "./support.js";
+import { roots } from "../helpers/syntax.js";
+import { ruleSupport } from "../helpers/rule-support.js";
 
+const rule = ruleSupport("noExplicitReturnTypes", "warn");
 const functions = nodeKinds("JS_FUNCTION_DECLARATION", "JS_FUNCTION_EXPORT_DEFAULT_DECLARATION",
   "JS_FUNCTION_EXPRESSION", "JS_ARROW_FUNCTION_EXPRESSION", "JS_METHOD_CLASS_MEMBER",
   "JS_METHOD_OBJECT_MEMBER", "JS_GETTER_CLASS_MEMBER", "JS_GETTER_OBJECT_MEMBER");
@@ -100,46 +102,41 @@ function onCycle(name: string, graph: Map<string, Set<string>>) {
   return false;
 }
 
-export function configure(setting: NativeSetting) {
-  const report = reporter("noExplicitReturnTypes", setting);
-  return defineRule({
-    query: ast(...roots),
-    run(root) {
-      const implementations = root.descendants(functions).map((node) => {
-        const variable = binding(node);
-        const id = "id" in node ? node.id?.text : undefined;
-        const declaration = node.kind === "JS_FUNCTION_DECLARATION" ||
-          node.kind === "JS_FUNCTION_EXPORT_DEFAULT_DECLARATION";
-        const names = new Set([id, variable?.id?.text].filter((name) => name !== undefined));
-        const bindingName = variable && topLevel(variable) ? variable.id?.text
-          : declaration && topLevel(node) ? id : undefined;
-        const annotation = "returnTypeAnnotation" in node ? node.returnTypeAnnotation : node.returnType;
-        return { node, names, bindingName, annotation };
-      });
-      if (!implementations.some(({ annotation }) => annotation)) return;
-      const top = implementations.filter(({ bindingName }) => bindingName !== undefined);
-      const graph = new Map<string, Set<string>>();
-      if (top.length <= 200) {
-        for (const { node, bindingName } of top) {
-          const name = bindingName!;
-          const edges = graph.get(name) ?? new Set<string>();
-          for (const reference of node.body?.descendants(references) ?? []) {
-            const value = valueName(reference);
-            if (value !== undefined) edges.add(value);
-          }
-          graph.set(name, edges);
+export const noExplicitReturnTypes = defineRule({
+  query: ast(...roots),
+  run(root) {
+    const implementations = root.descendants(functions).map((node) => {
+      const variable = binding(node);
+      const id = "id" in node ? node.id?.text : undefined;
+      const declaration = node.kind === "JS_FUNCTION_DECLARATION" ||
+        node.kind === "JS_FUNCTION_EXPORT_DEFAULT_DECLARATION";
+      const names = new Set([id, variable?.id?.text].filter((name) => name !== undefined));
+      const bindingName = variable && topLevel(variable) ? variable.id?.text
+        : declaration && topLevel(node) ? id : undefined;
+      const annotation = "returnTypeAnnotation" in node ? node.returnTypeAnnotation : node.returnType;
+      return { node, names, bindingName, annotation };
+    });
+    if (!implementations.some(({ annotation }) => annotation)) return;
+    const top = implementations.filter(({ bindingName }) => bindingName !== undefined);
+    const graph = new Map<string, Set<string>>();
+    if (top.length <= 200) {
+      for (const { node, bindingName } of top) {
+        const name = bindingName!;
+        const edges = graph.get(name) ?? new Set<string>();
+        for (const reference of node.body?.descendants(references) ?? []) {
+          const value = valueName(reference);
+          if (value !== undefined) edges.add(value);
         }
+        graph.set(name, edges);
       }
+    }
 
-      for (const { node, names, bindingName, annotation } of implementations) {
-        if (!annotation || !node.body || isLazy(node)) continue;
-        if (["TS_NEVER_TYPE", "TS_PREDICATE_RETURN_TYPE", "TS_ASSERTS_RETURN_TYPE"].includes(annotation.ty?.kind ?? "")) continue;
-        if (selfRecursive(node, names, node.body.descendants(references)) ||
-          (bindingName !== undefined && onCycle(bindingName, graph))) continue;
-        report(annotation, "Remove the explicit return type and let it be inferred; pin a contract with a typed variable or `satisfies` at the return site instead.");
-      }
-    },
-  });
-}
-
-export const noExplicitReturnTypes = editorRule("noExplicitReturnTypes", "warn", configure);
+    for (const { node, names, bindingName, annotation } of implementations) {
+      if (!annotation || !node.body || isLazy(node)) continue;
+      if (["TS_NEVER_TYPE", "TS_PREDICATE_RETURN_TYPE", "TS_ASSERTS_RETURN_TYPE"].includes(annotation.ty?.kind ?? "")) continue;
+      if (selfRecursive(node, names, node.body.descendants(references)) ||
+        (bindingName !== undefined && onCycle(bindingName, graph))) continue;
+      rule.report(annotation, "Remove the explicit return type and let it be inferred; pin a contract with a typed variable or `satisfies` at the return site instead.");
+    }
+  },
+});

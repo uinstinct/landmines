@@ -65,7 +65,7 @@ export function isGeneratedSource(path: string, text: string) {
 }
 
 export function sizePolicy(
-  context: Context,
+  context: Pick<Context, "options" | "physicalFilename">,
   defaultMax: number,
   subject: "file" | "directory",
 ) {

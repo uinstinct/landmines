@@ -1,7 +1,8 @@
 import { ast, defineRule, nodeKinds, type AnyJsAstNode } from "@biomejs/runtime/plugin";
-import { keyName, roots, unwrap } from "./correctness-helpers.js";
-import { report } from "./correctness-settings-helpers.js";
+import { keyName, roots, unwrap } from "../helpers/syntax.js";
+import { ruleSupport } from "../helpers/rule-support.js";
 
+const rule = ruleSupport("noProjectMaxWorkers");
 const properties = nodeKinds("JS_PROPERTY_OBJECT_MEMBER");
 const configFile = /(?:^|\/)vitest[^/]*\.config\.[cm]?[jt]s$/u;
 const rootFile = /(?:^|\/)vitest\.config\.[cm]?[jt]s$/u;
@@ -73,7 +74,7 @@ export const noProjectMaxWorkers = defineRule({
         : !rootFile.test(filename) && !member(test, "projects") && order === 0;
       if (!shared) continue;
       for (const workerLimit of test.members.filter((member) => propertyName(member) === "maxWorkers")) {
-        report("noProjectMaxWorkers", context, workerLimit,
+        rule.report(workerLimit,
           "Vitest applies a project's maxWorkers only to a project with its own sequence.groupOrder; in a shared group it does not cap file scheduling. Give the project a distinct sequence.groupOrder, use fileParallelism: false for files that must be serial, or delete this.");
       }
     }

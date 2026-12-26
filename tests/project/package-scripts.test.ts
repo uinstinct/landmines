@@ -43,11 +43,11 @@ test("packageScripts flags suffixed names and TypeScript files run with a runtim
 });
 
 function bespokeScripts(source: string, names?: ReadonlySet<string>) {
-  const [message] = lintPackage("app", JSON.parse(source).scripts, { names: names && [...names] });
+  const [message] = checkPackage("app", JSON.parse(source).scripts, { names: names && [...names] });
   return message?.match(/defines bespoke scripts: (.+?)\./u)?.[1]?.split(", ") ?? [];
 }
 
-function lintPackage(
+function checkPackage(
   name: string,
   scripts: Record<string, string>,
   options: { allow?: number; names?: string[] } = {},
@@ -62,20 +62,20 @@ function lintPackage(
 }
 
 test("package-scripts reports bespoke scripts and holds allowlist entries to exact counts", () => {
-  expect(lintPackage("clean", { build: "vite build" })).toStrictEqual([]);
+  expect(checkPackage("clean", { build: "vite build" })).toStrictEqual([]);
 
   expect(
-    lintPackage("unlisted", { "check:bundle": "bun check.ts" }),
+    checkPackage("unlisted", { "check:bundle": "bun check.ts" }),
   ).toStrictEqual([
     expect.stringContaining("defines bespoke scripts: check:bundle"),
   ]);
 
   expect(
-    lintPackage("exact", { evals: "braintrust eval" }, { allow: 1 }),
+    checkPackage("exact", { evals: "braintrust eval" }, { allow: 1 }),
   ).toStrictEqual([]);
 
   expect(
-    lintPackage(
+    checkPackage(
       "grown",
       { evals: "braintrust eval", bench: "bun bench.ts" },
       { allow: 1 },
@@ -83,9 +83,9 @@ test("package-scripts reports bespoke scripts and holds allowlist entries to exa
   ).toStrictEqual([expect.stringContaining("defines 2 bespoke scripts")]);
 
   expect(
-    lintPackage("stale", { build: "vite build" }, { allow: 1 }),
+    checkPackage("stale", { build: "vite build" }, { allow: 1 }),
   ).toStrictEqual([
-    expect.stringContaining("remove its package-scripts allowlist entry"),
+    expect.stringContaining("remove its packageScripts allowlist entry"),
   ]);
 });
 
@@ -105,15 +105,15 @@ test("package-scripts accepts extra standard names from the names option", () =>
   };
 
   expect(
-    lintPackage("named", scripts, { names: ["build:js", "build:types"] }),
+    checkPackage("named", scripts, { names: ["build:js", "build:types"] }),
   ).toStrictEqual([]);
 
-  expect(lintPackage("unnamed", scripts)).toStrictEqual([
+  expect(checkPackage("unnamed", scripts)).toStrictEqual([
     expect.stringContaining("defines bespoke scripts: build:js, build:types"),
   ]);
 
   expect(
-    lintPackage(
+    checkPackage(
       "still-runs-source",
       { "build:js": "bun build.ts" },
       {

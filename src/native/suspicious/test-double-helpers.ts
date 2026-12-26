@@ -1,6 +1,8 @@
 import type { AnyJsAstNode, SemanticRuleContext } from "@biomejs/runtime/plugin";
-import { cookEscapes, identifier, keyName, memberName, stringValue, unwrap } from "../correctness/correctness-helpers.js";
-import { bindingOf, importedFrom, memberObject, unwrapValue } from "./suspicious-helpers.js";
+import {
+  bindingOf, cookEscapes, identifier, importedFrom, keyName,
+  memberName, memberObject, stringValue, unwrap, unwrapValue,
+} from "../helpers/syntax.js";
 
 type Node = AnyJsAstNode;
 type Context = SemanticRuleContext;

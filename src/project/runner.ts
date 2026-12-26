@@ -1,10 +1,11 @@
 import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
-import { basename, dirname, isAbsolute, join, matchesGlob, relative, resolve, sep } from "node:path";
-import { projectRelative } from "../biome.js";
+import { basename, dirname, join, resolve } from "node:path";
 import type { CheckOptions, Finding } from "../check.js";
+import { isWithin, matchesAny, projectRelative } from "../paths.js";
 import type { RuleName } from "../registry.js";
-import { parseProjectSource, visit, type ProjectRule, type Context } from "./compat.js";
+import { formatMessage, parseProjectSource, scriptFile, visit, type ProjectRule, type Context } from "./compat.js";
+import { runDirectoryRules } from "./directory-rules.js";
 import { noFixedSleep } from "./rules/no-fixed-sleep.js";
 import { maxExportsPerModule } from "./rules/max-exports-per-module.js";
 import { noColdImportInTest } from "./rules/no-cold-import-in-test.js";
@@ -12,22 +13,15 @@ import { noColdStartInTest } from "./rules/no-cold-start-in-test.js";
 
 import { colocatedTests } from "./rules/colocated-tests.js";
 import { declaredTestInputs } from "./test-inputs/declared-inputs.js";
-import { maxFilesPerDirectory } from "./rules/max-files-per-directory.js";
-import { noPrefixCluster } from "./layout/no-prefix-cluster.js";
-import { noScriptsDirectory } from "./layout/no-scripts-directory.js";
 import { packageExports } from "./rules/package-exports.js";
 import { packageScripts } from "./rules/package-scripts.js";
-import { testDirOnlyCrossFunctional } from "./layout/test-dir-only-cross-functional.js";
 import { packageDirectory } from "./lib/test-owner.js";
+import { scriptBlocks } from "./scripts.js";
 import { githubScripts, githubScriptMessage } from "./rules/no-github-scripts.js";
 
 const projectRules: Partial<Record<RuleName, ProjectRule>> = {
   colocatedTests,
   declaredTestInputs,
-  maxFilesPerDirectory,
-  noPrefixCluster,
-  noScriptsDirectory,
-  testDirOnlyCrossFunctional,
   maxExportsPerModule,
   noColdImportInTest,
   noColdStartInTest,
@@ -42,6 +36,8 @@ function position(text: string, start: number) {
 export async function runProjectRules(
   options: CheckOptions,
   files: readonly string[],
+  /** Every covered file in the folders that the selected files are judged with. */
+  covered: readonly string[],
   biomeFindings: readonly Finding[],
 ): Promise<Finding[]> {
   const enabled = (Object.keys(projectRules) as RuleName[]).flatMap((name) => {
@@ -53,7 +49,7 @@ export async function runProjectRules(
   if (github) {
     for (const path of githubScripts(options.root, options.cwd, options.paths, new Set(files))) {
       const file = projectRelative(options.root, path);
-      if (!github.ignore.some((pattern) => matchesGlob(file, pattern))) {
+      if (!matchesAny(file, github.ignore)) {
         findings.push({
           rule: "noGithubScripts",
           severity: github.severity,
@@ -69,24 +65,16 @@ export async function runProjectRules(
       const setting = options.settings.rules[name];
       return setting ? [{ name, rule: manifestRules[name], setting, seen: new Set<string>() }] : [];
     });
+  const invalid = new Set(biomeFindings.flatMap(({ rule, file }) =>
+    rule === "parse" || rule === "unchecked" ? [file] : []));
+  findings.push(...runDirectoryRules(options, files, covered, invalid));
   if (!enabled.length && !enabledManifests.length) return findings;
-  const invalid = new Set(
-    biomeFindings.filter(({ rule }) => rule === "parse").map(({ file }) => file),
-  );
-  const eligibleFiles = new Map(enabled.map(({ name, setting }) => [
-    name,
-    files.filter((filename) => {
-      const file = projectRelative(options.root, filename);
-      return !invalid.has(file) && !setting.ignore.some((pattern) => matchesGlob(file, pattern));
-    }),
-  ]));
   for (const filename of files) {
     const file = projectRelative(options.root, filename);
     const manifest = basename(filename) === "package.json";
-    if (invalid.has(file) || (!manifest && !/\.[cm]?[jt]sx?$/iu.test(filename))) continue;
+    if (invalid.has(file) || (!manifest && !scriptFile.test(filename))) continue;
 
-    const ignored = (patterns: readonly string[], target = file) =>
-      patterns.some((pattern) => matchesGlob(target, pattern));
+    const ignored = (patterns: readonly string[], target = file) => matchesAny(target, patterns);
     const reportFor = (
       name: RuleName,
       rule: Pick<ProjectRule, "meta">,
@@ -97,26 +85,21 @@ export async function runProjectRules(
         ? projectRelative(options.root, resolve(options.root, target))
         : file;
       if (ignored(setting.ignore, reportedFile)) return;
-      const template = rule.meta.messages[messageId];
-      if (template === undefined)
-        throw new Error(`Unknown message "${messageId}" in rule ${name}`);
-      const message = template.replace(/\{\{(\w+)\}\}/gu, (match, key) => data?.[key] ?? match);
       findings.push({
         rule: name,
         severity: setting.severity,
         file: reportedFile,
-        message,
+        message: formatMessage(name, rule.meta, messageId, data),
         ...(node && reportedFile === file && position(text, node.range[0])),
       });
     };
 
     if (enabledManifests.length) {
       const path = manifest ? filename : join(packageDirectory(dirname(filename)), "package.json");
-      const target = relative(options.root, path);
-      if (!isAbsolute(target) && !target.startsWith(`..${sep}`) && !invalid.has(projectRelative(options.root, path))) {
+      const target = projectRelative(options.root, path);
+      if (isWithin(options.root, path) && !invalid.has(target)) {
         for (const { rule, name, setting, seen } of enabledManifests) {
-          if (seen.has(path) || ignored(setting.ignore) ||
-              ignored(setting.ignore, projectRelative(options.root, path))) continue;
+          if (seen.has(path) || ignored(setting.ignore) || ignored(setting.ignore, target)) continue;
           seen.add(path);
           if (existsSync(path)) {
             rule.inspect({
@@ -131,32 +114,34 @@ export async function runProjectRules(
     if (!applicable.length) continue;
 
     const text = await readFile(filename, "utf8");
-    const parsed = parseProjectSource(filename, text);
-    if (parsed.errors) {
-      for (const error of parsed.errors) {
-        findings.push({
-          rule: "parse",
-          severity: "error",
-          file,
-          message: error.message,
-          ...(error.labels[0] && position(text, error.labels[0].start)),
-        });
+    const blocks = /\.(?:vue|svelte|astro)$/iu.test(filename) ? scriptBlocks(filename, text) : [undefined];
+    for (const block of blocks) {
+      const parsed = parseProjectSource(filename, block?.text ?? text, block);
+      if (parsed.errors) {
+        for (const error of parsed.errors) {
+          findings.push({
+            rule: "parse",
+            severity: "error",
+            file,
+            message: error.message,
+            ...(error.labels[0] && position(text, error.labels[0].start)),
+          });
+        }
+        continue;
       }
-      continue;
-    }
 
-    const visitors = applicable.map(({ rule, name, setting }) =>
-      rule.create({
-        cwd: options.root,
-        filename,
-        physicalFilename: filename,
-        sourceCode: parsed.sourceCode,
-        options: [setting.options],
-        files: eligibleFiles.get(name)!,
-        report: reportFor(name, rule, setting, text),
-      }),
-    );
-    visit(parsed.program, visitors);
+      const visitors = applicable.map(({ rule, name, setting }) =>
+        rule.create({
+          cwd: options.root,
+          filename,
+          physicalFilename: filename,
+          sourceCode: parsed.sourceCode,
+          options: [setting.options],
+          report: reportFor(name, rule, setting, text),
+        }),
+      );
+      visit(parsed.program, visitors);
+    }
   }
   return findings;
 }

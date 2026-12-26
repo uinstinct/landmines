@@ -184,7 +184,7 @@ test("max-exports-per-module reports a Worker main's allowlist entry as stale on
 
   expect(diagnostics).toHaveLength(1);
   expect(diagnostics[0]?.message).toContain(
-    "exports 1 names, within the 6 limit; remove its max-exports-per-module allowlist entry src/index.ts",
+    "exports 1 names, within the 6 limit; remove its maxExportsPerModule allowlist entry src/index.ts",
   );
 });
 

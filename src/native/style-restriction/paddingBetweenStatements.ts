@@ -1,17 +1,14 @@
 import { ast, defineRule, nodeKinds, type AnyJsAstNode, type JsAstElement } from "@biomejs/runtime/plugin";
-import { editorRule, reporter, type NativeSetting } from "./support.js";
+import { unwrap } from "../helpers/syntax.js";
+import { ruleSupport } from "../helpers/rule-support.js";
 
+const rule = ruleSupport("paddingBetweenStatements", "warn");
 const imports = nodeKinds("JS_IMPORT", "TS_IMPORT_EQUALS_DECLARATION");
 const awaits = nodeKinds("JS_AWAIT_EXPRESSION");
 const declarations = nodeKinds("JS_VARIABLE_STATEMENT", "JS_VARIABLE_DECLARATION_CLAUSE");
 const overloads = nodeKinds("TS_DECLARE_FUNCTION_DECLARATION", "TS_DECLARE_FUNCTION_EXPORT_DEFAULT_DECLARATION");
 const implementations = nodeKinds("JS_FUNCTION_DECLARATION", "JS_FUNCTION_EXPORT_DEFAULT_DECLARATION");
 const message = "Separate these statements with a blank line.";
-
-function unwrap(node: AnyJsAstNode | undefined) {
-  while (node?.kind === "JS_PARENTHESIZED_EXPRESSION") node = node.expression;
-  return node;
-}
 
 function declaration(statement: AnyJsAstNode) {
   if (statement.kind !== "JS_EXPORT") return statement;
@@ -88,45 +85,40 @@ function sameGroup(previous: AnyJsAstNode, next: AnyJsAstNode, gap: string) {
   return object !== undefined && object === assignedObject(next);
 }
 
-export function configure(setting: NativeSetting) {
-  const report = reporter("paddingBetweenStatements", setting);
-  return defineRule({
-    query: ast("JS_MODULE", "JS_SCRIPT", "TS_DECLARATION_MODULE", "JS_FUNCTION_BODY",
-      "JS_BLOCK_STATEMENT", "JS_STATIC_INITIALIZATION_BLOCK_CLASS_MEMBER",
-      "JS_CASE_CLAUSE", "JS_DEFAULT_CLAUSE", "TS_MODULE_BLOCK"),
-    run(node) {
-      const lists = node.children().filter((child) =>
-        ["JS_STATEMENT_LIST", "JS_MODULE_ITEM_LIST", "JS_DIRECTIVE_LIST"].includes(child.kind));
-      const statements = lists.flatMap((list) => list.children());
-      for (let index = 1; index < statements.length; index++) {
-        const previous = statements[index - 1];
-        const next = statements[index];
-        const trivia = [...previous.trailingTrivia(), ...next.leadingTrivia()];
-        const all = trivia.map(({ text }) => text).join("");
-        let start = 0;
-        let end = all.length;
-        let offset = 0;
-        for (const piece of trivia) {
-          if (piece.isComment()) {
-            if (/\r|\n/u.test(all.slice(start, offset))) {
-              end = offset;
-              break;
-            }
-            start = offset + piece.text.length;
+export const paddingBetweenStatements = defineRule({
+  query: ast("JS_MODULE", "JS_SCRIPT", "TS_DECLARATION_MODULE", "JS_FUNCTION_BODY",
+    "JS_BLOCK_STATEMENT", "JS_STATIC_INITIALIZATION_BLOCK_CLASS_MEMBER",
+    "JS_CASE_CLAUSE", "JS_DEFAULT_CLAUSE", "TS_MODULE_BLOCK"),
+  run(node) {
+    const lists = node.children().filter((child) =>
+      ["JS_STATEMENT_LIST", "JS_MODULE_ITEM_LIST", "JS_DIRECTIVE_LIST"].includes(child.kind));
+    const statements = lists.flatMap((list) => list.children());
+    for (let index = 1; index < statements.length; index++) {
+      const previous = statements[index - 1];
+      const next = statements[index];
+      const trivia = [...previous.trailingTrivia(), ...next.leadingTrivia()];
+      const all = trivia.map(({ text }) => text).join("");
+      let start = 0;
+      let end = all.length;
+      let offset = 0;
+      for (const piece of trivia) {
+        if (piece.isComment()) {
+          if (/\r|\n/u.test(all.slice(start, offset))) {
+            end = offset;
+            break;
           }
-          offset += piece.text.length;
+          start = offset + piece.text.length;
         }
-        const gap = all.slice(start, end);
-        if (/\S/u.test(gap) || (gap.match(/\r\n|[\r\n]/gu)?.length ?? 0) > 1 ||
-            sameGroup(previous, next, all)) continue;
-        if (setting.paddingEdits) {
-          report(next, JSON.stringify({ gap, suffix: all.slice(end) }));
-        } else {
-          report(next, message);
-        }
+        offset += piece.text.length;
       }
-    },
-  });
-}
-
-export const paddingBetweenStatements = editorRule("paddingBetweenStatements", "warn", configure);
+      const gap = all.slice(start, end);
+      if (/\S/u.test(gap) || (gap.match(/\r\n|[\r\n]/gu)?.length ?? 0) > 1 ||
+          sameGroup(previous, next, all)) continue;
+      if (rule.paddingEdits) {
+        rule.report(next, JSON.stringify({ gap, suffix: all.slice(end) }));
+      } else {
+        rule.report(next, message);
+      }
+    }
+  },
+});

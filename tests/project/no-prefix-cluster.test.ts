@@ -1,7 +1,7 @@
 import { checkRule } from "./fixtures.js";
 import { expect, test } from "vitest";
 
-function lintLayout(files: Record<string, string>, allow?: Record<string, number>, options = {}) {
+function checkLayout(files: Record<string, string>, allow?: Record<string, number>, options = {}) {
   return checkRule("noPrefixCluster", files, { ...options, allow }, Object.keys(files).filter((file) => /\.[cm]?[jt]sx?$/u.test(file)));
 }
 
@@ -14,7 +14,7 @@ function cluster(directory: string, stem: string, names: readonly string[]) {
 }
 
 test("no-prefix-cluster reports three prefixed modules once, counting tests with their module", () => {
-  const diagnostics = lintLayout({
+  const diagnostics = checkLayout({
     "flat/trace.ts": module,
     "flat/trace-row.test.ts": module,
     ...cluster("flat", "trace", ["row", "list", "header"]),
@@ -31,7 +31,7 @@ test("no-prefix-cluster reports three prefixed modules once, counting tests with
 
 test("no-prefix-cluster skips routes, verb stems, folder stutter and non-TypeScript clusters", () => {
   expect(
-    lintLayout({
+    checkLayout({
       ...cluster("app/src/routes", "settings", ["a", "b", "c"]),
       ...cluster("hooks", "use", ["a", "b", "c"]),
       ...cluster("components/traces", "trace", ["row", "list", "header"]),
@@ -45,7 +45,7 @@ test("no-prefix-cluster skips routes, verb stems, folder stutter and non-TypeScr
 });
 
 test("no-prefix-cluster holds an allowlist entry to its exact count", () => {
-  const diagnostics = lintLayout(
+  const diagnostics = checkLayout(
     {
       ...cluster("exact", "span", ["a", "b", "c"]),
       ...cluster("grown", "span", ["a", "b", "c", "d"]),
@@ -69,16 +69,16 @@ test("no-prefix-cluster holds an allowlist entry to its exact count", () => {
   expect(message("grown")).toContain("grew to 4 modules");
 
   expect(message("stale")).toContain(
-    "lower its no-prefix-cluster allowlist entry from 5 to 3",
+    "lower its noPrefixCluster allowlist entry from 5 to 3",
   );
 
   expect(message("resolved")).toContain(
-    "remove its no-prefix-cluster allowlist entry",
+    "remove its noPrefixCluster allowlist entry",
   );
 });
 
 test("counts related modules with non-Biome extensions alongside TypeScript", () => {
-  const findings = lintLayout({
+  const findings = checkLayout({
     "src/trace-index.ts": module,
     "src/trace-query.sql": "",
     "src/trace-view.sql": "",

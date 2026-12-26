@@ -1,8 +1,11 @@
 import { ast, defineRule, nodeKinds, type AnyJsAstNode, type SemanticRuleContext } from "@biomejs/runtime/plugin";
-import { identifier, memberName, roots, unwrap } from "../correctness/correctness-helpers.js";
-import { reportCount } from "../correctness/correctness-settings-helpers.js";
-import { callbackCall, callRoot, chain, enclosingCallback, parameters } from "./suspicious-helpers.js";
+import {
+  callbackCall, callRoot, chain, enclosingCallback,
+  identifier, memberName, parameters, roots, unwrap,
+} from "../helpers/syntax.js";
+import { ruleSupport } from "../helpers/rule-support.js";
 
+const rule = ruleSupport("noParameterBranch");
 const branches = nodeKinds("JS_CONDITIONAL_EXPRESSION", "JS_IF_STATEMENT", "JS_SWITCH_STATEMENT");
 const references = nodeKinds("JS_REFERENCE_IDENTIFIER");
 
@@ -56,7 +59,7 @@ export const noParameterBranch = defineRule({
       }
       if (readsParameter) violations.push(node);
     });
-    reportCount("noParameterBranch", context, root, violations,
+    rule.reportCount(context.filePath, root, violations,
       "The expected value for a case belongs in the case table, not in a branch on the parameter; split the test or give the table an explicit expectation column.",
       "parameter branches");
   },

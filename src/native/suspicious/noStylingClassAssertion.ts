@@ -1,7 +1,8 @@
 import { ast, defineRule, nodeKinds, type AnyJsAstNode } from "@biomejs/runtime/plugin";
-import { cookEscapes, memberName, roots, stringValue, unwrap } from "../correctness/correctness-helpers.js";
-import { reportCount } from "../correctness/correctness-settings-helpers.js";
+import { cookEscapes, memberName, roots, stringValue, unwrap } from "../helpers/syntax.js";
+import { ruleSupport } from "../helpers/rule-support.js";
 
+const rule = ruleSupport("noStylingClassAssertion");
 const stylingToken =
   /(?<![\w-])(?:(?:text|bg|border|fill|stroke)-[\w-]*foreground|bg-disabled|bg-component|bg-transparent|bg-\(--|opacity-|invisible|hidden|sr-only)|dark:/u;
 const calls = nodeKinds("JS_CALL_EXPRESSION");
@@ -30,7 +31,7 @@ export const noStylingClassAssertion = defineRule({
         violations.push(node);
       }
     });
-    reportCount("noStylingClassAssertion", context, root, violations,
+    rule.reportCount(context.filePath, root, violations,
       "Do not assert a styling class in a browser test. Assert the state it encodes: toBeDisabled(), aria-disabled, toBeVisible(), the role and accessible name, or a data-state attribute.",
       "styling class assertions");
   },

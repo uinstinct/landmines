@@ -1,7 +1,6 @@
 import { ast, defineRule, nodeKinds, type AnyJsAstNode, type SemanticRuleContext } from "@biomejs/runtime/plugin";
-import { roots, unquote, unwrap } from "../correctness/correctness-helpers.js";
-import { correctnessFilename, nativeOptions, reportCount } from "../correctness/correctness-settings-helpers.js";
-import { bindingOf, functionLike, parameters, unwrapValue } from "./suspicious-helpers.js";
+import { bindingOf, functionLike, parameters, roots, unquote, unwrap, unwrapValue } from "../helpers/syntax.js";
+import { ruleSupport } from "../helpers/rule-support.js";
 import {
   bareName, constant, frameworkReplacement, importTarget, invocation, isGlobal, nativePath,
   objectKey, property, protectedMutation, protectedProperties, receiver, replacementGlobals, workersTypes,
@@ -11,6 +10,7 @@ import {
   playwrightRoute, rawResponse, rawServiceBindings, staticRouteResponse, workerBinding,
 } from "./test-double-integrations-helpers.js";
 
+const rule = ruleSupport("noTestDoubles");
 type Node = AnyJsAstNode;
 type Context = SemanticRuleContext;
 const imports = nodeKinds("JS_MODULE_SOURCE");
@@ -74,8 +74,8 @@ function delegates(context: Context, replacement: Node, saved: Node) {
 export const noTestDoubles = defineRule({
   query: ast(...roots, { semantic: true }),
   run(root, context) {
-    const file = correctnessFilename(context);
-    const factories = nativeOptions(context, "noTestDoubles")?.appFactories ?? [];
+    const file = rule.projectFile(context.filePath);
+    const factories = rule.options.appFactories ?? [];
     let testCode = /(?:^|\/)(?:__tests__|tests?|testing|test-utils)(?:\/|$)|(?:^|[/.])(?:test|spec|fixture|mock|setup|commands)(?:\.[^/]*)?$/u.test(file);
     if (!testCode) {
       root.walk(imports, (node) => {
@@ -221,7 +221,7 @@ export const noTestDoubles = defineRule({
       });
       if (restored) violations.push(node);
     }
-    reportCount("noTestDoubles", context, root, violations,
+    rule.reportCount(context.filePath, root, violations,
       "Do not replace test dependency behavior. Use the real implementation and MSW for network responses; spies must only observe.",
       "test doubles");
   },

@@ -97,7 +97,6 @@ export const ruleNames = Object.keys(ruleRegistry) as RuleName[];
 export function rulesForPreset(preset: Preset): RuleName[] {
   return ruleNames.filter((name) => {
     const rule = ruleRegistry[name];
-    if (rule.since > release) return false;
     if (preset === "all") return true;
     if (preset === "recommended") {
       return rule.category === "correctness" || rule.category === "suspicious";

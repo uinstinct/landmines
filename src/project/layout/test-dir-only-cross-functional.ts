@@ -1,6 +1,6 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { basename, dirname, join, relative, sep } from "node:path";
-import { defineRule } from "../compat.js";
+import type { DirectoryRule } from "../compat.js";
 
 import { z } from "zod";
 
@@ -69,7 +69,7 @@ function isUnitTest(filename: string, extra: readonly RegExp[]) {
   return unit;
 }
 
-export const testDirOnlyCrossFunctional = defineRule({
+export const testDirOnlyCrossFunctional: DirectoryRule = {
   meta: {
     type: "suggestion",
     schema: [
@@ -89,80 +89,69 @@ export const testDirOnlyCrossFunctional = defineRule({
     messages: {
       unit: "This test imports its package's source from {{directory}}. Move it beside the module it tests, or to the nearest folder that holds everything it tests; test directories hold only end-to-end, integration, Worker runtime and black-box suites.",
       grown:
-        "{{directory}} holds {{count}} unit tests; its test-dir-only-cross-functional allowlist entry permits {{allowed}}. Colocate the new tests instead of raising the entry.",
+        "{{directory}} holds {{count}} unit tests; its testDirOnlyCrossFunctional allowlist entry permits {{allowed}}. Colocate the new tests instead of raising the entry.",
       stale:
-        "{{directory}} now holds {{count}} unit tests; lower its test-dir-only-cross-functional allowlist entry from {{allowed}} to {{count}}.",
+        "{{directory}} now holds {{count}} unit tests; lower its testDirOnlyCrossFunctional allowlist entry from {{allowed}} to {{count}}.",
       resolved:
-        "{{directory}} holds no unit tests; remove its test-dir-only-cross-functional allowlist entry.",
+        "{{directory}} holds no unit tests; remove its testDirOnlyCrossFunctional allowlist entry.",
     },
   },
-  create(context) {
+  recursive: true,
+  directoryOf: (filename) => testName.test(basename(filename)) ? testDirectory(filename) : undefined,
+  inspect(context) {
+    const { directory } = context;
     const [options] = crossFunctionalOptions.parse(context.options);
 
     const extra = (options?.crossFunctional ?? []).map(
       (pattern) => new RegExp(pattern, "u"),
     );
 
-    return {
-      Program(program) {
-        const filename = context.physicalFilename;
+    const [entry, allowed] =
+      allowances(context).find(([candidate]) =>
+        isEntryFor(context.cwd, directory, candidate),
+      ) ?? [];
 
-        if (!testName.test(basename(filename))) {
-          return;
-        }
+    if (allowed === undefined) {
+      for (const file of context.selected.filter((candidate) => isUnitTest(candidate, extra))) {
+        context.report({
+          file,
+          messageId: "unit",
+          data: { directory: relative(context.cwd, directory) },
+        });
+      }
 
-        const directory = testDirectory(filename);
+      return;
+    }
 
-        if (directory === undefined) {
-          return;
-        }
+    const tests = readdirSync(directory, {
+      recursive: true,
+      withFileTypes: true,
+    })
+      .filter((entry) => entry.isFile() && testName.test(entry.name))
+      .map((entry) => join(entry.parentPath, entry.name))
+      .filter((path) => !path.split(sep).includes("node_modules"))
+      .toSorted();
 
-        const [entry, allowed] =
-          allowances(context).find(([candidate]) =>
-            isEntryFor(context.cwd, directory, candidate),
-          ) ?? [];
+    const file = tests.find((candidate) => context.files.includes(candidate));
 
-        if (allowed === undefined) {
-          if (isUnitTest(filename, extra)) {
-            context.report({
-              node: program,
-              messageId: "unit",
-              data: { directory: relative(context.cwd, directory) },
-            });
-          }
+    if (file === undefined) {
+      return;
+    }
 
-          return;
-        }
+    const count = tests.filter((test) => isUnitTest(test, extra)).length;
 
-        const tests = readdirSync(directory, {
-          recursive: true,
-          withFileTypes: true,
-        })
-          .filter((file) => file.isFile() && testName.test(file.name))
-          .map((file) => join(file.parentPath, file.name))
-          .filter((file) => !file.split(sep).includes("node_modules"))
-          .toSorted();
-
-        if (tests.find((file) => context.files.includes(file)) !== filename) {
-          return;
-        }
-
-        const count = tests.filter((test) => isUnitTest(test, extra)).length;
-
-        const data = {
-          directory: entry!,
-          count: String(count),
-          allowed: String(allowed),
-        };
-
-        if (count > allowed) {
-          context.report({ node: program, messageId: "grown", data });
-        } else if (count === 0) {
-          context.report({ node: program, messageId: "resolved", data });
-        } else if (count < allowed) {
-          context.report({ node: program, messageId: "stale", data });
-        }
-      },
+    const data = {
+      directory: entry!,
+      count: String(count),
+      allowed: String(allowed),
     };
+
+    if (count > allowed) {
+      context.report({ file, messageId: "grown", data });
+    } else if (count === 0) {
+      context.report({ file, messageId: "resolved", data });
+    } else if (count < allowed) {
+      context.report({ file, messageId: "stale", data });
+    }
   },
-});
+};

@@ -1,6 +1,6 @@
 import { readdirSync } from "node:fs";
 import { basename, dirname, join, relative } from "node:path";
-import { defineRule } from "../compat.js";
+import type { DirectoryRule } from "../compat.js";
 
 import { allowlistSchema } from "../lib/allowlist.js";
 import { gitIgnores } from "../lib/git-ignores.js";
@@ -113,7 +113,7 @@ function clusters(directory: string, files: readonly string[]) {
   );
 }
 
-export const noPrefixCluster = defineRule({
+export const noPrefixCluster: DirectoryRule = {
   meta: {
     type: "suggestion",
     schema: allowlistSchema,
@@ -124,78 +124,77 @@ export const noPrefixCluster = defineRule({
       cluster:
         "{{count}} modules in {{directory}} share the {{stem}}- prefix. Group them in a {{stem}}/ folder.",
       grown:
-        "{{cluster}} grew to {{count}} modules; its no-prefix-cluster allowlist entry permits {{allowed}}. Group them in a {{stem}}/ folder instead of raising the entry.",
+        "{{cluster}} grew to {{count}} modules; its noPrefixCluster allowlist entry permits {{allowed}}. Group them in a {{stem}}/ folder instead of raising the entry.",
       stale:
-        "{{cluster}} now has {{count}} modules; lower its no-prefix-cluster allowlist entry from {{allowed}} to {{count}}.",
+        "{{cluster}} now has {{count}} modules; lower its noPrefixCluster allowlist entry from {{allowed}} to {{count}}.",
       resolved:
-        "{{cluster}} is no longer a prefix cluster; remove its no-prefix-cluster allowlist entry.",
+        "{{cluster}} is no longer a prefix cluster; remove its noPrefixCluster allowlist entry.",
     },
   },
-  create(context) {
-    return {
-      Program(program) {
-        const filename = context.physicalFilename.replaceAll("\\", "/");
-        const directory = dirname(filename);
+  recursive: false,
+  directoryOf: (filename) => dirname(filename),
+  inspect(context) {
+    const directory = context.directory.replaceAll("\\", "/");
 
-        if (routes.test(directory)) {
-          return;
-        }
+    if (routes.test(directory)) {
+      return;
+    }
 
-        const files = context.files
-          .filter((file) => dirname(file).replaceAll("\\", "/") === directory && moduleFile.test(file))
-          .map((file) => basename(file));
+    const files = context.files
+      .filter((file) => moduleFile.test(file))
+      .map((file) => basename(file));
 
-        const reporter = files.find(
-          (file) =>
-            lintedFile.test(file) &&
-            !/\.d\.[cm]?ts$/u.test(file) &&
-            !isGeneratedPath(file),
-        );
+    const reporter = files.find(
+      (file) =>
+        lintedFile.test(file) &&
+        !/\.d\.[cm]?ts$/u.test(file) &&
+        !isGeneratedPath(file),
+    );
 
-        if (reporter !== basename(filename)) {
-          return;
-        }
+    if (reporter === undefined) {
+      return;
+    }
 
-        const otherModules = readdirSync(directory, { withFileTypes: true })
-          .filter(({ name }) => moduleFile.test(name) && !lintedFile.test(name))
-          .filter((entry) => entry.isFile() && !gitIgnores(context.cwd, join(directory, entry.name)))
-          .map(({ name }) => name);
-        const counts = clusters(directory, [...files, ...otherModules]);
+    const file = join(context.directory, reporter);
 
-        const listed = new Map(
-          allowances(context).flatMap(([entry, allowed]) => {
-            const stem = /(?<stem>[^/]+)-\*$/u.exec(entry)?.groups?.["stem"];
+    const otherModules = readdirSync(directory, { withFileTypes: true })
+      .filter(({ name }) => moduleFile.test(name) && !lintedFile.test(name))
+      .filter((entry) => entry.isFile() && !gitIgnores(context.cwd, join(directory, entry.name)))
+      .map(({ name }) => name);
+    const counts = clusters(directory, [...files, ...otherModules]);
 
-            return stem !== undefined &&
-              isEntryFor(context.cwd, `${directory}/${stem}-*`, entry)
-              ? [[stem, { entry, allowed }] as const]
-              : [];
-          }),
-        );
+    const listed = new Map(
+      allowances(context).flatMap(([entry, allowed]) => {
+        const stem = /(?<stem>[^/]+)-\*$/u.exec(entry)?.groups?.["stem"];
 
-        for (const stem of new Set([...counts.keys(), ...listed.keys()])) {
-          const count = counts.get(stem) ?? 0;
-          const allowed = listed.get(stem)?.allowed;
+        return stem !== undefined &&
+          isEntryFor(context.cwd, `${directory}/${stem}-*`, entry)
+          ? [[stem, { entry, allowed }] as const]
+          : [];
+      }),
+    );
 
-          const data = {
-            cluster: listed.get(stem)?.entry ?? `${directory}/${stem}-*`,
-            directory: relative(context.cwd, directory) || ".",
-            stem,
-            count: String(count),
-            allowed: String(allowed),
-          };
+    for (const stem of new Set([...counts.keys(), ...listed.keys()])) {
+      const count = counts.get(stem) ?? 0;
+      const allowed = listed.get(stem)?.allowed;
 
-          if (allowed === undefined) {
-            context.report({ node: program, messageId: "cluster", data });
-          } else if (count > allowed) {
-            context.report({ node: program, messageId: "grown", data });
-          } else if (count === 0) {
-            context.report({ node: program, messageId: "resolved", data });
-          } else if (count < allowed) {
-            context.report({ node: program, messageId: "stale", data });
-          }
-        }
-      },
-    };
+      const data = {
+        cluster: listed.get(stem)?.entry ?? `${directory}/${stem}-*`,
+        directory: relative(context.cwd, directory) || ".",
+        stem,
+        count: String(count),
+        allowed: String(allowed),
+      };
+
+      if (allowed === undefined) {
+        context.report({ file, messageId: "cluster", data });
+      } else if (count > allowed) {
+        context.report({ file, messageId: "grown", data });
+      } else if (count === 0) {
+        context.report({ file, messageId: "resolved", data });
+      } else if (count < allowed) {
+        context.report({ file, messageId: "stale", data });
+      }
+    }
   },
-});
+};

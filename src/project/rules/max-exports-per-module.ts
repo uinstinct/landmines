@@ -52,7 +52,7 @@ export const maxExportsPerModule = defineRule({
       grown:
         "This module now exports {{count}} names; its allowlist entry {{path}} permits {{allowed}}. Split the module instead of raising the entry.",
       stale:
-        "This module exports {{count}} names, within the {{max}} limit; remove its max-exports-per-module allowlist entry {{path}}.",
+        "This module exports {{count}} names, within the {{max}} limit; remove its maxExportsPerModule allowlist entry {{path}}.",
     },
   },
   create(context) {

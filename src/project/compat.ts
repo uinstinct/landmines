@@ -1,6 +1,7 @@
 import { analyze } from "@typescript-eslint/scope-manager";
 import { parseSync, visitorKeys } from "oxc-parser";
 import type { ESTree, Scope, Visitor } from "@oxlint/plugins";
+import type { ScriptBlock } from "./scripts.js";
 
 export interface SourceCode {
   text: string;
@@ -20,13 +21,31 @@ export interface Context {
   physicalFilename: string;
   sourceCode: SourceCode;
   options: readonly unknown[];
-  files: readonly string[];
   report(diagnostic: Diagnostic): void;
 }
 
 export interface ProjectRule {
   meta: { type?: string; schema?: unknown; docs?: unknown; messages: Record<string, string> };
   create(context: Context): Visitor;
+}
+
+/** A rule whose verdict is about a folder rather than one file's syntax. */
+export interface DirectoryRule {
+  meta: ProjectRule["meta"];
+  /** Whether the folder's verdict also depends on the folders inside it. */
+  recursive: boolean;
+  /** The folder a file is judged as part of, or undefined when the rule does not concern the file. */
+  directoryOf(filename: string, root: string): string | undefined;
+  inspect(context: DirectoryContext): void;
+}
+
+export interface DirectoryContext extends Pick<Context, "cwd" | "options"> {
+  directory: string;
+  /** Every covered file in the folder. */
+  files: readonly string[];
+  /** The files in the folder that this Check was asked about and could parse. */
+  selected: readonly string[];
+  report(diagnostic: { file: string; messageId: string; data?: Record<string, string> }): void;
 }
 
 export interface ManifestRule {
@@ -38,20 +57,35 @@ export function defineRule(rule: ProjectRule): ProjectRule {
   return rule;
 }
 
-export function parseProjectSource(filename: string, text: string) {
+/** Files that hold JavaScript or TypeScript, whole or in script blocks. */
+export const scriptFile = /\.(?:[cm]?[jt]sx?|vue|svelte|astro)$/iu;
+
+export function formatMessage(
+  name: string,
+  { messages }: ProjectRule["meta"],
+  messageId: string,
+  data?: Record<string, string>,
+): string {
+  const template = messages[messageId];
+  if (template === undefined) throw new Error(`Unknown message "${messageId}" in rule ${name}`);
+  return template.replace(/\{\{(\w+)\}\}/gu, (match, key) => data?.[key] ?? match);
+}
+
+export function parseProjectSource(filename: string, text: string, block?: Omit<ScriptBlock, "text">) {
   const parsed = parseSync(filename, text, {
     // Biome enables JSX syntax in JavaScript files.
-    lang: /\.[cm]?js$/iu.test(filename) ? "jsx" : undefined,
+    lang: block?.language ?? (/\.[cm]?js$/iu.test(filename) ? "jsx" : undefined),
     astType: "ts",
     range: true,
     preserveParens: false,
     sourceType: /\.c[jt]s$/iu.test(filename)
       ? "commonjs"
-      : /\.m[jt]s$/iu.test(filename)
+      : block || /\.m[jt]s$/iu.test(filename)
         ? "module"
         : "unambiguous",
   });
-  if (parsed.errors.length) return { errors: parsed.errors };
+  const errors = parsed.errors.filter(({ code }) => !(block?.allowReturn && code?.scope === "TS" && code.name === "1108"));
+  if (errors.length) return { errors };
 
   // The parser and Baseline share the Oxc ESTree shape. Parent links are added
   // after scope analysis so the analyzer only sees the parser's own fields.

@@ -1,4 +1,17 @@
-import { defineConfig } from "tsdown";
+import { defineConfig, type UserConfig } from "tsdown";
+
+/** Build each Native Rule in a folder as its own plugin file for Biome. */
+function nativeRules(folder: string, outDir: string): UserConfig {
+  return {
+    entry: [`src/native/${folder}/*.ts`, `!src/native/${folder}/*-helpers.ts`],
+    outDir,
+    format: "esm",
+    platform: "neutral",
+    deps: { neverBundle: ["@biomejs/runtime/plugin"] },
+    outExtensions: () => ({ js: ".js" }),
+    dts: false,
+  };
+}
 
 export default defineConfig([
   {
@@ -8,31 +21,7 @@ export default defineConfig([
     target: "node22.18",
     dts: true,
   },
-  {
-    entry: ["src/native/correctness/*.ts", "!src/native/correctness/*-helpers.ts"],
-    outDir: "dist/native",
-    format: "esm",
-    platform: "neutral",
-    deps: { neverBundle: ["@biomejs/runtime/plugin"] },
-    outExtensions: () => ({ js: ".js" }),
-    dts: false,
-  },
-  {
-    entry: ["src/native-style-restriction/*.ts", "!src/native-style-restriction/support.ts"],
-    outDir: "dist/native/style-restriction",
-    format: "esm",
-    platform: "neutral",
-    deps: { neverBundle: ["@biomejs/runtime/plugin"] },
-    outExtensions: () => ({ js: ".js" }),
-    dts: false,
-  },
-  {
-    entry: ["src/native/suspicious/*.ts", "!src/native/suspicious/*-helpers.ts"],
-    outDir: "dist/native/suspicious",
-    format: "esm",
-    platform: "neutral",
-    deps: { neverBundle: ["@biomejs/runtime/plugin"] },
-    outExtensions: () => ({ js: ".js" }),
-    dts: false,
-  },
+  nativeRules("correctness", "dist/native"),
+  nativeRules("suspicious", "dist/native/suspicious"),
+  nativeRules("style-restriction", "dist/native/style-restriction"),
 ]);

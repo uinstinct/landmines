@@ -1,11 +1,11 @@
 import { ast, defineRule, nodeKinds, type AnyJsAstNode, type SemanticRuleContext } from "@biomejs/runtime/plugin";
-import { identifier, keyName, memberName, roots, unwrap } from "../correctness/correctness-helpers.js";
-import { report, reportCount } from "../correctness/correctness-settings-helpers.js";
 import {
-  bindingOf, callbackCall, chain, functionLike, importedFrom, memberObject, parameters,
-  resolveConst, unwrapValue, variableDeclaration,
-} from "./suspicious-helpers.js";
+  bindingOf, callbackCall, chain, functionLike, identifier, importedFrom, keyName,
+  memberName, memberObject, parameters, resolveConst, roots, unwrap, unwrapValue, variableDeclaration,
+} from "../helpers/syntax.js";
+import { ruleSupport } from "../helpers/rule-support.js";
 
+const rule = ruleSupport("noFlakeMasking");
 const testFunctions = new Set(["test", "it", "describe", "suite"]);
 const testModules = new Set(["vitest", "@jest/globals", "@playwright/test", "bun:test"]);
 const configTimeouts = new Set(["testTimeout", "hookTimeout"]);
@@ -75,7 +75,7 @@ export const noFlakeMasking = defineRule({
       }
       for (const property of node.members) {
         const key = propertyKey(property);
-        if (key === "retry") report("noFlakeMasking", context, property, retryMessage);
+        if (key === "retry") rule.report(property, retryMessage);
         else if (key && keys.has(key)) timeouts.push(property);
       }
     }
@@ -96,7 +96,7 @@ export const noFlakeMasking = defineRule({
           }
         }
       }
-      if (retry) report("noFlakeMasking", context, retry, retryMessage);
+      if (retry) rule.report(retry, retryMessage);
     }
 
     root.walk(candidates, (node) => {
@@ -112,7 +112,7 @@ export const noFlakeMasking = defineRule({
       if (method === "setConfig" && identifier(object) === "vi") {
         if (unwrap(first)?.kind === "JS_OBJECT_EXPRESSION") inspect(first, configTimeouts);
       } else if (method === "retryTimes" && identifier(object) === "jest") {
-        if (!zero(first)) report("noFlakeMasking", context, node, retryMessage);
+        if (!zero(first)) rule.report(node, retryMessage);
       } else if (identifier(callee) && importedFrom(context, callee)?.module === "@playwright/test" &&
           importedFrom(context, callee)?.name === "defineConfig") {
         inspectPlaywright(args, playwrightTimeouts);
@@ -135,7 +135,7 @@ export const noFlakeMasking = defineRule({
         }
       }
     });
-    reportCount("noFlakeMasking", context, root, timeouts,
+    rule.reportCount(context.filePath, root, timeouts,
       "Do not raise a test's timeout. Wait on the event the test depends on, or move slow shared setup into a beforeAll hook.",
       "test timeout bumps");
   },

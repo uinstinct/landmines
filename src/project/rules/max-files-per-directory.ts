@@ -1,5 +1,5 @@
 import { dirname, relative } from "node:path";
-import { defineRule } from "../compat.js";
+import type { DirectoryRule } from "../compat.js";
 
 import {
   isSourceFile,
@@ -9,7 +9,7 @@ import {
   sizeSchema,
 } from "../lib/size-policy.js";
 
-export const maxFilesPerDirectory = defineRule({
+export const maxFilesPerDirectory: DirectoryRule = {
   meta: {
     type: "suggestion",
     schema: sizeSchema,
@@ -22,50 +22,40 @@ export const maxFilesPerDirectory = defineRule({
       grown:
         "{{directory}} grew to {{count}} source files; its allowlist entry permits {{allowed}}. Split the directory instead of raising the entry.",
       stale:
-        "{{directory}} now holds {{count}} source files; lower its max-files-per-directory entry from {{allowed}} to {{count}}, or remove it at or below {{max}}.",
+        "{{directory}} now holds {{count}} source files; lower its maxFilesPerDirectory entry from {{allowed}} to {{count}}, or remove it at or below {{max}}.",
     },
   },
-  create(context) {
-    return {
-      Program(program) {
-        const filename = context.physicalFilename;
+  recursive: false,
+  directoryOf: (filename) => dirname(filename),
+  inspect(context) {
+    const linted = context.files.filter(
+      (file) => isSourceFile(file) && !isTestFile(file) && !isGeneratedPath(file),
+    );
+    const [file] = linted;
+    if (file === undefined) return;
 
-        if (!isSourceFile(filename)) {
-          return;
-        }
+    const policy = sizePolicy({ options: context.options, physicalFilename: file }, 20, "directory");
+    const count = linted.length;
 
-        const directory = dirname(filename);
-
-        const linted = context.files.filter(
-          (file) => dirname(file) === directory && isSourceFile(file) &&
-            !isTestFile(file) && !isGeneratedPath(file),
-        );
-        if (linted[0] !== filename) return;
-
-        const policy = sizePolicy(context, 20, "directory");
-        const count = linted.length;
-
-        const data = {
-          directory: policy.path ?? (relative(context.cwd, directory) || "."),
-          count: String(count),
-          max: String(policy.max),
-          allowed: String(policy.allowed),
-        };
-
-        if (policy.allowed === undefined) {
-          if (count > policy.max) {
-            context.report({ node: program, messageId: "many", data });
-          }
-
-          return;
-        }
-
-        if (count > policy.allowed) {
-          context.report({ node: program, messageId: "grown", data });
-        } else if (count < policy.allowed) {
-          context.report({ node: program, messageId: "stale", data });
-        }
-      },
+    const data = {
+      directory: policy.path ?? (relative(context.cwd, context.directory) || "."),
+      count: String(count),
+      max: String(policy.max),
+      allowed: String(policy.allowed),
     };
+
+    if (policy.allowed === undefined) {
+      if (count > policy.max) {
+        context.report({ file, messageId: "many", data });
+      }
+
+      return;
+    }
+
+    if (count > policy.allowed) {
+      context.report({ file, messageId: "grown", data });
+    } else if (count < policy.allowed) {
+      context.report({ file, messageId: "stale", data });
+    }
   },
-});
+};

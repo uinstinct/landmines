@@ -309,7 +309,7 @@ export const noColdImportInTest = defineRule({
       coldHook:
         "This dynamic import runs inside a hook, so a cold module load competes with the hook's own timeout instead of the assertion it sets up for. Import the same specifier once at module scope or in describe; vi.resetModules() re-imports in tests then only re-evaluate it.",
       stale:
-        "This file now has {{count}} cold imports in tests; lower its no-cold-import-in-test allowlist entry for {{path}} to {{count}}, or remove the entry at 0.",
+        "This file now has {{count}} cold imports in tests; lower its noColdImportInTest allowlist entry for {{path}} to {{count}}, or remove the entry at 0.",
     },
   },
   create(context) {

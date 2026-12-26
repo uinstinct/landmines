@@ -1,14 +1,11 @@
 import { ast, defineRule, nodeKinds, type AnyJsAstNode, type JsCallExpression } from "@biomejs/runtime/plugin";
-import { absoluteFile, allowance, editorRule, reporter, roots, type NativeSetting } from "./support.js";
+import { roots, unwrap } from "../helpers/syntax.js";
+import { ruleSupport } from "../helpers/rule-support.js";
 
+const rule = ruleSupport("noInlineHexEncoding", "warn");
 const calls = nodeKinds("JS_CALL_EXPRESSION");
 const loops = nodeKinds("JS_DO_WHILE_STATEMENT", "JS_FOR_IN_STATEMENT", "JS_FOR_OF_STATEMENT",
   "JS_FOR_STATEMENT", "JS_WHILE_STATEMENT");
-
-function unwrap(node: AnyJsAstNode | undefined) {
-  while (node?.kind === "JS_PARENTHESIZED_EXPRESSION") node = node.expression;
-  return node;
-}
 
 function member(node: AnyJsAstNode | undefined) {
   const expression = unwrap(node);
@@ -55,22 +52,12 @@ function isByteMapper(node: AnyJsAstNode) {
   return false;
 }
 
-export function configure(setting: NativeSetting) {
-  const report = reporter("noInlineHexEncoding", setting);
-  return defineRule({
-    query: ast(...roots),
-    run(root, { filePath }) {
-      const violations = root.descendants(calls).filter((call) => isHexByte(call) && isByteMapper(call));
-      const [path, allowed] = allowance(absoluteFile(filePath, setting), setting.options) ?? ["", 0];
-      if (violations.length < allowed) {
-        report(root, `This file now has ${violations.length} inline hex encodings; lower its no-inline-hex-encoding allowlist entry for ${path} in landmines.config.js to ${violations.length}, or remove the entry at 0.`);
-      } else if (violations.length > allowed) {
-        for (const call of violations) {
-          report(call, "Inline byte hex encoding: use Uint8Array.prototype.toHex() or one shared helper instead of a per-byte toString(16).padStart(2, '0') loop.");
-        }
-      }
-    },
-  });
-}
-
-export const noInlineHexEncoding = editorRule("noInlineHexEncoding", "warn", configure);
+export const noInlineHexEncoding = defineRule({
+  query: ast(...roots),
+  run(root, { filePath }) {
+    const violations = root.descendants(calls).filter((call) => isHexByte(call) && isByteMapper(call));
+    rule.reportCount(filePath, root, violations,
+      "Inline byte hex encoding: use Uint8Array.prototype.toHex() or one shared helper instead of a per-byte toString(16).padStart(2, '0') loop.",
+      "inline hex encodings");
+  },
+});

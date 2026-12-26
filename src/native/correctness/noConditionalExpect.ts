@@ -1,22 +1,12 @@
 import { ast, defineRule, nodeKinds, type AnyJsAstNode } from "@biomejs/runtime/plugin";
-import { identifier, inlineFunction, memberName, roots, unwrap } from "./correctness-helpers.js";
-import { reportCount } from "./correctness-settings-helpers.js";
+import { callRoot, identifier, inlineFunction, memberName, roots, unwrap } from "../helpers/syntax.js";
+import { ruleSupport } from "../helpers/rule-support.js";
 
+const rule = ruleSupport("noConditionalExpect");
 const control = nodeKinds(
   "JS_CALL_EXPRESSION", "JS_IF_STATEMENT", "JS_CONDITIONAL_EXPRESSION", "JS_SWITCH_STATEMENT",
   "JS_LOGICAL_EXPRESSION", "JS_CATCH_CLAUSE", "JS_BLOCK_STATEMENT", "JS_FUNCTION_BODY",
 );
-
-function callRoot(node: AnyJsAstNode | undefined): string | undefined {
-  node = unwrap(node);
-  switch (node?.kind) {
-    case "JS_CALL_EXPRESSION": return callRoot(node.callee);
-    case "JS_TEMPLATE_EXPRESSION": return callRoot(node.tag);
-    case "JS_STATIC_MEMBER_EXPRESSION":
-    case "JS_COMPUTED_MEMBER_EXPRESSION": return callRoot(node.object);
-    default: return identifier(node);
-  }
-}
 
 function returns(node: AnyJsAstNode | undefined) {
   return node?.kind === "JS_RETURN_STATEMENT" || (node?.kind === "JS_BLOCK_STATEMENT" &&
@@ -90,7 +80,7 @@ export const noConditionalExpect = defineRule({
     }
 
     scan(root, undefined);
-    reportCount("noConditionalExpect", context, root, violations,
+    rule.reportCount(context.filePath, root, violations,
       "An expect inside a branch of a fake passes silently when the branch never runs; record what the fake received and assert in the test body with expect.assertions(n).",
       "conditional expects");
   },

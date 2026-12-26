@@ -4,7 +4,6 @@ import {
   type RuleName,
   type Severity,
   presets,
-  release,
   ruleRegistry,
   rulesForPreset,
 } from "./registry.js";
@@ -79,10 +78,6 @@ export function resolveSettings(config: unknown = {}): ResolvedSettings {
   for (const [key, value] of Object.entries(overrides)) {
     if (!Object.hasOwn(ruleRegistry, key)) throw new SettingsError(`Unknown rule "${key}"`);
     const name = key as RuleName;
-    const rule = ruleRegistry[name];
-    if (rule.since > release) {
-      throw new SettingsError(`Rule "${name}" is unavailable in ${release} (planned for ${rule.since})`);
-    }
     const setting = resolveRule(name, value);
     if (setting) rules[name] = setting;
     else delete rules[name];

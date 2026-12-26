@@ -76,7 +76,7 @@ export const declaredTestInputs = defineRule({
       outside:
         "This test reads {{path}}, outside {{package}}. Package tests read only their own package: move a repository check into a root *.contract.test.ts, import another package's files through its exports, or keep the fixture inside {{package}}.",
       stale:
-        "{{path}} now makes {{count}} out-of-package reads; lower its declared-test-inputs allowlist entry to {{count}}, or remove it at 0.",
+        "{{path}} now makes {{count}} out-of-package reads; lower its declaredTestInputs allowlist entry to {{count}}, or remove it at 0.",
       undeclared:
         'This test reads {{path}}, outside {{package}}, but the package\'s test task does not declare it, so the Turbo cache and PR CI skip this test when that file changes and the merge queue is the first run to fail. Add "$TURBO_ROOT$/{{input}}" to tasks.test.inputs after "$TURBO_EXTENDS$" in {{package}}/turbo.json.',
     },

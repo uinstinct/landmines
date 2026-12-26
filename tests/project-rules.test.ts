@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { fixture } from "./fixture.js";
+import { fixture, verdicts, withProject } from "./fixture.js";
 
 test("Check reports a fixed sleep at its call site", () => {
   const project = fixture({
@@ -76,4 +76,50 @@ test("Check parses JSX in JavaScript files admitted by Biome", () => {
   } finally {
     project.cleanup();
   }
+});
+
+test("ignore patterns match files and folders whose names start with a dot", () => {
+  const settings = (pattern: string) => `export default { presets: [], rules: {
+    noGithubScripts: ["error", { ignore: ["${pattern}"] }],
+    noFixedSleep: ["error", { ignore: ["${pattern}"] }],
+  } };`;
+  const sleep = 'test("waits", async () => { await Bun.sleep(20); });';
+  withProject({
+    ".git/HEAD": "ref: refs/heads/main",
+    ".github/a.sh": "echo a",
+    ".github/scripts/b.py": "print()",
+    ".config/c.test.ts": sleep,
+    "src/.d.test.ts": sleep,
+  }, (project) => {
+    const findings = ["noFixedSleep .config/c.test.ts:1:29", "noGithubScripts .github/a.sh",
+      "noGithubScripts .github/scripts/b.py", "noFixedSleep src/.d.test.ts:1:29"];
+    for (const [pattern, ignored] of [
+      ["none", []], ["**", [0, 1, 2, 3]], ["**/*.sh", [1]], ["**/*.test.ts", [0, 3]], ["src/*", [3]],
+      ["**/scripts/**", [2]], [".github/*", [1]], [".github/**", [1, 2]], ["{.github,.config}/**", [0, 1, 2]],
+      ["./.github/a.sh", [1]], ["*/[ac].*", [0, 1]],
+    ] as [string, number[]][]) {
+      project.write("landmines.config.js", settings(pattern));
+      expect(verdicts(project).findings, pattern).toEqual(findings.filter((_, index) => !ignored.includes(index)));
+    }
+  });
+}, 20_000);
+
+test("Project Rules check the scripts in Vue, Svelte and Astro files at their own positions", () => {
+  const wait = "await page.waitForTimeout(100);";
+  withProject({
+    "landmines.config.js": 'export default { presets: [], rules: { noFixedSleep: "error", noScriptsDirectory: "error" } };',
+    "View.vue": `<template>\n  <p>{{ 1 < 2 }}</p>\n</template>\n<script>\nexport default {};\n</script>\n<script setup lang="ts">\n  const page = usePage() as Page; ${wait}\n</script>\n`,
+    "Store.svelte": `<script module>\r\n  export const a = 1;\r\n</script>\r\n<script lang="ts">\r\n  let page: Page; ${wait}\r\n</script>\r\n<!-- <script>const =</script> -->\r\n`,
+    "index.astro": `---\nconst page: Page = await open();\n${wait}\n---\n<p>{page}</p>\n<script>\n  ${wait}\n</script>\n<script type="application/ld+json">{"a": 1}</script>\n`,
+    "scripts/Tool.vue": "<template><p /></template>\n",
+  }, (project) => {
+    expect(verdicts(project)).toMatchObject({
+      code: 1,
+      findings: [
+        "noFixedSleep index.astro:3:7", "noFixedSleep index.astro:7:9",
+        "noScriptsDirectory scripts/Tool.vue:1:1",
+        "noFixedSleep Store.svelte:5:25", "noFixedSleep View.vue:8:41",
+      ],
+    });
+  });
 });

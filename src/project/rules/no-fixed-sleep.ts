@@ -207,7 +207,7 @@ export const noFixedSleep = defineRule({
       timedWait:
         "Replace this timed Playwright wait with the state you need: a web-first assertion (await expect(locator).toBeVisible()), page.waitForResponse, page.waitForEvent or page.waitForFunction. waitForTimeout and networkidle guess how long real work takes and fail under CPU load.",
       stale:
-        "This file now has {{count}} fixed sleeps; lower its no-fixed-sleep allowlist entry for {{path}} in landmines.config.js to {{count}}, or remove the entry at 0.",
+        "This file now has {{count}} fixed sleeps; lower its noFixedSleep allowlist entry for {{path}} in landmines.config.js to {{count}}, or remove the entry at 0.",
     },
   },
   create(context) {

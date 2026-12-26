@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { fixture } from "./fixture.js";
+import { fixture, verdicts, withProject } from "./fixture.js";
 
 test("a misspelled rule fails the check with a settings diagnostic", () => {
   const project = fixture({
@@ -110,4 +110,58 @@ test("requires the settings file to export its config", () => {
   } finally {
     project.cleanup();
   }
+});
+
+const silent = "flush().catch(() => {});";
+const manifests = { module: '{"type":"module"}', commonjs: '{"type":"commonjs"}', untyped: "{}" };
+
+test.each(Object.entries(manifests))("both export styles configure Native Rules in a %s package", (_, manifest) => {
+  withProject({ "package.json": manifest, "input.ts": silent }, (project) => {
+    for (const statement of ["export default", "module.exports ="]) {
+      project.write("landmines.config.js", `${statement} { presets: [], rules: { noSilentCatch: "warn" } };`);
+      expect(verdicts(project), statement).toMatchObject({ code: 0, findings: ["noSilentCatch input.ts:1:1"] });
+      project.write("landmines.config.js", `${statement} { presets: [], rules: { noSilentCatch: "error" } };`);
+      expect(verdicts(project).code, statement).toBe(1);
+      project.write("landmines.config.js", `${statement} { rules: { noSilentCatch: "off" } };`);
+      expect(verdicts(project).findings, statement).toEqual([]);
+    }
+  });
+}, 20_000);
+
+test.each(Object.entries(manifests))("a Biome config in a %s package reads the settings file directly", (_, manifest) => {
+  withProject({
+    "package.json": manifest,
+    "input.ts": silent,
+    "long.ts": "work();\nwork();\n",
+    "biome.json": JSON.stringify({
+      files: { includes: ["*.ts"] },
+      linter: { rules: { preset: "none" } },
+      plugins: ["noSilentCatch.js", "style-restriction/maxFileLines.js"]
+        .map((name) => `./node_modules/biome-plugin-landmines/dist/native/${name}`),
+    }),
+  }, (project) => {
+    project.install();
+    for (const statement of ["export default", "module.exports ="]) {
+      project.write("landmines.config.js", `${statement} { rules: { noSilentCatch: "error", maxFileLines: ["error", { max: 1 }] } };`);
+      const failed = project.biome("lint");
+      expect(failed.code, failed.output).toBe(1);
+      expect(failed.output).toContain("landmines/noSilentCatch: ");
+      expect(failed.output).toContain("landmines/maxFileLines: This file has 2 lines (limit 1)");
+      project.write("landmines.config.js", `${statement} { rules: { noSilentCatch: "off", maxFileLines: ["error", { allow: { "long.ts": 3 } }] } };`);
+      const stale = project.biome("lint");
+      expect(stale.output).toContain("remove its maxFileLines allowlist entry long.ts");
+      expect(stale.output).not.toContain("noSilentCatch");
+    }
+  });
+}, 20_000);
+
+test("output from the settings file stays out of the JSON report", () => {
+  withProject({
+    "landmines.config.js": 'console.log("loading"); console.info("more"); export default { presets: [], rules: { noSilentCatch: "error" } };',
+    "input.ts": silent,
+  }, (project) => {
+    const result = project.check();
+    expect(JSON.parse(result.stdout)).toMatchObject({ summary: { errors: 1 } });
+    expect(result.stderr).toBe("loading\nmore\n");
+  });
 });

@@ -1,5 +1,5 @@
 import type { AnyJsAstNode, SemanticRuleContext } from "@biomejs/runtime/plugin";
-import { bindingOf, callbackCall, functionLike, parameters, sameSyntax } from "./suspicious-helpers.js";
+import { bindingOf, callbackCall, functionLike, parameters, sameSyntax } from "../helpers/syntax.js";
 import {
   constant, destructured, importTarget, invocation, isGlobal, nativePath, objectKey, property, receiver,
 } from "./test-double-helpers.js";

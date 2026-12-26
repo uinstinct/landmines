@@ -1,6 +1,6 @@
 import { readdirSync } from "node:fs";
 import { join, relative, sep } from "node:path";
-import { defineRule } from "../compat.js";
+import type { DirectoryRule } from "../compat.js";
 
 import { allowlistSchema } from "../lib/allowlist.js";
 import { allowances, isEntryFor } from "./allowance.js";
@@ -44,7 +44,7 @@ function scriptsDirectoryFiles(directory: string) {
   return files.toSorted();
 }
 
-export const noScriptsDirectory = defineRule({
+export const noScriptsDirectory: DirectoryRule = {
   meta: {
     type: "suggestion",
     schema: allowlistSchema,
@@ -56,54 +56,51 @@ export const noScriptsDirectory = defineRule({
       forbidden:
         "{{directory}} is a scripts folder. Use the native feature of the framework, vendor CLI or maintained GitHub Action that owns this job; when none covers it, put the code in the package that owns the behaviour.",
       grown:
-        "{{directory}} holds {{count}} files; its no-scripts-directory allowlist entry permits {{allowed}}. Remove files from scripts folders instead of raising the entry.",
+        "{{directory}} holds {{count}} files; its noScriptsDirectory allowlist entry permits {{allowed}}. Remove files from scripts folders instead of raising the entry.",
       stale:
-        "{{directory}} now holds {{count}} files; lower its no-scripts-directory allowlist entry from {{allowed}} to {{count}}.",
+        "{{directory}} now holds {{count}} files; lower its noScriptsDirectory allowlist entry from {{allowed}} to {{count}}.",
     },
   },
-  create(context) {
-    return {
-      Program(program) {
-        const filename = context.physicalFilename;
-        const directory = scriptsDirectory(context.cwd, filename);
+  recursive: true,
+  directoryOf: (filename, root) => scriptsDirectory(root, filename),
+  inspect(context) {
+    const { directory } = context;
 
-        if (directory === undefined) {
-          return;
-        }
+    const [entry, allowed] =
+      allowances(context).find(([candidate]) =>
+        isEntryFor(context.cwd, directory, candidate),
+      ) ?? [];
 
-        const [entry, allowed] =
-          allowances(context).find(([candidate]) =>
-            isEntryFor(context.cwd, directory, candidate),
-          ) ?? [];
+    if (allowed === undefined) {
+      for (const file of context.selected) {
+        context.report({
+          file,
+          messageId: "forbidden",
+          data: { directory: relative(context.cwd, directory) },
+        });
+      }
 
-        if (allowed === undefined) {
-          context.report({
-            node: program,
-            messageId: "forbidden",
-            data: { directory: relative(context.cwd, directory) },
-          });
+      return;
+    }
 
-          return;
-        }
+    const files = scriptsDirectoryFiles(directory);
 
-        const files = scriptsDirectoryFiles(directory);
+    const file = files.find((candidate) => lintedFile.test(candidate) && context.files.includes(candidate));
 
-        if (files.find((file) => lintedFile.test(file) && context.files.includes(file)) !== filename) {
-          return;
-        }
+    if (file === undefined) {
+      return;
+    }
 
-        const data = {
-          directory: entry!,
-          count: String(files.length),
-          allowed: String(allowed),
-        };
-
-        if (files.length > allowed) {
-          context.report({ node: program, messageId: "grown", data });
-        } else if (files.length < allowed) {
-          context.report({ node: program, messageId: "stale", data });
-        }
-      },
+    const data = {
+      directory: entry!,
+      count: String(files.length),
+      allowed: String(allowed),
     };
+
+    if (files.length > allowed) {
+      context.report({ file, messageId: "grown", data });
+    } else if (files.length < allowed) {
+      context.report({ file, messageId: "stale", data });
+    }
   },
-});
+};

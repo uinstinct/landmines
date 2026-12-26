@@ -1,14 +1,14 @@
 import { checkRule } from "./fixtures.js";
 import { expect, test } from "vitest";
 
-function lintLayout(files: Record<string, string>, allow?: Record<string, number>, options = {}) {
+function checkLayout(files: Record<string, string>, allow?: Record<string, number>, options = {}) {
   return checkRule("noScriptsDirectory", files, { ...options, allow }, Object.keys(files).filter((file) => /\.[cm]?[jt]sx?$/u.test(file)));
 }
 
 const code = "export const value = 1;\n";
 
 test("no-scripts-directory reports every file in an unlisted scripts folder", () => {
-  const diagnostics = lintLayout({
+  const diagnostics = checkLayout({
     "package/scripts/sync.ts": code,
     "package/scripts/nested/plan.ts": code,
     "package/src/scripts.ts": code,
@@ -24,7 +24,7 @@ test("no-scripts-directory reports every file in an unlisted scripts folder", ()
 });
 
 test("no-scripts-directory holds an allowlist entry to its exact file count", () => {
-  const diagnostics = lintLayout(
+  const diagnostics = checkLayout(
     {
       "exact/scripts/a.ts": code,
       "exact/scripts/run.sh": "echo run\n",
@@ -43,6 +43,6 @@ test("no-scripts-directory holds an allowlist entry to its exact file count", ()
   expect(message("grown")).toContain("holds 2 files");
 
   expect(message("stale")).toContain(
-    "lower its no-scripts-directory allowlist entry from 2 to 1",
+    "lower its noScriptsDirectory allowlist entry from 2 to 1",
   );
 });

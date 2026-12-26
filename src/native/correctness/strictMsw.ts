@@ -1,9 +1,10 @@
 import {
   ast, defineRule, nodeKinds, type AnyJsAstNode, type Binding, type JsCallExpression, type SemanticModel,
 } from "@biomejs/runtime/plugin";
-import { inlineFunction, keyName, memberName, roots, stringValue, unquote, unwrap } from "./correctness-helpers.js";
-import { reportCount } from "./correctness-settings-helpers.js";
+import { bindingOf, inlineFunction, keyName, memberName, roots, stringValue, unquote, unwrap } from "../helpers/syntax.js";
+import { ruleSupport } from "../helpers/rule-support.js";
 
+const rule = ruleSupport("strictMsw");
 const calls = nodeKinds("JS_CALL_EXPRESSION");
 const starters = new Map([
   ["setupServer", "listen"],
@@ -13,16 +14,10 @@ const starters = new Map([
 const unhandledOptions = new Set(["onUnhandledRequest", "onUnhandledFrame"]);
 const networkOptions = new Set(["onUnhandledFrame"]);
 
-function bindingOf(model: SemanticModel, node: AnyJsAstNode | undefined) {
-  node = unwrap(node);
-  if (node?.kind === "JS_IDENTIFIER_EXPRESSION" && node.name) return model.binding(node.name);
-  if (node?.kind === "JS_REFERENCE_IDENTIFIER") return model.binding(node);
-}
-
 function factory(model: SemanticModel, node: JsCallExpression) {
   const callee = unwrap(node.callee);
   const isMember = callee?.kind === "JS_STATIC_MEMBER_EXPRESSION" || callee?.kind === "JS_COMPUTED_MEMBER_EXPRESSION";
-  const binding = bindingOf(model, isMember ? callee.object : callee);
+  const binding = bindingOf({ model }, isMember ? callee.object : callee);
   if (!binding?.isImported()) return;
   const syntax = binding.syntax();
   const specifier = syntax.parent;
@@ -58,7 +53,7 @@ function assignments(binding: Binding) {
 
 function serverFactories(model: SemanticModel, receiver: AnyJsAstNode | undefined) {
   receiver = unwrap(receiver);
-  const binding = bindingOf(model, receiver);
+  const binding = bindingOf({ model }, receiver);
   const values = binding ? [initialValue(binding), ...assignments(binding)] : [receiver];
   const factories = values.flatMap((value) => {
     if (value?.kind !== "JS_CALL_EXPRESSION") return [];
@@ -84,7 +79,7 @@ function configureOptions(binding: Binding | undefined) {
 function strictValue(model: SemanticModel, value: AnyJsAstNode | undefined) {
   value = unwrap(value);
   if (stringValue(value) === "error" || inlineFunction(value)) return true;
-  const binding = bindingOf(model, value);
+  const binding = bindingOf({ model }, value);
   if (!binding) return false;
   const declaration = binding.syntax().parent;
   return (declaration?.kind === "JS_FUNCTION_DECLARATION" || inlineFunction(initialValue(binding))) &&
@@ -141,7 +136,7 @@ export const strictMsw = defineRule({
       const configured = configureOptions(binding);
       return factories.some(({ call }) => !strict(model, [call.arguments?.args[0], ...configured], networkOptions));
     });
-    reportCount("strictMsw", context, root, violations,
+    rule.reportCount(context.filePath, root, violations,
       'Start MSW with { onUnhandledFrame: "error" } (msw 3) or { onUnhandledRequest: "error" } (msw 2). Add a handler for every request the test makes, with passthrough() for local origins the test owns.',
       "lenient MSW starts");
   },

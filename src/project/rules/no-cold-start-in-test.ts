@@ -391,7 +391,7 @@ export const noColdStartInTest = defineRule({
       coldFixture:
         'Starting a process, runtime or toolchain build in a test-scoped fixture spends the configured test timeout of every test that uses it on a cold start, because fixture setup counts against the test timeout. Declare the fixture with { scope: "worker" } (or "file" in Vitest) so it starts once outside the test timeout.',
       stale:
-        "This file now has {{count}} cold starts; lower its no-cold-start-in-test allowlist entry for {{path}} to {{count}}, or remove the entry at 0.",
+        "This file now has {{count}} cold starts; lower its noColdStartInTest allowlist entry for {{path}} to {{count}}, or remove the entry at 0.",
     },
   },
   create(context) {

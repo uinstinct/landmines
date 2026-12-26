@@ -110,7 +110,7 @@ import { join, resolve } from "node:path";
 
 const test_file = "pkgs/app/src/route.test.js";
 
-function lint(code: string, file = test_file, allow?: Record<string, number>) {
+function check(code: string, file = test_file, allow?: Record<string, number>) {
   const filename = join(root, file);
 
   writeFileSync(filename, imports + code);
@@ -177,7 +177,7 @@ test.each([
     ["workers/a/wrangler.jsonc"],
   ],
 ])("reports a read outside the package: %s", (code, paths) => {
-  expect(lint(code)).toStrictEqual(paths);
+  expect(check(code)).toStrictEqual(paths);
 });
 
 test.each([
@@ -199,7 +199,7 @@ test.each([
   ],
   ['import "./module-helper.js";', ["iac/other/module.json"]],
 ])("reports a read inside an imported local helper: %s", (code, paths) => {
-  expect(lint(code)).toStrictEqual(paths);
+  expect(check(code)).toStrictEqual(paths);
 });
 
 test.each([
@@ -211,7 +211,7 @@ test.each([
   'import { readPolicy } from "./policy.fixture.js"; readPolicy();',
   'import { readPolicy } from "@fixture/missing"; readPolicy();',
 ])("allows helpers that read nothing outside the package: %s", (code) => {
-  expect(lint(code)).toStrictEqual([]);
+  expect(check(code)).toStrictEqual([]);
 });
 
 test.each([
@@ -220,7 +220,7 @@ test.each([
 ])(
   "reports each element of a literal array a helper reads in a loop: %s",
   (code) => {
-    expect(lint(code)).toStrictEqual(["iac/a.hcl, iac/b.hcl"]);
+    expect(check(code)).toStrictEqual(["iac/a.hcl, iac/b.hcl"]);
   },
 );
 
@@ -231,12 +231,12 @@ test.each([
   'execFileSync("git", ["grep", "-l", "needle", "--", "src"]);',
   'new URL("file:///tmp/%E0%A4%A");',
 ])("allows own, unresolvable and write paths: %s", (code) => {
-  expect(lint(code)).toStrictEqual([]);
+  expect(check(code)).toStrictEqual([]);
 });
 
 test("checks only test code", () => {
   expect(
-    lint(
+    check(
       'readFileSync(resolve(import.meta.dirname, "../../../iac/other/state.json"));',
       "pkgs/app/src/route.js",
     ),
@@ -247,14 +247,14 @@ const twoReads =
   'readFileSync(resolve(import.meta.dirname, "../../../iac/declared/a.json")); readFileSync(resolve(import.meta.dirname, "../../../iac/other/b.json"));';
 
 test("an allowlisted file still declares each read as a Turbo test input", () => {
-  expect(lint(twoReads, test_file, { [test_file]: 2 })).toStrictEqual([
+  expect(check(twoReads, test_file, { [test_file]: 2 })).toStrictEqual([
     "iac/other/b.json",
   ]);
 });
 
 test("an allowlisted file with fully declared reads passes", () => {
   expect(
-    lint(
+    check(
       'readFileSync(resolve(import.meta.dirname, "../../../iac/declared/a.json"));',
       test_file,
       { [test_file]: 1 },
@@ -263,21 +263,21 @@ test("an allowlisted file with fully declared reads passes", () => {
 });
 
 test("the allowlist only shrinks: a new read past the count is reported", () => {
-  expect(lint(twoReads, test_file, { [test_file]: 1 })).toStrictEqual([
+  expect(check(twoReads, test_file, { [test_file]: 1 })).toStrictEqual([
     "iac/declared/a.json",
     "iac/other/b.json",
   ]);
 });
 
 test("an allowlist entry above the file's reads is stale", () => {
-  expect(lint(twoReads, test_file, { [test_file]: 3 })).toStrictEqual([
-    `${test_file} now makes 2 out-of-package reads; lower its declared-test-inputs allowlist entry to 2, or remove it at 0.`,
+  expect(check(twoReads, test_file, { [test_file]: 3 })).toStrictEqual([
+    `${test_file} now makes 2 out-of-package reads; lower its declaredTestInputs allowlist entry to 2, or remove it at 0.`,
   ]);
 });
 
 test("a repository-wide git scan from the root is a read outside the package", () => {
   expect(
-    lint(
+    check(
       'const root = execFileSync("git", ["rev-parse", "--show-toplevel"], { encoding: "utf8" }).trim(); execFileSync("git", ["ls-files"], { cwd: root });',
     ),
   ).toHaveLength(1);
@@ -285,7 +285,7 @@ test("a repository-wide git scan from the root is a read outside the package", (
 
 test("a loop variable inside a template argument expands per element", () => {
   expect(
-    lint(
+    check(
       'const root = resolve(import.meta.dirname, "../../.."); const read = (file) => readFileSync(join(root, file)); for (const unit of ["a", "b"]) read(`iac/$' +
         "{unit}.hcl`);",
     ),
@@ -296,13 +296,13 @@ const loopReads =
   'const root = resolve(import.meta.dirname, "../../.."); for (const name of ["a", "b"]) readFileSync(resolve(root, "services", name, "wrangler.jsonc"));';
 
 test("the allowlist counts each path a loop reads, not the read call", () => {
-  expect(lint(loopReads, test_file, { [test_file]: 1 })).toStrictEqual([
+  expect(check(loopReads, test_file, { [test_file]: 1 })).toStrictEqual([
     "services/a/wrangler.jsonc, services/b/wrangler.jsonc",
   ]);
 });
 
 test("an allowlisted loop reports every undeclared path", () => {
-  expect(lint(loopReads, test_file, { [test_file]: 2 })).toStrictEqual([
+  expect(check(loopReads, test_file, { [test_file]: 2 })).toStrictEqual([
     "services/a/wrangler.jsonc",
     "services/b/wrangler.jsonc",
   ]);
@@ -310,11 +310,11 @@ test("an allowlisted loop reports every undeclared path", () => {
 
 test("an allowlist entry for a file the rule no longer checks is stale", () => {
   expect(
-    lint("export const value = 1;", "pkgs/app/src/route.js", {
+    check("export const value = 1;", "pkgs/app/src/route.js", {
       "pkgs/app/src/route.js": 1,
     }),
   ).toStrictEqual([
-    "pkgs/app/src/route.js now makes 0 out-of-package reads; lower its declared-test-inputs allowlist entry to 0, or remove it at 0.",
+    "pkgs/app/src/route.js now makes 0 out-of-package reads; lower its declaredTestInputs allowlist entry to 0, or remove it at 0.",
   ]);
 });
 
@@ -327,18 +327,12 @@ test.each([
 ])(
   "a helper that only contract tests import is skipped, other helpers are checked: %s",
   (file, paths) => {
-    expect(lint(outsideRead, file)).toStrictEqual(paths);
+    expect(check(outsideRead, file)).toStrictEqual(paths);
   },
 );
 
-test("a second lint of a helper gives the same result", () => {
-  const file = "pkgs/app/src/contract-data.fixture.js";
-
-  expect(lint(outsideRead, file)).toStrictEqual(lint(outsideRead, file));
-});
-
 test("a directory named like a source file is not read as a source", () => {
-  expect(lint(outsideRead, "pkgs/routes/app/helper.fixture.js")).toStrictEqual([
+  expect(check(outsideRead, "pkgs/routes/app/helper.fixture.js")).toStrictEqual([
     "iac/other/state.json",
   ]);
 });

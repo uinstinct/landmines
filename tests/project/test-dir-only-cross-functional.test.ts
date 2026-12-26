@@ -1,7 +1,7 @@
 import { checkRule } from "./fixtures.js";
 import { expect, test } from "vitest";
 
-function lintLayout(files: Record<string, string>, allow?: Record<string, number>, options = {}) {
+function checkLayout(files: Record<string, string>, allow?: Record<string, number>, options = {}) {
   return checkRule("testDirOnlyCrossFunctional", files, { ...options, allow }, Object.keys(files).filter((file) => /\.[cm]?[jt]sx?$/u.test(file)));
 }
 
@@ -19,7 +19,7 @@ function workspace(name: string, tests: Record<string, string>) {
 }
 
 test("test-dir-only-cross-functional reports unit tests in test directories", () => {
-  const diagnostics = lintLayout({
+  const diagnostics = checkLayout({
     ...workspace("package", {
       "test/value.test.ts": unit,
       "src/area/area.ts": "export const area = 1;\n",
@@ -40,7 +40,7 @@ test("test-dir-only-cross-functional reports unit tests in test directories", ()
 
 test("test-dir-only-cross-functional accepts colocated, black-box and cross-functional suites", () => {
   expect(
-    lintLayout({
+    checkLayout({
       ...workspace("package", {
         "src/value.test.ts": unit.replace("../src/value", "./value"),
         "test/black-box.test.ts":
@@ -59,20 +59,20 @@ test("test-dir-only-cross-functional accepts suites matching configured cross-fu
   });
 
   expect(
-    lintLayout( files, undefined, {
+    checkLayout(files, undefined, {
       crossFunctional: ["[\"']@acme/harness[\"']"],
     }),
   ).toStrictEqual([]);
 
   expect(
-    lintLayout( files).map(
+    checkLayout(files).map(
       ({ file }) => file,
     ),
   ).toStrictEqual(["package/test/harness.test.ts"]);
 });
 
 test("test-dir-only-cross-functional holds an allowlist entry to its exact count", () => {
-  const diagnostics = lintLayout(
+  const diagnostics = checkLayout(
     {
       ...workspace("exact", { "test/a.test.ts": unit, "test/b.test.ts": unit }),
       ...workspace("grown", { "test/a.test.ts": unit, "test/b.test.ts": unit }),
@@ -98,10 +98,10 @@ test("test-dir-only-cross-functional holds an allowlist entry to its exact count
   expect(message("grown")).toContain("holds 2 unit tests");
 
   expect(message("stale")).toContain(
-    "lower its test-dir-only-cross-functional allowlist entry from 2 to 1",
+    "lower its testDirOnlyCrossFunctional allowlist entry from 2 to 1",
   );
 
   expect(message("resolved")).toContain(
-    "remove its test-dir-only-cross-functional allowlist entry",
+    "remove its testDirOnlyCrossFunctional allowlist entry",
   );
 });

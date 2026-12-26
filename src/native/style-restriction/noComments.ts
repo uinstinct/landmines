@@ -1,5 +1,8 @@
 import { ast, defineRule, nodeKinds, type AnyJsAstNode, type SemanticModel, type TriviaPiece } from "@biomejs/runtime/plugin";
-import { absoluteFile, editorRule, reporter, roots, type NativeSetting } from "./support.js";
+import { roots } from "../helpers/syntax.js";
+import { ruleSupport } from "../helpers/rule-support.js";
+
+const rule = ruleSupport("noComments");
 
 // Directive patterns from @interfere/landmines 0.5.0 (MIT).
 const directives = [
@@ -106,56 +109,51 @@ function publicDeclarations(statements: readonly AnyJsAstNode[], model: Semantic
   return exposed;
 }
 
-export function configure(setting: NativeSetting) {
-  const report = reporter("noComments", setting);
-  const prefixes = Array.isArray(setting.options.allow) ? setting.options.allow : ["WARNING"];
-  const patterns = setting.options.publicApi?.map((pattern) => new RegExp(pattern, "u"));
-  return defineRule({
-    query: ast(...roots, { semantic: true }),
-    run(root, { filePath, model }) {
-      const file = absoluteFile(filePath, setting);
-      const publicFile = !patterns || patterns.some((pattern) => pattern.test(file));
-      const items = root.kind === "JS_SCRIPT" ? root.statements : root.items;
-      const ambient = /\.d\.[cm]?ts$/u.test(file) &&
-        items.every(({ kind }) => kind !== "JS_IMPORT" && kind !== "JS_EXPORT");
-      const exposed = publicFile ? publicDeclarations(items, model, ambient) : new Set<string>();
-      const message = "Remove this comment; express meaning in code and rationale in the PR. Keep functional directives, single-line WARNING: comments for dangerous recurring footguns, or TSDoc on exported public API symbols.";
+const prefixes = Array.isArray(rule.options.allow) ? rule.options.allow : ["WARNING"];
+const patterns = rule.options.publicApi?.map((pattern) => new RegExp(pattern, "u"));
+export const noComments = defineRule({
+  query: ast(...roots, { semantic: true }),
+  run(root, { filePath, model }) {
+    const file = rule.absoluteFile(filePath);
+    const publicFile = !patterns || patterns.some((pattern) => pattern.test(file));
+    const items = root.kind === "JS_SCRIPT" ? root.statements : root.items;
+    const ambient = /\.d\.[cm]?ts$/u.test(file) &&
+      items.every(({ kind }) => kind !== "JS_IMPORT" && kind !== "JS_EXPORT");
+    const exposed = publicFile ? publicDeclarations(items, model, ambient) : new Set<string>();
+    const message = "Remove this comment; express meaning in code and rationale in the PR. Keep functional directives, single-line WARNING: comments for dangerous recurring footguns, or TSDoc on exported public API symbols.";
 
-      let comments: TriviaPiece[] = [];
-      let anchor = false;
-      function flush() {
-        const doc = anchor ? comments.findLast((comment) => !isDirective(comment)) : undefined;
-        for (const comment of comments) {
-          if (isDirective(comment) || isAllowedLine(comment, prefixes) ||
-              (comment === doc && comment.text.startsWith("/**") && !/@(?:internal|private)\b/u.test(comment.text))) continue;
-          report(comment, message);
-        }
-        comments = [];
-        anchor = false;
+    let comments: TriviaPiece[] = [];
+    let anchor = false;
+    function flush() {
+      const doc = anchor ? comments.findLast((comment) => !isDirective(comment)) : undefined;
+      for (const comment of comments) {
+        if (isDirective(comment) || isAllowedLine(comment, prefixes) ||
+            (comment === doc && comment.text.startsWith("/**") && !/@(?:internal|private)\b/u.test(comment.text))) continue;
+        rule.report(comment, message);
       }
+      comments = [];
+      anchor = false;
+    }
 
-      function visit(node: AnyJsAstNode, inherited: boolean) {
-        const declaration = exposed.size > 0 && (
-          isTopLevel(node) || typeDeclarations.has(node)
-        ) && exposed.has(key(node));
-        const visible = (inherited || declaration) && isPublicMember(node);
-        if (visible && (declaration || documentationNodes.has(node))) anchor = true;
-        for (const child of node.childrenWithTokens()) {
-          if ("childrenWithTokens" in child) {
-            visit(child, visible && !isArrowBody(node, child));
-            continue;
-          }
-          // A doc before a nested export keyword documents no public member in the Baseline.
-          if (visible && node.kind === "JS_EXPORT" && isTopLevel(node) && child.kind === "EXPORT_KW") anchor = true;
-          comments.push(...child.leadingComments());
-          flush();
-          comments.push(...child.trailingComments());
+    function visit(node: AnyJsAstNode, inherited: boolean) {
+      const declaration = exposed.size > 0 && (
+        isTopLevel(node) || typeDeclarations.has(node)
+      ) && exposed.has(key(node));
+      const visible = (inherited || declaration) && isPublicMember(node);
+      if (visible && (declaration || documentationNodes.has(node))) anchor = true;
+      for (const child of node.childrenWithTokens()) {
+        if ("childrenWithTokens" in child) {
+          visit(child, visible && !isArrowBody(node, child));
+          continue;
         }
+        // A doc before a nested export keyword documents no public member in the Baseline.
+        if (visible && node.kind === "JS_EXPORT" && isTopLevel(node) && child.kind === "EXPORT_KW") anchor = true;
+        comments.push(...child.leadingComments());
+        flush();
+        comments.push(...child.trailingComments());
       }
-      visit(root, false);
-      flush();
-    },
-  });
-}
-
-export const noComments = editorRule("noComments", "error", configure);
+    }
+    visit(root, false);
+    flush();
+  },
+});

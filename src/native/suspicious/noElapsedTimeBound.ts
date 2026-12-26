@@ -1,8 +1,11 @@
 import { ast, defineRule, nodeKinds, type AnyJsAstNode, type SemanticRuleContext } from "@biomejs/runtime/plugin";
-import { identifier, keyName, memberName, roots, stringValue, unwrap } from "../correctness/correctness-helpers.js";
-import { report } from "../correctness/correctness-settings-helpers.js";
-import { enclosingCallback, memberObject, reference, sameSyntax } from "./suspicious-helpers.js";
+import {
+  enclosingCallback, identifier, keyName, memberName, memberObject,
+  reference, roots, sameSyntax, stringValue, unwrap,
+} from "../helpers/syntax.js";
+import { ruleSupport } from "../helpers/rule-support.js";
 
+const rule = ruleSupport("noElapsedTimeBound");
 const calls = nodeKinds("JS_CALL_EXPRESSION");
 const tests = ["test", "it"];
 
@@ -86,7 +89,7 @@ export const noElapsedTimeBound = defineRule({
       const restored = real.some(({ owner, order: reset }) => reset < order &&
         ancestors.some((ancestor) => sameSyntax(ancestor, owner)) && fakes.every(({ order }) => order < reset));
       if (!fakes.length || restored) {
-        report("noElapsedTimeBound", context, node,
+        rule.report(node,
           "An upper bound on elapsed wall-clock time measures how busy the CI host was, not whether the deadline fired. Assert the ordering that proves the deadline (the abort signal fired before the held response, the lock predicate resolved while the lock was held) instead of how long the whole call took.");
       }
     }

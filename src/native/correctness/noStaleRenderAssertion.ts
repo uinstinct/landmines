@@ -1,7 +1,8 @@
 import { ast, defineRule, nodeKinds, type AnyJsAstNode, type JsCallExpression, type RuleContext } from "@biomejs/runtime/plugin";
-import { identifier, memberName, roots, unwrap } from "./correctness-helpers.js";
-import { report } from "./correctness-settings-helpers.js";
+import { identifier, memberName, roots, unwrap } from "../helpers/syntax.js";
+import { ruleSupport } from "../helpers/rule-support.js";
 
+const rule = ruleSupport("noStaleRenderAssertion");
 const browserTest = /\.browser\.test\.[cm]?[jt]sx?$/u;
 const renders = /(?:\brenderHook\s*\(|\.rerender\s*\(|\bact\s*\(|\bexpect\s*\.\s*element\s*\()/u;
 const blocks = nodeKinds("JS_BLOCK_STATEMENT", "JS_FUNCTION_BODY");
@@ -67,7 +68,7 @@ function checkAssertion(call: JsCallExpression, polled: string, context: RuleCon
   if (!hook || awaited(call)) return;
   const reads = new RegExp(`\\b${hook.replaceAll(/[^\p{ID_Continue}]/gu, "\\$&")}\\s*\\.\\s*result\\b`, "u");
   if (reads.test(polled)) return;
-  report("noStaleRenderAssertion", context, call,
+  rule.report(call,
     `${hook}.result.current is the last React render, and the awaited poll before it watched ${polled.replaceAll(/\s+/gu, " ")}, which updates a macrotask before the component re-renders (query cache, store, recorder). The sample that satisfied the poll can land inside that window, so this synchronous read sees the previous render. Poll the rendered value instead: await expect.poll(() => ${hook}.result.current).toStrictEqual(expected).`);
 }
 

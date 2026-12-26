@@ -134,20 +134,23 @@ test("max-files-per-directory honours an allowlist entry exactly and asks to low
   expect(message("unlisted")).toContain("holds 25 source files");
   expect(message("exact")).toBeUndefined();
   expect(message("grown")).toContain("grew to 25");
-  expect(message("stale")).toContain("lower its max-files-per-directory entry");
+  expect(message("stale")).toContain("lower its maxFilesPerDirectory entry");
 });
 
 
-test("counts selected sources after applying a Project Rule ignore", () => {
+test("counts the whole folder of a selected source, less ignored files", () => {
   const files = {
     "src/a.ts": "export {};",
     "src/b.ts": "export {};",
     "src/c.ts": "export {};",
   };
   expect(checkRule("maxFilesPerDirectory", files, { max: 1 }, ["src/b.ts", "src/c.ts"])).toEqual([
-    expect.objectContaining({ file: "src/b.ts", message: expect.stringContaining("holds 2") }),
+    expect.objectContaining({ file: "src/a.ts", message: expect.stringContaining("holds 3") }),
   ]);
   expect(checkRule("maxFilesPerDirectory", files, {
-    max: 1, ignore: ["src/b.ts"],
-  }, ["src/b.ts", "src/c.ts"])).toEqual([]);
+    max: 1, ignore: ["src/a.ts"],
+  }, ["src/c.ts"])).toEqual([
+    expect.objectContaining({ file: "src/b.ts", message: expect.stringContaining("holds 2") }),
+  ]);
+  expect(checkRule("maxFilesPerDirectory", files, { max: 2, ignore: ["src/a.ts"] }, ["src/c.ts"])).toEqual([]);
 });

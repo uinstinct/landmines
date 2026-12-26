@@ -47,7 +47,7 @@ function write(filename: string, content: string) {
   return target;
 }
 
-function lint(filename: string, code: string, repository = false, ignore: string[] = []) {
+function check(filename: string, code: string, repository = false, ignore: string[] = []) {
   write(filename, code);
   const project = fixture();
   try {
@@ -73,7 +73,7 @@ test.each(["admission", "$&"])(
   (name) => {
     write(`src/${name}/${name}.ts`, "export const subject = true;");
 
-    const result = lint(
+    const result = check(
       `test/${name}.test.ts`,
       `import { subject } from "@example/recovery/repeated/${name}"; test("subject", () => subject);`,
     );
@@ -90,7 +90,7 @@ test.each([
   ["src/recovery/__tests__/admission.browser.test.tsx", "../admission"],
 ])("accepts owned test %s", (filename, specifier) => {
   expect(
-    lint(filename, `import { admit } from '${specifier}'; export { admit };`)
+    check(filename, `import { admit } from '${specifier}'; export { admit };`)
       .status,
   ).toBe(0);
 });
@@ -102,7 +102,7 @@ test.each([
   "@example/recovery/recovery/admission",
   "#/recovery/admission",
 ])("finds the owner through %s", (specifier) => {
-  const result = lint(
+  const result = check(
     "test/admission.test.ts",
     `import { admit } from '${specifier}'; export { admit };`,
   );
@@ -112,7 +112,7 @@ test.each([
 });
 
 test("tells a detached unit test to move beside its implementation", () => {
-  const result = lint(
+  const result = check(
     "src/publication/admission.test.ts",
     "import { admit } from '../recovery/admission'; export { admit };",
   );
@@ -129,7 +129,7 @@ test("tells a detached unit test to move beside its implementation", () => {
 
 test("rejects placing a test inside an unrelated source feature", () => {
   expect(
-    lint(
+    check(
       "src/publication/admission.test.ts",
       "import { admit } from '../recovery/admission'; export { admit };",
     ).status,
@@ -138,7 +138,7 @@ test("rejects placing a test inside an unrelated source feature", () => {
 
 test("groups several modules in the same feature", () => {
   expect(
-    lint(
+    check(
       "test/scenarios.test.ts",
       "import { admit } from '../src/recovery/admission'; import { policy } from '../src/recovery/policy'; export { admit, policy };",
     ).status,
@@ -147,7 +147,7 @@ test("groups several modules in the same feature", () => {
 
 test("retains cross-feature integration tests", () => {
   expect(
-    lint(
+    check(
       "test/scenarios.test.ts",
       "import { admit } from '../src/recovery/admission'; import { publish } from '../src/publication/publish'; export { admit, publish };",
     ).status,
@@ -160,7 +160,7 @@ test.each([
   "test/e2e/admission.test.ts",
 ])("rejects detached single-owner integration placement %s", (filename) => {
   expect(
-    lint(
+    check(
       filename,
       "import { admit } from '@example/recovery/admission'; export { admit };",
     ).status,
@@ -171,7 +171,7 @@ test.each(["cloudflare:workers", "cloudflare:test"])(
   "rejects detached single-owner runtime suites using %s",
   (runtime) => {
     expect(
-      lint(
+      check(
         "test/admission.worker.test.ts",
         `import '${runtime}'; import { admit } from '@example/recovery/admission'; export { admit };`,
       ).status,
@@ -183,7 +183,7 @@ test("retains a test whose subjects include a module outside src", () => {
   write("api/report.ts", "export const report = true;");
 
   expect(
-    lint(
+    check(
       "src/contract/report.test.ts",
       "import { report } from '../../api/report'; import { admit } from '../recovery/admission'; export { report, admit };",
     ).status,
@@ -194,7 +194,7 @@ test("still finds the owner when the only module outside src is a package harnes
   write("test/setup.test-utils.ts", "export const setup = true;");
 
   expect(
-    lint(
+    check(
       "src/publication/admission.test.ts",
       "import { setup } from '../../test/setup.test-utils'; import { admit } from '../recovery/admission'; export { setup, admit };",
     ).status,
@@ -203,7 +203,7 @@ test("still finds the owner when the only module outside src is a package harnes
 
 test("does not treat an application entry point as a module owner", () => {
   expect(
-    lint(
+    check(
       "test/http.test.ts",
       "import { app } from '../src/app'; export { app };",
     ).status,
@@ -211,7 +211,7 @@ test("does not treat an application entry point as a module owner", () => {
 });
 
 test("enforces colocation through the repository configuration", () => {
-  const result = lint(
+  const result = check(
     "test/admission.test.ts",
     'import { admit } from "@example/recovery/admission";\n\nexport { admit };\n',
     true,
@@ -223,7 +223,7 @@ test("enforces colocation through the repository configuration", () => {
 
 test("finds dynamically imported subjects", () => {
   expect(
-    lint(
+    check(
       "test/admission.test.ts",
       "export const subject = import('../src/recovery/admission');",
     ).status,
@@ -233,7 +233,7 @@ test("finds dynamically imported subjects", () => {
 test.each(["cjs", "cts"])(
   "finds required subjects in %s tests",
   (extension) => {
-    const result = lint(
+    const result = check(
       `test/admission.test.${extension}`,
       "const { admit } = require('../src/recovery/admission'); module.exports = admit;",
     );
@@ -245,7 +245,7 @@ test.each(["cjs", "cts"])(
 
 test("accepts a colocated CommonJS test", () => {
   expect(
-    lint(
+    check(
       "src/recovery/admission.test.cjs",
       "const { admit } = require('./admission'); module.exports = admit;",
     ).status,
@@ -266,7 +266,7 @@ test("resolves the require condition of package exports", () => {
     }),
   );
 
-  const result = lint(
+  const result = check(
     "test/admission.test.cjs",
     "module.exports = require('@example/recovery/subject');",
   );
@@ -278,7 +278,7 @@ test("resolves the require condition of package exports", () => {
 
 test("finds TypeScript import-equals subjects", () => {
   expect(
-    lint(
+    check(
       "test/admission.test.cts",
       "import subject = require('../src/recovery/admission'); export = subject;",
     ).status,
@@ -292,12 +292,12 @@ test.each([
   "const subject = '../src/recovery/admission'; require(subject);",
   "import type Subject = require('../src/recovery/admission');",
 ])("ignores non-module require evidence: %s", (code) => {
-  expect(lint("test/admission.test.cts", code).status).toBe(0);
+  expect(check("test/admission.test.cts", code).status).toBe(0);
 });
 
 test("retains cross-feature CommonJS integration tests", () => {
   expect(
-    lint(
+    check(
       "test/scenario.test.cjs",
       "require('../src/recovery/admission'); require('../src/publication/publish');",
     ).status,
@@ -310,7 +310,7 @@ test.each([
 ])("follows CommonJS source companions: %s", (code) => {
   write("src/recovery/setup.fixture.cts", code);
 
-  const result = lint(
+  const result = check(
     "test/scenario.test.cjs",
     "module.exports = require('../src/recovery/setup.fixture.cts');",
   );
@@ -330,7 +330,7 @@ test.each([
   write("src/recovery/setup.fixture.cjs", code);
 
   expect(
-    lint(
+    check(
       "test/scenario.test.ts",
       "import setup from '../src/recovery/setup.fixture.cjs'; export { setup };",
     ).status,
@@ -343,7 +343,7 @@ test("keeps unshadowed companion requires outside a local binding", () => {
     "function run(require) { return require('../publication/publish'); } module.exports = { run, subject: require('./admission') };",
   );
 
-  const result = lint(
+  const result = check(
     "test/scenario.test.ts",
     "import setup from '../src/recovery/setup.fixture.cjs'; export { setup };",
   );
@@ -354,7 +354,7 @@ test("keeps unshadowed companion requires outside a local binding", () => {
 
 test("ignores type-only imports when identifying the subject", () => {
   expect(
-    lint(
+    check(
       "test/scenarios.test.ts",
       "import type { admit } from '../src/recovery/admission'; export type Subject = typeof admit;",
     ).status,
@@ -363,7 +363,7 @@ test("ignores type-only imports when identifying the subject", () => {
 
 test("rejects generic tests inside an unrelated feature", () => {
   expect(
-    lint(
+    check(
       "src/publication/scenarios.test.ts",
       "import { policy } from '../recovery/policy'; export { policy };",
     ).status,
@@ -372,7 +372,7 @@ test("rejects generic tests inside an unrelated feature", () => {
 
 test("rejects detached single-owner Worker runtime projects", () => {
   expect(
-    lint(
+    check(
       "test/worker/admission.test.ts",
       "import { admit } from '../../src/recovery/admission'; export { admit };",
     ).status,
@@ -383,7 +383,7 @@ test("ignores stylesheet imports when identifying the subject", () => {
   write("src/publication/theme.css", "body {}");
 
   expect(
-    lint(
+    check(
       "test/scenarios.test.ts",
       "import '../src/publication/theme.css'; import { policy } from '../src/recovery/policy'; export { policy };",
     ).status,
@@ -397,7 +397,7 @@ test("resolves relative subjects when the package exports a single entry", () =>
   );
 
   expect(
-    lint(
+    check(
       "test/admission.test.ts",
       "import { admit } from '../src/recovery/admission'; export { admit };",
     ).status,
@@ -411,7 +411,7 @@ test.each([
   write(helper, "export const unrelated = true;");
 
   expect(
-    lint(
+    check(
       filename,
       "import { admit } from '@example/recovery/admission'; export { admit };",
     ).status,
@@ -434,7 +434,7 @@ test("resolves realistic inherited aliases and fallback targets", () => {
     '{ "extends": "./config/base.json", "include": ["src", "test"] }',
   );
 
-  const result = lint(
+  const result = check(
     "test/admission.test.ts",
     "import { admit } from '@source/recovery/admission'; export { admit };",
   );
@@ -449,7 +449,7 @@ test.each([
   "src/recovery/tests/service-worker/admission.test.ts",
 ])("accepts locally owned runtime suites at %s", (filename) => {
   expect(
-    lint(
+    check(
       filename,
       "import 'cloudflare:test'; import { admit } from '@example/recovery/admission'; export { admit };",
     ).status,
@@ -467,7 +467,7 @@ test.each([false, true])(
     ];
 
     expect(
-      lint(
+      check(
         "src/publication/admission.test.ts",
         (reverse ? imports.toReversed() : imports).join("\n"),
       ).status,
@@ -486,7 +486,7 @@ test.each([false, true])(
     ];
 
     expect(
-      lint(
+      check(
         "test/admission.test.ts",
         (reverse ? imports.toReversed() : imports).join("\n"),
       ).status,
@@ -500,7 +500,7 @@ test("ignores shared test companions when identifying the owner", () => {
   write("src/publication/data.fixture.ts", "export const fixture = true;");
 
   expect(
-    lint(
+    check(
       "test/scenarios.test.ts",
       "import { policy } from '../src/recovery/policy'; import { setup } from '../src/publication/setup.test-utils'; import { fixture } from '../src/publication/data.fixture'; export { policy, setup, fixture };",
     ).status,
@@ -511,7 +511,7 @@ test("retains shared harness tests without a production subject", () => {
   write("src/publication/setup.test-utils.ts", "export const setup = true;");
 
   expect(
-    lint(
+    check(
       "test/scenarios.test.ts",
       "import { setup } from '../src/publication/setup.test-utils'; export { setup };",
     ).status,
@@ -520,7 +520,7 @@ test("retains shared harness tests without a production subject", () => {
 
 test("retains cross-feature runtime integration suites", () => {
   expect(
-    lint(
+    check(
       "test/worker/scenarios.integration.test.ts",
       "import 'cloudflare:test'; import { admit } from '@example/recovery/admission'; import { publish } from '@example/recovery/publication/publish'; export { admit, publish };",
     ).status,
@@ -531,7 +531,7 @@ test.each(["node", "browser", "integration", "e2e"])(
   "rejects a detached single-owner %s variant",
   (variant) => {
     expect(
-      lint(
+      check(
         `test/admission.${variant}.test.ts`,
         "import { admit } from '@example/recovery/admission'; export { admit };",
       ).status,
@@ -541,7 +541,7 @@ test.each(["node", "browser", "integration", "e2e"])(
 
 test("allows an explicit entrypoint exception with an incidental local helper", () => {
   expect(
-    lint(
+    check(
       "test/http.worker.test.ts",
       "import { exports } from 'cloudflare:workers'; import { policy } from '../src/recovery/policy'; export const response = exports.default.fetch(new Request('https://example.com', { method: policy ? 'GET' : 'POST' }));",
       false,
@@ -559,14 +559,14 @@ test.each(["test", "tests", "__tests__"])(
     );
 
     expect(
-      lint(
+      check(
         "test/scenarios.test.ts",
         `import { setup } from '../src/publication/${support}/accepted-publication'; export { setup };`,
       ).status,
     ).toBe(0);
 
     expect(
-      lint(
+      check(
         "test/scenarios.test.ts",
         `import { policy } from '../src/recovery/policy'; import { setup } from '../src/publication/${support}/accepted-publication'; export { policy, setup };`,
       ).status,
@@ -578,7 +578,7 @@ test.each(["scenario", "admission-scenario"])(
   "accepts a local subject with sibling setup imports independently of test name: %s",
   (name) => {
     expect(
-      lint(
+      check(
         `src/recovery/${name}.browser.test.ts`,
         "import { admit } from './admission'; import { publish } from '../publication/publish'; export { admit, publish };",
       ).status,
@@ -595,7 +595,7 @@ test.each(["fixture", "test-utils"])(
     );
 
     expect(
-      lint(
+      check(
         "src/recovery/scenario.test.ts",
         `import { setup } from './setup.${suffix}'; import { publish } from '../publication/publish'; export { setup, publish };`,
       ).status,
@@ -611,7 +611,7 @@ test.each(["fixture", "test-utils"])(
       "export { admit } from './admission';",
     );
 
-    const result = lint(
+    const result = check(
       "test/scenario.worker.test.ts",
       `import { admit } from '../src/recovery/setup.${suffix}'; export { admit };`,
     );
@@ -630,7 +630,7 @@ test("recognizes a local subject rendered by a shared parent fixture", () => {
   );
 
   expect(
-    lint(
+    check(
       "src/recovery/detail/scenario.test.ts",
       "import { page } from '../pages.fixture'; import { publish } from '../../publication/publish'; export { page, publish };",
     ).status,
@@ -653,7 +653,7 @@ test("follows cyclic local fixture composition without following production depe
     "export { admit as second } from './first.fixture';",
   );
 
-  const result = lint(
+  const result = check(
     "test/scenario.test.ts",
     "import { second } from '../src/recovery/first.fixture'; export { second };",
   );
@@ -669,7 +669,7 @@ test("does not infer subjects from package test harness setup", () => {
   );
 
   expect(
-    lint(
+    check(
       "test/scenario.test.ts",
       "import { setup } from './runtime/setup.fixture'; export { setup };",
     ).status,
@@ -683,7 +683,7 @@ test("ignores type-only companion imports when identifying subjects", () => {
   );
 
   expect(
-    lint(
+    check(
       "test/scenario.test.ts",
       "import { setup } from '../src/recovery/setup.fixture'; export { setup };",
     ).status,
@@ -696,7 +696,7 @@ test("does not infer a shared organizational folder as the subject of sibling fe
   write("src/providers/shell/startup.ts", "export const startup = true;");
 
   expect(
-    lint(
+    check(
       "test/startup.test.ts",
       "import { identity } from '../src/providers/auth/identity'; import { startup } from '../src/providers/shell/startup'; export { identity, startup };",
     ).status,
@@ -707,7 +707,7 @@ test("abstains when a fixture cannot be parsed instead of blaming incidental set
   write("src/recovery/setup.fixture.ts", "export const broken = ;");
 
   expect(
-    lint(
+    check(
       "src/recovery/scenario.test.ts",
       "import './setup.fixture'; import { publish } from '../publication/publish'; export { publish };",
     ).status,
@@ -721,7 +721,7 @@ test("ignores inline type re-exports in companions", () => {
   );
 
   expect(
-    lint(
+    check(
       "test/scenario.test.ts",
       "import { setup } from '../src/recovery/setup.fixture'; export { setup };",
     ).status,
@@ -737,7 +737,7 @@ test("prefers local subprocess companions over parent fixture setup", () => {
   );
 
   expect(
-    lint(
+    check(
       "src/recovery/worker/scenario.test.ts",
       "import { runWorker } from './worker.fixture'; import { policy } from '../ledger.fixture'; export { runWorker, policy };",
     ).status,
@@ -748,7 +748,7 @@ test("keeps direct subjects enforceable when an opaque local companion exists", 
   write("src/publication/setup.fixture.ts", "export const setup = true;");
 
   expect(
-    lint(
+    check(
       "src/publication/scenario.test.ts",
       "import { setup } from './setup.fixture'; import { admit } from '../recovery/admission'; export { setup, admit };",
     ).status,
@@ -764,7 +764,7 @@ test("does not trace a local companion into another feature's setup", () => {
   write("src/recovery/ledger.fixture.ts", "export { policy } from './policy';");
 
   expect(
-    lint(
+    check(
       "src/publication/scenario.test.ts",
       "import { policy } from './setup.fixture'; export { policy };",
     ).status,
@@ -778,7 +778,7 @@ test("ignores nonlocal schema imports in runtime companions", () => {
   );
 
   expect(
-    lint(
+    check(
       "src/scenario.test.ts",
       "import { run } from './scenario.fixture'; export { run };",
     ).status,
@@ -787,7 +787,7 @@ test("ignores nonlocal schema imports in runtime companions", () => {
 
 test("ignores direct inline type-only imports", () => {
   expect(
-    lint(
+    check(
       "test/scenario.test.ts",
       "import { type admit } from '../src/recovery/admission'; export type Subject = typeof admit;",
     ).status,
@@ -796,7 +796,7 @@ test("ignores direct inline type-only imports", () => {
 
 test("retains value evidence in a mixed type and value import", () => {
   expect(
-    lint(
+    check(
       "test/scenario.test.ts",
       "import { type admit, policy } from '../src/recovery/policy'; export { policy };",
     ).status,
@@ -810,7 +810,7 @@ test("traces dynamic subjects within a source-local test companion", () => {
   );
 
   expect(
-    lint(
+    check(
       "test/scenario.test.ts",
       "import { setup } from '../src/recovery/setup.fixture'; export { setup };",
     ).status,
@@ -832,7 +832,7 @@ test.each([
   );
 
   expect(
-    lint(
+    check(
       "test/scenario.test.ts",
       "import { admit } from '../src/recovery/test/scenario.fixture'; export { admit };",
     ).status,
@@ -846,7 +846,7 @@ test("retains local evidence from composite fixtures", () => {
   );
 
   expect(
-    lint(
+    check(
       "src/recovery/scenario.test.ts",
       "import { admit } from './setup.fixture'; import { publish } from '../publication/publish'; export { admit, publish };",
     ).status,
@@ -862,7 +862,7 @@ test("treats source fixtures combined with package harnesses as ambiguous", () =
   );
 
   expect(
-    lint(
+    check(
       "test/scenario.test.ts",
       "import { harness } from './harness.fixture'; import { admit } from '../src/recovery/setup.fixture'; export { harness, admit };",
     ).status,
@@ -873,7 +873,7 @@ test("package harnesses do not exempt direct production subjects", () => {
   write("test/harness.fixture.ts", "export const harness = true;");
 
   expect(
-    lint(
+    check(
       "test/scenario.test.ts",
       "import { harness } from './harness.fixture'; import { admit } from '../src/recovery/admission'; export { harness, admit };",
     ).status,

@@ -1,7 +1,8 @@
 import { ast, defineRule, nodeKinds, type AnyJsAstNode, type JsCallExpression } from "@biomejs/runtime/plugin";
-import { identifier, inlineFunction, memberName, roots, unwrap } from "./correctness-helpers.js";
-import { correctnessFilename, reportCount } from "./correctness-settings-helpers.js";
+import { identifier, inlineFunction, memberName, roots, unwrap } from "../helpers/syntax.js";
+import { ruleSupport } from "../helpers/rule-support.js";
 
+const rule = ruleSupport("noSilentCatch");
 const calls = nodeKinds("JS_CALL_EXPRESSION");
 const testName = /\.(?:test|e2e|test-utils|fixture)\.[cm]?[jt]sx?$/u;
 const testDirectory = /(?:^|\/)(?:test|tests|__tests__|e2e)\//u;
@@ -51,7 +52,7 @@ function discarded(node: JsCallExpression) {
 export const noSilentCatch = defineRule({
   query: ast(...roots),
   run(root, context) {
-    const filename = correctnessFilename(context);
+    const filename = rule.projectFile(context.filePath);
     if (testName.test(filename) || testDirectory.test(filename)) return;
 
     const violations = root.descendants(calls).filter((call) => {
@@ -59,7 +60,7 @@ export const noSilentCatch = defineRule({
       const index = method === "catch" ? 0 : method === "then" ? 1 : -1;
       return index >= 0 && silentHandler(call.arguments?.args[index]) && discarded(call);
     });
-    reportCount("noSilentCatch", context, root, violations,
+    rule.reportCount(context.filePath, root, violations,
       "Discarded promise with an empty rejection handler: the failure disappears. Await it, or record the error in the handler (and hand the promise to waitUntil where the runtime offers one).",
       "discarded silent catches");
   },

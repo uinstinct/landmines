@@ -1,6 +1,8 @@
 import { ast, defineRule, nodeKinds, type AnyJsAstNode } from "@biomejs/runtime/plugin";
-import { cookEscapes, identifier, memberName, roots, unquote, unwrap } from "./correctness-helpers.js";
-import { report } from "./correctness-settings-helpers.js";
+import { cookEscapes, identifier, memberName, roots, unquote, unwrap } from "../helpers/syntax.js";
+import { ruleSupport } from "../helpers/rule-support.js";
+
+const rule = ruleSupport("noSelfContainerQuery");
 
 // Tailwind class and variant parsing follows Baseline 0.5.0. See LICENSE.
 const classAttribute = /^(?:class|className|\w+ClassName)$/u;
@@ -157,7 +159,7 @@ export const noSelfContainerQuery = defineRule({
           }
         }
         for (const variant of variants) {
-          report("noSelfContainerQuery", context, attribute,
+          rule.report(attribute,
             `${variant}: never matches this element's own @container; it queries an ancestor container. Move @container to a wrapper element.`);
         }
       }

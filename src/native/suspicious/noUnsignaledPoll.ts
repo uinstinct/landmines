@@ -1,8 +1,9 @@
 import { ast, defineRule, nodeKinds, type AnyJsAstNode, type SemanticRuleContext } from "@biomejs/runtime/plugin";
-import { identifier, memberName, roots, unwrap } from "../correctness/correctness-helpers.js";
-import { correctnessFilename, reportCount } from "../correctness/correctness-settings-helpers.js";
-import { bindingOf, importedFrom, isTestSupportFile, memberObject } from "./suspicious-helpers.js";
+import { bindingOf, identifier, importedFrom, memberName, memberObject, roots, unwrap } from "../helpers/syntax.js";
+import { isTestSupportPath } from "../../test-support.js";
+import { ruleSupport } from "../helpers/rule-support.js";
 
+const rule = ruleSupport("noUnsignaledPoll");
 const pollSources = new Set(["vitest", "vite-plus/test", "@playwright/test", "playwright/test"]);
 const spyMatchers =
   /^(?:toHaveBeenCalled|toHaveBeenCalledOnce|toHaveBeenCalledTimes|toHaveBeenCalledWith|toHaveBeenCalledExactlyOnceWith|toHaveBeenLastCalledWith|toHaveBeenNthCalledWith|toHaveReturned|toHaveReturnedTimes|toHaveReturnedWith|toHaveLastReturnedWith|toHaveNthReturnedWith|toHaveResolved|toHaveResolvedTimes|toHaveResolvedWith|toHaveLastResolvedWith|toHaveNthResolvedWith)$/u;
@@ -90,7 +91,7 @@ function readsClock(node: AnyJsAstNode) {
 export const noUnsignaledPoll = defineRule({
   query: ast(...roots, { semantic: true }),
   run(root, context) {
-    const support = isTestSupportFile(correctnessFilename(context));
+    const support = isTestSupportPath(rule.projectFile(context.filePath).split("/"));
     const violations: AnyJsAstNode[] = [];
     root.walk(candidates, (node) => {
       if (node.kind !== "JS_CALL_EXPRESSION") {
@@ -117,7 +118,7 @@ export const noUnsignaledPoll = defineRule({
       if (recorder(value) || (poll ? matchesRecorder(memberName(matcher), value) :
           waitUntil ? conditionReadsRecorder(value) : assertsRecorder(context, value))) violations.push(node);
     });
-    reportCount("noUnsignaledPoll", context, root, violations, (node) => node.kind === "JS_CALL_EXPRESSION"
+    rule.reportCount(context.filePath, root, violations, (node) => node.kind === "JS_CALL_EXPRESSION"
       ? "Await a signal instead of polling a request recorder or spy: resolve a Promise.withResolvers() deferred from the handler or callback that records it, then await its promise, or await the operation's own completion. A deadline-bound poll on a counter fails under CPU load, and a longer timeout only hides that."
       : "Await a signal instead of looping until a clock deadline: resolve a Promise.withResolvers() deferred where the awaited state changes, subscribe to the event that announces it, or await the operation's own completion. A loop that retries until a deadline passes guesses how long real work takes and fails under CPU load.",
     "unsignaled polls");

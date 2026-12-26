@@ -1,8 +1,8 @@
 import { ast, defineRule, nodeKinds, type AnyJsAstNode } from "@biomejs/runtime/plugin";
-import { identifier, memberName, roots, unwrap } from "../correctness/correctness-helpers.js";
-import { reportCount } from "../correctness/correctness-settings-helpers.js";
-import { memberObject, reference } from "./suspicious-helpers.js";
+import { identifier, memberName, memberObject, reference, roots, unwrap } from "../helpers/syntax.js";
+import { ruleSupport } from "../helpers/rule-support.js";
 
+const rule = ruleSupport("noImportedMutation");
 const mutators: Record<string, readonly string[]> = {
   Object: ["assign", "defineProperty", "defineProperties"],
   Reflect: ["set", "defineProperty", "deleteProperty"],
@@ -52,7 +52,7 @@ export const noImportedMutation = defineRule({
       const name = reference(object);
       if (name && context.model.binding(name)?.isImported()) violations.push(node);
     });
-    reportCount("noImportedMutation", context, root, violations,
+    rule.reportCount(context.filePath, root, violations,
       "Assigning to, defining or deleting a property of an imported binding (including through Object.assign and Reflect) mutates shared module state that every other test in the isolate reads, and a failed restore leaks it. Inject the value through the function's options, the Worker's test binding or a declared test seam, and make the module value readonly.",
       "imported-binding mutations");
   },

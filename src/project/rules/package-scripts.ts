@@ -70,11 +70,11 @@ export const packageScripts: ManifestRule = {
       bespoke:
         "{{manifest}} defines bespoke scripts: {{scripts}}. Use a standard task name ({{standard}}) that calls the framework or vendor CLI, or replace the script with that tool's native feature or a maintained GitHub Action.",
       grown:
-        "{{manifest}} defines {{count}} bespoke scripts ({{scripts}}); its package-scripts allowlist entry permits {{allowed}}. Remove a script instead of raising the entry.",
+        "{{manifest}} defines {{count}} bespoke scripts ({{scripts}}); its packageScripts allowlist entry permits {{allowed}}. Remove a script instead of raising the entry.",
       stale:
-        "{{manifest}} now defines {{count}} bespoke scripts; lower its package-scripts allowlist entry from {{allowed}} to {{count}}.",
+        "{{manifest}} now defines {{count}} bespoke scripts; lower its packageScripts allowlist entry from {{allowed}} to {{count}}.",
       resolved:
-        "{{manifest}} defines no bespoke scripts; remove its package-scripts allowlist entry.",
+        "{{manifest}} defines no bespoke scripts; remove its packageScripts allowlist entry.",
     },
   },
   inspect(context, path) {

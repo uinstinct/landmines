@@ -2,7 +2,7 @@ import { expect, test } from "vitest";
 import { fixture } from "../fixture.js";
 import { checkRule } from "./fixtures.js";
 
-function lint(manifest: object) {
+function check(manifest: object) {
   const findings = checkRule("packageExports", {
     "package.json": JSON.stringify(manifest),
     "src/nested/client.ts": "export {};",
@@ -18,7 +18,7 @@ test.each([
   "./*",
   "./src/../src/*.mts",
 ])("rejects root source wildcard %s through nested conditions", (target) => {
-  const result = lint({
+  const result = check({
     exports: {
       "./*": { import: { monorepo: target, default: "./dist/*.js" } },
     },
@@ -37,11 +37,11 @@ test.each([
   "./*.json",
   "./src/*.css",
 ])("allows explicit entrypoints, namespaces and assets: %s", (target) => {
-  expect(lint({ exports: { "./*": target } }).status).toBe(0);
+  expect(check({ exports: { "./*": target } }).status).toBe(0);
 });
 
 test("checks fallback arrays while respecting null exclusions", () => {
-  const result = lint({
+  const result = check({
     exports: { "./*": [null, "./src/*.ts"], "./private/*": null },
   });
 
@@ -50,7 +50,7 @@ test("checks fallback arrays while respecting null exclusions", () => {
 });
 
 test("allows private aliases and packages without exports", () => {
-  expect(lint({ imports: { "#*": "./src/*.ts" } }).status).toBe(0);
+  expect(check({ imports: { "#*": "./src/*.ts" } }).status).toBe(0);
 });
 
 test("restriction preset checks a directly selected manifest", () => {
