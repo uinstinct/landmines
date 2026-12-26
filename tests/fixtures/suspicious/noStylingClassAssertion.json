@@ -1,0 +1,182 @@
+[
+  {
+    "code": "expect(el).toHaveClass(\"text-disabled-foreground\");",
+    "file": "fixture.browser.test.tsx",
+    "count": 1
+  },
+  {
+    "code": "await expect.element(el).toHaveClass(\"bg-disabled\", \"text-disabled-foreground\");",
+    "file": "fixture.browser.test.tsx",
+    "count": 1
+  },
+  {
+    "code": "expect(el).toHaveClass(/text-secondary-foreground/u);",
+    "file": "fixture.browser.test.tsx",
+    "count": 1
+  },
+  {
+    "code": "expect(el).not.toHaveClass(\"bg-component\");",
+    "file": "fixture.browser.test.tsx",
+    "count": 1
+  },
+  {
+    "code": "expect(el).toHaveClass(\"bg-transparent\");",
+    "file": "fixture.browser.test.tsx",
+    "count": 1
+  },
+  {
+    "code": "expect(el).toHaveClass(`bg-(--${color}-a3)`);",
+    "file": "fixture.browser.test.tsx",
+    "count": 1
+  },
+  {
+    "code": "expect(el).toHaveClass(\"opacity-0\");",
+    "file": "fixture.browser.test.tsx",
+    "count": 1
+  },
+  {
+    "code": "expect(el).toHaveClass(\"invisible\");",
+    "file": "fixture.browser.test.tsx",
+    "count": 1
+  },
+  {
+    "code": "expect(el).toHaveClass(\"hidden\", \"dark:block\");",
+    "file": "fixture.browser.test.tsx",
+    "count": 1
+  },
+  {
+    "code": "expect(el).toHaveClass(\"dark:hidden\");",
+    "file": "fixture.browser.test.tsx",
+    "count": 1
+  },
+  {
+    "code": "expect(el).toHaveClass(\"sr-only\");",
+    "file": "fixture.browser.test.tsx",
+    "count": 1
+  },
+  {
+    "code": "expect(el).toHaveClass(\"flex text-danger-foreground\");",
+    "file": "fixture.browser.test.tsx",
+    "count": 1
+  },
+  {
+    "code": "expect(el).toHaveClass(\"rounded-full\");",
+    "file": "fixture.browser.test.tsx",
+    "count": 0
+  },
+  {
+    "code": "expect(el).toHaveClass(\"absolute\", \"int-btn-pill\");",
+    "file": "fixture.browser.test.tsx",
+    "count": 0
+  },
+  {
+    "code": "expect(el).toHaveClass(\"overflow-hidden\");",
+    "file": "fixture.browser.test.tsx",
+    "count": 0
+  },
+  {
+    "code": "expect(el).toHaveClass(expectedClass);",
+    "file": "fixture.browser.test.tsx",
+    "count": 0
+  },
+  {
+    "code": "expect(el).toHaveClass(\"text-sm\");",
+    "file": "fixture.browser.test.tsx",
+    "count": 0
+  },
+  {
+    "code": "expect(el).toHaveAttribute(\"class\", \"opacity-0\");",
+    "file": "fixture.browser.test.tsx",
+    "count": 0
+  },
+  {
+    "code": "expect(el).toHaveTextContent(\"hidden\");",
+    "file": "fixture.browser.test.tsx",
+    "count": 0
+  },
+  {
+    "code": "expect(el).toHaveClass(\"text-disabled-foreground\");",
+    "file": "fixture.test.tsx",
+    "count": 0
+  },
+  {
+    "code": "await expect.element(el).toHaveClass(\"bg-disabled\", \"text-disabled-foreground\");",
+    "file": "fixture.test.tsx",
+    "count": 0
+  },
+  {
+    "code": "expect(el).toHaveClass(/text-secondary-foreground/u);",
+    "file": "fixture.test.tsx",
+    "count": 0
+  },
+  {
+    "code": "expect(el).not.toHaveClass(\"bg-component\");",
+    "file": "fixture.test.tsx",
+    "count": 0
+  },
+  {
+    "code": "expect(el).toHaveClass(\"bg-transparent\");",
+    "file": "fixture.test.tsx",
+    "count": 0
+  },
+  {
+    "code": "expect(el).toHaveClass(`bg-(--${color}-a3)`);",
+    "file": "fixture.test.tsx",
+    "count": 0
+  },
+  {
+    "code": "expect(el).toHaveClass(\"opacity-0\");",
+    "file": "fixture.test.tsx",
+    "count": 0
+  },
+  {
+    "code": "expect(el).toHaveClass(\"invisible\");",
+    "file": "fixture.test.tsx",
+    "count": 0
+  },
+  {
+    "code": "expect(el).toHaveClass(\"hidden\", \"dark:block\");",
+    "file": "fixture.test.tsx",
+    "count": 0
+  },
+  {
+    "code": "expect(el).toHaveClass(\"dark:hidden\");",
+    "file": "fixture.test.tsx",
+    "count": 0
+  },
+  {
+    "code": "expect(el).toHaveClass(\"sr-only\");",
+    "file": "fixture.test.tsx",
+    "count": 0
+  },
+  {
+    "code": "expect(el).toHaveClass(\"flex text-danger-foreground\");",
+    "file": "fixture.test.tsx",
+    "count": 0
+  },
+  {
+    "code": "expect(el).toHaveClass(\"opacity-0\");",
+    "file": "fixture.browser.test.tsx",
+    "count": 0,
+    "allow": {
+      "fixture.browser.test.tsx": 1
+    }
+  },
+  {
+    "code": "expect(el).toHaveClass(\"opacity-0\");expect(el).toHaveClass(\"opacity-0\");",
+    "file": "fixture.browser.test.tsx",
+    "count": 2,
+    "allow": {
+      "fixture.browser.test.tsx": 1
+    }
+  },
+  {
+    "code": "expect(el).toHaveClass(\"rounded-full\");",
+    "file": "fixture.browser.test.tsx",
+    "count": 1,
+    "stale": true,
+    "allow": {
+      "fixture.browser.test.tsx": 1
+    }
+  }
+]

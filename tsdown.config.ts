@@ -26,4 +26,13 @@ export default defineConfig([
     outExtensions: () => ({ js: ".js" }),
     dts: false,
   },
+  {
+    entry: ["src/native/suspicious/*.ts", "!src/native/suspicious/*-helpers.ts"],
+    outDir: "dist/native/suspicious",
+    format: "esm",
+    platform: "neutral",
+    deps: { neverBundle: ["@biomejs/runtime/plugin"] },
+    outExtensions: () => ({ js: ".js" }),
+    dts: false,
+  },
 ]);

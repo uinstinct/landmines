@@ -1,0 +1,162 @@
+[
+  {
+    "code": "test('deadline', () => { expect(Date.now() - started).toBeLessThan(1500); });",
+    "file": "fixture.test.js",
+    "count": 1
+  },
+  {
+    "code": "test('deadline', () => { expect(performance.now() - started).toBeLessThanOrEqual(1500); });",
+    "file": "fixture.test.js",
+    "count": 1
+  },
+  {
+    "code": "test('deadline', () => { const elapsed = Date.now() - started; expect(elapsed).toBeLessThan(1500); });",
+    "file": "fixture.test.js",
+    "count": 1
+  },
+  {
+    "code": "test('deadline', () => { const elapsed = performance.now() - started; expect(elapsed).not.toBeGreaterThan(1500); });",
+    "file": "fixture.test.js",
+    "count": 1
+  },
+  {
+    "code": "test('deadline', () => { expect(started - Date.now()).toBeGreaterThan(-10); });",
+    "file": "fixture.test.js",
+    "count": 1
+  },
+  {
+    "code": "test('deadline', () => { expect(started - performance.now()).not.toBeLessThanOrEqual(-10); });",
+    "file": "fixture.test.js",
+    "count": 1
+  },
+  {
+    "code": "test('deadline', () => { const start = Date.now(); work(); const end = Date.now(); expect(end - start).toBeLessThan(10); });",
+    "file": "fixture.test.js",
+    "count": 1
+  },
+  {
+    "code": "test('deadline', () => { const start = performance.now(); const end = performance.now(); const took = end - start; expect(took).toBeLessThanOrEqual(10); });",
+    "file": "fixture.test.js",
+    "count": 1
+  },
+  {
+    "code": "test('deadline', () => { const start = Date.now(); const end = Date.now(); expect(start - end).toBeGreaterThan(-10); });",
+    "file": "fixture.test.js",
+    "count": 1
+  },
+  {
+    "code": "test('deadline', () => { vi.useFakeTimers({ toFake: [\"setInterval\"] }); expect(Date.now() - started).toBeLessThan(10); });",
+    "file": "fixture.test.js",
+    "count": 1
+  },
+  {
+    "code": "test('deadline', () => { vi.useFakeTimers(); vi.useRealTimers(); expect(Date.now() - started).toBeLessThan(10); });",
+    "file": "fixture.test.js",
+    "count": 1
+  },
+  {
+    "code": "test('delay', () => { expect(Date.now() - started).toBeGreaterThan(10); });",
+    "file": "fixture.test.js",
+    "count": 0
+  },
+  {
+    "code": "test('delay', () => { expect(Date.now() - started).toBeGreaterThanOrEqual(10); });",
+    "file": "fixture.test.js",
+    "count": 0
+  },
+  {
+    "code": "test('delay', () => { expect(Date.now() - started).not.toBeLessThan(10); });",
+    "file": "fixture.test.js",
+    "count": 0
+  },
+  {
+    "code": "test('size', () => { expect(total - used).toBeLessThan(10); });",
+    "file": "fixture.test.js",
+    "count": 0
+  },
+  {
+    "code": "test('delay', () => { expect(started - Date.now()).not.toBeGreaterThanOrEqual(0); });",
+    "file": "fixture.test.js",
+    "count": 0
+  },
+  {
+    "code": "test('delay', () => { expect(start - performance.now()).toBeLessThan(-10); });",
+    "file": "fixture.test.js",
+    "count": 0
+  },
+  {
+    "code": "test('delay', () => { const start = Date.now(); const end = Date.now(); expect(start - end).toBeLessThan(-10); });",
+    "file": "fixture.test.js",
+    "count": 0
+  },
+  {
+    "code": "test('delay', () => { const start = Date.now(); const end = Date.now(); expect(end - start).toBeGreaterThan(10); });",
+    "file": "fixture.test.js",
+    "count": 0
+  },
+  {
+    "code": "const start = Date.now(); test('x', () => { const end = Date.now(); expect(end - start).toBeLessThan(10); });",
+    "file": "fixture.test.js",
+    "count": 0
+  },
+  {
+    "code": "test('clock', () => { vi.useFakeTimers({ toFake: ['Date'] }); expect(Date.now() - started).toBeLessThan(10); });",
+    "file": "fixture.test.js",
+    "count": 0
+  },
+  {
+    "code": "test('clock', () => { vi.useFakeTimers({ toFake: clocks }); expect(Date.now() - started).toBeLessThan(10); });",
+    "file": "fixture.test.js",
+    "count": 0
+  },
+  {
+    "code": "test('clock', () => { vi.useRealTimers(); vi.useFakeTimers(); expect(Date.now() - started).toBeLessThan(10); });",
+    "file": "fixture.test.js",
+    "count": 0
+  },
+  {
+    "code": "beforeEach(() => vi.useFakeTimers()); afterEach(() => vi.useRealTimers()); test('clock', () => { expect(Date.now() - started).toBeLessThan(10); });",
+    "file": "fixture.test.js",
+    "count": 0
+  },
+  {
+    "code": "test('clock', () => { vi.useFakeTimers(); expect(Date.now() - started).toBeLessThan(10); vi.useRealTimers(); });",
+    "file": "fixture.test.js",
+    "count": 0
+  },
+  {
+    "code": "test('clock', () => { vi.useFakeTimers(); expect(Date.now() - started).toBeLessThan(10); });",
+    "file": "fixture.test.js",
+    "count": 0
+  },
+  {
+    "code": "beforeEach(() => vi.useFakeTimers()); test('clock', () => { expect(Date.now() - started).toBeLessThan(10); });",
+    "file": "fixture.test.js",
+    "count": 0
+  },
+  {
+    "code": "describe('clock', () => { beforeEach(() => vi.useFakeTimers()); test('x', () => { expect(Date.now() - started).toBeLessThan(10); }); });",
+    "file": "fixture.test.js",
+    "count": 0
+  },
+  {
+    "code": "const elapsed = Date.now() - started; test('x', () => { expect(elapsed).toBeLessThan(10); });",
+    "file": "fixture.test.js",
+    "count": 0
+  },
+  {
+    "code": "test('scope', () => { const elapsed = Date.now() - started; { const elapsed = 1; expect(elapsed).toBeLessThan(10); } });",
+    "file": "fixture.test.js",
+    "count": 0
+  },
+  {
+    "code": "test('fake', () => { vi.useFakeTimers(); }); test('real', () => { expect(Date.now() - started).toBeLessThan(10); });",
+    "file": "fixture.test.js",
+    "count": 1
+  },
+  {
+    "code": "expect(Date.now() - started).toBeLessThan(10);",
+    "file": "fixture.js",
+    "count": 0
+  }
+]

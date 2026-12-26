@@ -1,0 +1,107 @@
+[
+  {
+    "code": "await expect(navigator.clipboard.readText()).resolves.toBe('s_1');",
+    "file": "fixture.browser.test.tsx",
+    "count": 1
+  },
+  {
+    "code": "await expect.poll(async () => navigator.clipboard.readText()).toContain('checkout-api');",
+    "file": "fixture.browser.test.tsx",
+    "count": 1
+  },
+  {
+    "code": "const original = await navigator.clipboard.readText();",
+    "file": "fixture.browser.test.tsx",
+    "count": 1
+  },
+  {
+    "code": "await expect.poll(navigator.clipboard.readText).toBe('x');",
+    "file": "fixture.browser.test.tsx",
+    "count": 1
+  },
+  {
+    "code": "await globalThis.navigator.clipboard.readText();",
+    "file": "fixture.browser.test.tsx",
+    "count": 1
+  },
+  {
+    "code": "await window.navigator.clipboard.readText();",
+    "file": "fixture.browser.test.tsx",
+    "count": 1
+  },
+  {
+    "code": "await navigator['clipboard']['readText']();",
+    "file": "fixture.browser.test.tsx",
+    "count": 1
+  },
+  {
+    "code": "const clipboard = vi.spyOn(navigator.clipboard, 'writeText'); expect(clipboard).toHaveBeenCalledWith('s_1');",
+    "file": "fixture.browser.test.tsx",
+    "count": 0
+  },
+  {
+    "code": "await navigator.clipboard.writeText('example');",
+    "file": "fixture.browser.test.tsx",
+    "count": 0
+  },
+  {
+    "code": "await expect(clipboard.mock.results[0]?.value).resolves.toBeUndefined();",
+    "file": "fixture.browser.test.tsx",
+    "count": 0
+  },
+  {
+    "code": "await reader.readText();",
+    "file": "fixture.browser.test.tsx",
+    "count": 0
+  },
+  {
+    "code": "await navigator.readText();",
+    "file": "fixture.browser.test.tsx",
+    "count": 0
+  },
+  {
+    "code": "await other.clipboard.readText();",
+    "file": "fixture.browser.test.tsx",
+    "count": 0
+  },
+  {
+    "code": "await expect(navigator.clipboard.readText()).resolves.toBe('s_1');",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "await expect.poll(async () => navigator.clipboard.readText()).toContain('checkout-api');",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "const original = await navigator.clipboard.readText();",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "await expect.poll(navigator.clipboard.readText).toBe('x');",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "await globalThis.navigator.clipboard.readText();",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "await window.navigator.clipboard.readText();",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "await navigator['clipboard']['readText']();",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "import { vi } from \"vitest\"; vi.stubGlobal(\"fetch\", vi.fn());",
+    "file": "fixture.tsx",
+    "count": 0
+  }
+]

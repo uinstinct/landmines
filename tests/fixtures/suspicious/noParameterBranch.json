@@ -1,0 +1,147 @@
+[
+  {
+    "code": "it.for([true])('x', ({flag}) => { expect(value).not.toBe(flag ? 1 : 0); });",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "it.for(rows)('x', (row, { task }) => expect(task).toBe(row.mode ? 1 : 2));",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "test.each([true])('x', flag => { expect.poll(() => value).toBe((() => { if (flag) return 1; return 2; })()); });",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "test.each([[true, 1]])('x', (flag, other) => { expect(value).toBe(other ? 1 : 2); });",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "test.each([true])('x', flag => { expect(value).toBe(flag ? 1 : 2); });",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "test.each([[true]])('x', ([flag]) => { expect(value).resolves.toEqual(flag ? a : b); });",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "describe.each([true])('group', flag => { test('x', () => { expect.element(el).not.toHaveTextContent(flag ? 'a' : 'b'); }); });",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "test.concurrent.each([true])('x', function(flag = true) { expect(value).rejects.toEqual(flag ? a : b); });",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "test.each`flag\n${true}`('x', ({flag}) => { expect.soft(value).toBe(flag ? 1 : 2); });",
+    "file": "fixture.test.ts",
+    "count": 1
+  },
+  {
+    "code": "it.for([true])('x', ({flag}) => { expect(flag ? 1 : 2).not.toBe(0); });",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "test.each([true])('x', flag => { expect.poll(() => { if (flag) return 1; return 2; }).toBe(1); });",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "test.each([true])('x', flag => { expect((() => { switch(flag) { case true: return 1; default: return 2; } })()).toBe(1); });",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "test.each([true])('x', flag => { expect(flag ? formA : formB).toBeDefined(); });",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "it.for(rows)('x', (row, { task }) => expect(row).toBe(task.meta.mode ? 1 : 2));",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "test.for(rows)('x', (row, context) => { expect(row).toBe(context.task ? 1 : 2); });",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "test.each([{expected: 1}])('x', ({expected}) => { expect(value).toBe(expected); });",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "test.each([true])('x', flag => { const value = flag ? 1 : 2; expect(value).toBe(1); });",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "test.each([true])('x', flag => { if (flag) setup(); expect(value).toBe(1); });",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "test.each([true])('x', flag => { const fake = (flag) => expect(value).toBe(flag ? 1 : 2); });",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "test.each([true])('x', flag => { expect(value).toBe(other ? 1 : 2); });",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "test.each([true])('x', flag => { expect(value).toBe(object.flag ? 1 : 2); });",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "test('x', flag => { expect(value).toBe(flag ? 1 : 2); });",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "describe.each([true])('x', flag => { expect(value).toBe(flag ? 1 : 2); });",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "test.each([true])('x', flag => { expect.assertions(flag ? 1 : 2); });",
+    "file": "fixture.test.ts",
+    "count": 0
+  },
+  {
+    "code": "test.each([true])('x', flag => { expect(value).toBe(flag ? 1 : 2); });",
+    "file": "fixture.test.ts",
+    "count": 0,
+    "allow": {
+      "fixture.test.ts": 1
+    }
+  },
+  {
+    "code": "test.each([true])('x', flag => { expect(value).toBe(flag ? 1 : 2); });test.each([true])('x', flag => { expect(value).toBe(flag ? 1 : 2); });",
+    "file": "fixture.test.ts",
+    "count": 2,
+    "allow": {
+      "fixture.test.ts": 1
+    }
+  },
+  {
+    "code": "test('x', () => { expect(value).toBe(1); });",
+    "file": "fixture.test.ts",
+    "count": 1,
+    "stale": true,
+    "allow": {
+      "fixture.test.ts": 1
+    }
+  }
+]

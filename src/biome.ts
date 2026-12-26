@@ -7,12 +7,14 @@ import { parse as parseJsonc } from "jsonc-parser";
 import { z } from "zod";
 import { applyPaddingEdits } from "./padding-edits.js";
 import type { CheckOptions, Finding } from "./check.js";
+import { suspiciousPlugins } from "./native/suspicious-plugins.js";
 import { correctnessPlugins } from "./native/correctness-plugins.js";
 import { type RuleName, ruleRegistry } from "./registry.js";
 
 // Register one built plugin entry per implemented Native Rule.
 const nativePlugins: Partial<Record<RuleName, URL>> = {
   ...correctnessPlugins,
+  ...suspiciousPlugins,
 };
 
 const configurableNativePlugins = {
@@ -358,7 +360,6 @@ export async function runBiome(options: CheckOptions): Promise<BiomeCheck> {
   try {
     // Use Check’s root and validated options even when Biome runs in a nested scope.
     for (const [index, name] of [...enabled].entries()) {
-      if (!correctnessPlugins[name]) continue;
       const ruleOptions = options.settings.rules[name]!.options;
       const wrapper = join(temporary, `${name}.js`);
       await writeFile(wrapper, `

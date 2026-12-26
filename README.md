@@ -78,3 +78,32 @@ Stale allowances point to `landmines.config.js` and use the camelCase rule
 name. Biome supplies diagnostic locations and syntax errors. In particular,
 use a JSX-capable extension for JSX fixtures. Check matches Baseline verdicts
 and counts across the ported correctness cases.
+
+## Suspicious rules in Biome
+
+Check includes all nine Native Suspicious Rules in the `suspicious` and
+`recommended` presets. To run one directly in Biome or in your editor, list
+its plugin file under `plugins`, for example
+`./node_modules/biome-plugin-landmines/dist/native/suspicious/noTestDoubles.js`.
+Use the Biome name in settings and in suppressions such as
+`biome-ignore lint/plugin/noTestDoubles`.
+
+| Upstream rule | Biome rule |
+| --- | --- |
+| `no-clipboard-read-text` | `noClipboardReadText` |
+| `no-elapsed-time-bound` | `noElapsedTimeBound` |
+| `no-flake-masking` | `noFlakeMasking` |
+| `no-imported-mutation` | `noImportedMutation` |
+| `no-parameter-branch` | `noParameterBranch` |
+| `no-shared-signal` | `noSharedSignal` |
+| `no-styling-class-assertion` | `noStylingClassAssertion` |
+| `no-test-doubles` | `noTestDoubles` |
+| `no-unsignaled-poll` | `noUnsignaledPoll` |
+
+Check exercises 1,160 Baseline cases for these rules through the built CLI.
+Biome supplies diagnostic ranges and syntax errors. The parity suite uses
+`module.exports` for the upstream `vitest.config.cjs` case that used
+`export default`, so Check can exercise the rule on valid CommonJS.
+Stale allowance messages name the camelCase rule and point to
+`landmines.config.js`. Configure `noTestDoubles`'s `appFactories` and per-file
+`allow` counts in the rule options.
