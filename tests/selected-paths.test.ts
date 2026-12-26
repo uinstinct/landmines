@@ -67,3 +67,14 @@ test("a selected file gives the same allowlisted scripts and test folder verdict
     expect(verdicts(project, "test/nested").findings).toEqual(["testDirOnlyCrossFunctional test/a.test.ts:1:1"]);
   });
 });
+
+test("a selected file reports its broken package manifest as a parse error", () => {
+  withProject({
+    "landmines.config.js": settings({ packageScripts: "warn", packageExports: "error" }),
+    "package.json": '{"scripts":',
+    "src/a.ts": code,
+  }, (project) => {
+    expect(verdicts(project, "src/a.ts")).toMatchObject({ code: 1, findings: ["parse package.json"] });
+    expect(verdicts(project).findings[0]).toMatch(/^parse package\.json/);
+  });
+});

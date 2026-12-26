@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { registerHooks } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -28,8 +29,12 @@ export async function findProjectRoot(cwd: string): Promise<string> {
  */
 async function importSettings(file: string): Promise<unknown> {
   const url = pathToFileURL(file).href;
+  // Answering for this file directly also keeps a broken package.json from stopping Check.
   const hooks = registerHooks({
-    load: (target, context, nextLoad) => nextLoad(target, target === url ? { ...context, format: "module" } : context),
+    resolve: (specifier, context, next) =>
+      specifier === url ? { url, format: "module", shortCircuit: true } : next(specifier, context),
+    load: (target, context, next) =>
+      target === url ? { format: "module", source: readFileSync(file), shortCircuit: true } : next(target, context),
   });
   const host = globalThis as { module?: { exports?: unknown } };
   const module: { exports?: unknown } = {};

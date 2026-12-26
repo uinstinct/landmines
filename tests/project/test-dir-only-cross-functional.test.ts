@@ -105,3 +105,13 @@ test("test-dir-only-cross-functional holds an allowlist entry to its exact count
     "remove its testDirOnlyCrossFunctional allowlist entry",
   );
 });
+
+// The Baseline skips this file: its parser reads `<T>` as JSX and it treats the error as "no imports".
+test("reports a TypeScript unit test that uses generic arrow functions", () => {
+  const findings = checkLayout({
+    "package.json": '{"type":"module"}',
+    "src/route.ts": "export const route = 1;",
+    "test/arrow.test.ts": 'import { route } from "../src/route"; const same = <T>(value: T) => value; same(route);',
+  });
+  expect(findings.map(({ file }) => file)).toEqual(["test/arrow.test.ts"]);
+});

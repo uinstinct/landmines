@@ -102,9 +102,15 @@ export async function runProjectRules(
           if (seen.has(path) || ignored(setting.ignore) || ignored(setting.ignore, target)) continue;
           seen.add(path);
           if (existsSync(path)) {
-            rule.inspect({
-              cwd: options.root, options: [setting.options], report: reportFor(name, rule, setting),
-            }, path);
+            try {
+              rule.inspect({
+                cwd: options.root, options: [setting.options], report: reportFor(name, rule, setting),
+              }, path);
+            } catch (error) {
+              // Biome has not parsed a manifest that only a selected file leads to.
+              if (!(error instanceof SyntaxError)) throw error;
+              findings.push({ rule: "parse", severity: "error", file: target, message: error.message });
+            }
           }
         }
       }

@@ -39,7 +39,9 @@ export async function findBiome(root: string): Promise<string> {
   try {
     binary = createRequire(join(root, "package.json")).resolve("@biomejs/biome/bin/biome");
   } catch (error) {
-    if ((error as NodeJS.ErrnoException).code !== "MODULE_NOT_FOUND") throw error;
+    // A broken package.json is a finding for Check to report, so look for Biome beside this package instead.
+    const { code = "" } = error as NodeJS.ErrnoException;
+    if (!["MODULE_NOT_FOUND", "ERR_INVALID_PACKAGE_CONFIG"].includes(code)) throw error;
     try {
       binary = createRequire(import.meta.url).resolve("@biomejs/biome/bin/biome");
     } catch {

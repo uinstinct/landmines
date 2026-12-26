@@ -12,4 +12,5 @@ Biome plugins cannot read the filesystem, but 13 of upstream's 34 rules depend o
 
 - Plain `biome check` and editors show only the 21 native rules.
 - `biome-ignore` comments do not silence the 13 project rules; their exceptions live in the settings file.
+- `testFileNames` stays a Native Rule although Check passes it the package folders it found, because its verdict needs each file's path within its package. In a user's own Biome config the rule has only the file and the settings, so it takes the installation root as the package.
 - Upstream fixes to the 13 rules can be copied over almost unchanged.

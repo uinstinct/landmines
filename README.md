@@ -18,8 +18,8 @@ npm exec -- landmines check --json
 If the project needs Biome, also install it with
 `npm install -D @biomejs/biome@^2.6.12`.
 
-Add Landmines to the existing lint command. For a project that already
-runs `biome check` can use the following script.
+Add Landmines to the existing lint command. A project that already runs
+`biome check` can use the following script.
 
 ```json
 {
@@ -53,24 +53,35 @@ landmines check [paths...] [--json] [--fix]
 - With no paths, Check covers the repository using Biome's file selection,
   including nested configurations and Git ignore rules when enabled. Run
   `landmines check packages/app --json` to narrow the selection. A Project
-  Rule can report on a related file outside the selected paths.
+  Rule can report on a related file outside the selected paths. Rules about
+  a whole folder count every covered file in it, so a selected file gives
+  the same verdict as a full Check.
+- Check keeps your Biome file selection, version control, parser and override
+  settings. It ignores `linter.enabled`, including in overrides, nested
+  configs and language sections such as `javascript.linter`. To leave files
+  out, use `files.includes` or `linter.includes`.
 - Text is the default. With `--json`, stdout contains one object with
   `summary.errors`, `summary.warnings` and `findings`. Each finding has a
   `rule`, `severity`, `message` and repository-relative `file`, plus
-  `line` and `column` when available.
+  `line` and `column` when available. Besides rule names, `rule` can be
+  `parse` for a syntax error or `unchecked` for a file over Biome's
+  `files.maxSize`. Both are errors. Anything the settings file prints goes to
+  stderr.
 - `--fix` applies the safe whitespace edits from
   `paddingBetweenStatements` and reports the remaining findings.
 
 | Exit | Meaning |
 | --- | --- |
 | 0 | Check completed without errors. Warnings pass. |
-| 1 | Check reported an error-level finding or a parse error. |
+| 1 | Check reported an error-level finding, a parse error or an unchecked file. |
 | 2 | Check failed to run. Read stderr for the cause. |
 
 ## Settings
 
 Put `landmines.config.js` at the repository root. Export a plain JavaScript
 object that Biome can load, using literals and no Node APIs or imports.
+`export default` and `module.exports` both work, whatever `type` your
+`package.json` has.
 
 ```js
 export default {
@@ -89,8 +100,14 @@ The other presets are `correctness`, `suspicious`, `pedantic`, `style`,
 Individual overrides accept `"off"`, `"warn"`, `"error"` or
 `[severity, options]`. Each Project Rule accepts `ignore` globs against
 repository-relative paths. Use the Landmines names below in settings.
-Invalid settings, including rules unavailable in your installed release,
-cause exit 2.
+An `ignore` pattern also matches files and folders that start with a dot.
+Invalid settings cause exit 2.
+
+In a package with `"type": "commonjs"`, which `npm init -y` can write, your
+own `biome check` parses `.js` files as scripts and reports `export default`
+in `landmines.config.js` as a syntax error. Write `module.exports = { ... }`
+there, or exclude the file in your Biome config. `landmines check` accepts
+either.
 
 ## Native Rules in Biome and editors
 
@@ -187,8 +204,9 @@ coverage and options you want and disable the other in its settings.
 
 ## Differences from Baseline 0.5.0
 
-- Names are camelCase. Messages about stale allowances and fixed sleeps
-  refer to the corresponding Landmines rule and `landmines.config.js`.
+- Rule names are camelCase, in settings and in every message. For example, a
+  stale allowance says to lower the `maxFilesPerDirectory` entry where
+  upstream says `max-files-per-directory`.
 - Biome supplies syntax diagnostics and Native Rule locations. Use JSX-capable
   extensions for JSX and valid CommonJS syntax in `.cjs` files. The parity
   suite uses `module.exports` for the Baseline's CommonJS Vitest config case.
@@ -196,6 +214,14 @@ coverage and options you want and disable the other in its settings.
   Oxlint ignore settings. Findings for related files such as manifests or
   workflow scripts point to those files directly. Use settings for Project
   Rule exceptions.
+- `testDirOnlyCrossFunctional` and `colocatedTests` also check `.ts` files that
+  use generic arrow functions such as `<T>(value: T) => value`. Upstream's
+  parser reads `<T>` as JSX, fails, and skips the file without a report.
+- Native Rules check the script that Biome checks in a Vue, Svelte or Astro
+  file. Unless `html.experimentalFullSupportEnabled` is on, that is the first
+  script block or the Astro frontmatter. Project Rules check every script
+  block. Rules that select files by name, such as `maxExportsPerModule`,
+  leave these files out, as upstream does.
 - `noComments` accepts Biome suppression directives alongside the Baseline
   directives.
 - `testFileNames` uses the nearest package manifest during Check. Direct Biome
