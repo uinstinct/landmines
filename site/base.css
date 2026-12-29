@@ -1,0 +1,22 @@
+@font-face{font-family:Display;src:url(fonts/display.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:Sans;src:url(fonts/sans.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Mono;src:url(fonts/mono.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Mono;src:url(fonts/mono-bold.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--orange:#ffb454;--hot:#ff6a13;--green:#25c05a;--night:#14171c;--sand:#f3e3c3;--ink-dark:#1b1410;--paper:#fff8ea}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font:500 18px/1.5 Sans,system-ui,sans-serif;background:var(--orange);-webkit-font-smoothing:antialiased}
+[data-living]{--bg:var(--orange);--ink-on-light:var(--ink-dark);--ink-on-dark:var(--paper);--cards-z:4}
+h1,h2,h3{font-family:Display,Impact,sans-serif;font-weight:900;text-transform:uppercase;line-height:.88;letter-spacing:-.01em;text-wrap:balance}
+p{text-wrap:pretty}a{color:inherit;text-underline-offset:4px}
+code,pre{font-family:Mono,ui-monospace,monospace}
+.hide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.fill{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:0 5vw}
+.skip{position:fixed;left:16px;top:-60px;z-index:99;background:var(--ink-dark);color:var(--paper);padding:10px 18px;border-radius:8px}.skip:focus{top:16px}
+:focus-visible{outline:3px solid #2f7bff;outline-offset:4px;border-radius:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border:0;border-radius:14px;background:var(--ink-dark);color:var(--paper);font:700 18px/1 Sans,sans-serif;text-decoration:none;cursor:pointer;transition:transform .5s cubic-bezier(.2,1.6,.3,1)}
+.btn:hover{transform:scale(1.04)}.btn:active{transform:scale(.96);transition-duration:.1s}
+.btn.hot{background:var(--hot);color:#1b0d02}
+.pill{left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:var(--paper);color:var(--ink-dark);border-radius:18px;padding:7px 7px 7px 20px;box-shadow:0 14px 34px rgba(40,20,0,.28);font-weight:650;font-size:16px;white-space:nowrap;transition:transform .7s cubic-bezier(.2,1.2,.35,1),opacity .3s}
+.pill [data-status-text]{min-width:6.4em}.pill .btn{min-height:44px;font-size:16px;padding:0 18px;border-radius:12px}.pill.is-empty{transform:translate(-50%,90px);opacity:0;visibility:hidden}
+@media(max-width:760px){body{font-size:17px}}
