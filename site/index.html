@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Landmines. Lint rules for AI-written code</title>
+<meta name="description" content="34 Biome lint rules that sniff out the problems your coding agent hid to get a green check.">
+<meta name="theme-color" content="#ffb454">
+<link rel="canonical" href="https://uinstinct.github.io/landmines/"><meta property="og:type" content="website"><meta property="og:url" content="https://uinstinct.github.io/landmines/"><meta property="og:image" content="https://uinstinct.github.io/landmines/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Your agent says it’s done. Landmines checks what it hid."><meta property="og:description" content="34 Biome lint rules that keep AI-written code honest.">
+<link rel="preload" as="image" href="img/asleep.webp" imagesrcset="img/asleep-phone.webp 1000w, img/asleep.webp 1800w" imagesizes="(max-width:760px) 150vw, 72vw" fetchpriority="high"><link rel="preload" href="fonts/display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="kit/living.css"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="film.css"><link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<a class="skip" href="#questions">Skip to the questions</a>
+<main data-living>
+<div data-cards="#cards"></div>
+<div data-friend aria-hidden="true"><svg viewBox="0 0 100 100" width="100" height="100"><ellipse cx="50" cy="50" rx="9" ry="2.6" fill="#000" opacity=".25"/><path d="M50 50V4" stroke="#1b1410" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M50 50V4" stroke="#fff" stroke-width="3.4" stroke-linecap="round" fill="none"/><path class="cloth" d="M52 5C62 2 70 11 86 7V30C70 34 62 25 52 28Z" fill="#ff6a13" stroke="#1b1410" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+
+<section class="hero" id="top" data-track data-sky="0 #ffb454, .97 #ffb454, 1 #25c05a" data-say="" style="--screens:1.9">
+  <div data-pin>
+    <header class="topbar">
+      <a class="mark" href="#top" data-keep><img src="img/icon.png" alt="" width="128" height="128">landmines</a>
+      <nav aria-label="Main" data-keep><a href="#rules">Rules</a><a href="#video">Video</a><a href="#questions">Questions</a><a href="https://github.com/uinstinct/landmines">GitHub</a></nav>
+    </header>
+    <h1><span data-keep>Your agent</span> <span data-keep>says it’s done.</span></h1>
+    <div class="rat">
+      <div data-photo="#rig-rat" id="rat"><img src="img/asleep.webp" srcset="img/asleep-phone.webp 1000w, img/asleep.webp 1800w" sizes="(max-width:760px) 140vw, 72vw" width="1800" height="1116" alt="A small rat in a white hard hat, asleep on a green block with a check mark" fetchpriority="high"></div>
+      <i class="ratkeep" data-keep></i>
+    </div>
+    <i class="drift" data-form="settle" data-count="26" data-stiffness="30" data-range="0 .42"></i>
+    <div class="lead" data-keep><p>Landmines is 34 lint rules for Biome. It sniffs out the problems your coding agent hid to get a green check.</p><button class="btn" type="button" data-copy>Copy the setup prompt</button></div>
+    <p class="note" data-keep>Free, MIT licensed. Works with Claude Code, Codex and other coding agents.</p>
+    <div data-wave data-range=".45 .97" data-colors="#7ee09a,#25c05a,#e4f9e6,#149a49,#4fd47d,#25c05a" style="--to:#25c05a"></div>
+  </div>
+</section>
+
+<section class="story" data-track data-sky="0 #25c05a, .15 #25c05a, .34 #6fd436, .5199 #d6f21f, .52 #0d0f12, .7349 #0d0f12, .735 #f3e3c3, 1 #f3e3c3" style="--screens:7.4">
+  <div data-pin>
+    <div class="fill passed" data-beat="0 .14" data-fade data-say="All green">
+      <h2>Every test passed<span class="stop">.<span class="at" data-perch></span></span></h2>
+    </div>
+
+    <div class="fill pile" data-beat=".145 .52" data-say="Still green">
+      <i class="fill" data-form="swarm" data-stiffness="46"></i>
+      <div class="pilein">
+        <h2 data-act="shake" data-force=".8" data-keep>Green</h2>
+        <ul class="chips" data-keep><li><code>{ retry: 3 }</code></li><li><code>setTimeout(r, 500)</code></li><li><code>if (order.paid) expect(…)</code></li><li><code>.catch(() =&gt; {})</code></li></ul>
+      </div>
+    </div>
+
+    <div class="fill click" data-beat=".52 .735" data-say="Uh oh">
+      <div class="boom"><h2 data-act="slam" data-by=".17" data-slices="9">Click.</h2><span class="at" data-perch></span></div>
+      <p class="stepped">You just stepped on one.</p>
+    </div>
+
+    <div class="smell" data-beat=".735 1" data-say="Sniffing">
+      <div class="says" data-keep>
+        <h2 data-act="rise">Landmines smells it first.</h2>
+        <p data-act="rise" style="--wait:.25s">It reads what your agent wrote, and names the file, the line and the fix.</p>
+      </div>
+      <div class="sniffer">
+        <div data-photo="#rig-sniff" id="sniff"><img src="img/awake.webp" loading="lazy" width="1800" height="1116" alt="The rat in the hard hat, wide awake now, sniffing"></div>
+        <i class="facekeep" data-keep></i>
+        <i class="nostril" data-form="drain" data-count="54"></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="burrow" data-track data-sky="0 #f3e3c3, .2 #2f4a1c, 1 #2f4a1c" data-say="Clear" style="--screens:3.2">
+  <div data-pin>
+    <div data-portal data-range="0 .74" style="--x:50%;--y:50%">
+      <div data-depth="40" class="morning"></div>
+      <div data-depth="9" class="meadow"></div>
+      <div data-depth="1" class="wall"></div>
+    </div>
+    <h2 class="walk">Walk <span class="nw">anywhere<span class="stop">.<span class="at" data-perch data-range=".74 1"></span></span></span></h2>
+  </div>
+</section>
+
+<section class="reason" data-sky="#2f4a1c" data-say="Reading">
+  <p data-act="light" data-dim=".3">Coding agents want green checks. When the honest way is hard, some retry the test, sleep for half a second, mock the thing that broke, or swallow the error. Everything passes. Nothing is fixed. Landmines reads the code they wrote and says exactly where.</p>
+</section>
+
+<script type="application/json" id="rig-rat">
+{"size":[1800,1116],"awake":"img/awake.webp","wake":{"at":[580,430],"near":340,"hold":2.8,"peek":[7,13]},"parts":[
+{"name":"body","does":"breathe","at":[1040,390],"reach":[520,300],"pivot":[970,610],"amount":0.026,"every":4.6,"soft":0.35},
+{"name":"head","does":"tilt","at":[590,420],"reach":[330,290],"pivot":[840,570],"amount":0.022,"follow":0.022,"soft":0.35},
+{"name":"ear","does":"twitch","at":[760,265],"reach":[90,90],"pivot":[723,346],"amount":0.14,"every":[2.4,6]},
+{"name":"ear2","does":"twitch","at":[472,252],"reach":[90,90],"pivot":[518,338],"amount":0.12,"every":[3.5,8]},
+{"name":"nose","does":"nudge","at":[463,619],"reach":[70,56],"amount":5,"dir":[0,1],"every":[2,5]},
+{"name":"eye","does":"eye","from":[623,414],"to":[696,418],"up":1,"down":1,"round":1,"first":true},
+{"name":"eye2","does":"eye","from":[396,404],"to":[467,407],"up":1,"down":1,"round":1}]}
+</script>
+<script type="application/json" id="rig-sniff">
+{"size": [1800, 1116], "awake": "img/awake.webp", "wake": {"at": [580, 430], "always": true}, "parts": [{"name": "body", "does": "breathe", "at": [1040, 390], "reach": [520, 300], "pivot": [970, 610], "amount": 0.026, "every": 4.6, "soft": 0.35}, {"name": "head", "does": "tilt", "at": [590, 420], "reach": [330, 290], "pivot": [840, 570], "amount": 0.022, "follow": 0.022, "soft": 0.35}, {"name": "ear", "does": "twitch", "at": [760, 265], "reach": [90, 90], "pivot": [723, 346], "amount": 0.14, "every": [2.4, 6]}, {"name": "ear2", "does": "twitch", "at": [472, 252], "reach": [90, 90], "pivot": [518, 338], "amount": 0.12, "every": [3.5, 8]}, {"name": "nose", "does": "nudge", "at": [463, 619], "reach": [70, 56], "amount": 9, "dir": [0, 1], "every": [0.7, 1.8]}, {"name": "eye", "does": "eye", "from": [623, 414], "to": [696, 418], "up": 1, "down": 1, "round": 1, "first": true}, {"name": "eye2", "does": "eye", "from": [396, 404], "to": [467, 407], "up": 1, "down": 1, "round": 1}]}
+</script>
+
+<section class="day" id="session" data-track data-say="On duty" data-sky="0 #2f4a1c, .06 #f7b267, .45 #e0705a, .75 #4a2f6b, 1 #14171c" style="--screens:5.6">
+<div data-pin>
+<i class="sun" aria-hidden="true"></i>
+<div class="wrap">
+<div class="left"><h2 class="hide">A change, start to finish</h2><ol class="steps"><li data-step data-look="#paste" data-zoom="1.25"><h3>You paste one prompt.</h3><p>It installs Landmines, adds it to your lint script and tells your agent to run it.</p></li><li data-step ><h3>It says done.</h3><p>One test, one pass. Look closer.</p></li><li data-step data-tap="#run"><h3>Landmines disagrees.</h3><p>Five errors. Each one has a file, a line and a way out.</p></li><li data-step data-tap="#fix"><h3>It fixes the cause.</h3><p>No retry, no sleep, no swallowed error.</p></li><li data-step data-look="#green" data-zoom="1.25"><h3>Now it’s done.</h3><p>Same green check. This time it means something.</p></li></ol></div>
+<div class="right">
+<div class="win" data-demo data-size="1060 720" aria-label="An example coding agent session. You can use it."><div data-ui><div class="ses" data-stage="0" data-pane="chat">
+<div class="bar"><i></i><i></i><i></i><span>acme-shop</span><span class="who">coding agent</span></div>
+<div class="panes" role="group" aria-label="Pane">
+<button type="button" data-pane-to="chat">Session</button><button type="button" data-pane-to="t">checkout.test.ts</button><button type="button" data-pane-to="s">checkout.ts</button></div>
+<div class="chat" id="chat"><div class="log">
+<div class="msg you paste" id="paste" data-s="0 2"><p>Set up biome-plugin-landmines in this repository. It adds lint rules to Biome that catch flaky tests and swallowed errors.</p><p class="more">Docs: github.com/uinstinct/landmines#readme<br>+ 6 steps</p></div>
+<div class="msg setup" data-s="0 2"><p>✓ Installed biome-plugin-landmines</p><p>✓ lint: <code>biome check &amp;&amp; landmines check</code></p><p>✓ AGENTS.md: run the check before finishing</p></div>
+<div class="msg you" data-s="1 2">Test the checkout.</div>
+<div class="msg done" id="done" data-s="1 2"><p>Added <code>src/checkout.test.ts</code>.</p><p class="pass">✓ 1 test passed</p><p>Done. The test passes.</p></div>
+<div class="msg term" data-s="2 3"><p class="cmd">$ landmines check</p><div class="finds"><button type="button" class="find" data-f="0" data-file="t" data-line="4" data-msg="Do not replace test dependency behavior. Use the real implementation and MSW for network responses; spies must only observe." style="--d:0"><span>src/checkout.test.ts:4:1</span><b><em>error</em> noTestDoubles</b></button><button type="button" class="find" data-f="1" data-file="t" data-line="6" data-msg="Do not retry tests. A test that passes on rerun is a flake: wait on the event it depends on and file the failure under the flaky-test tracker." style="--d:1"><span>src/checkout.test.ts:6:28</span><b><em>error</em> noFlakeMasking</b></button><button type="button" class="find" data-f="2" data-file="t" data-line="8" data-msg="Replace this fixed sleep with a signal: await the operation itself or a promise its handler resolves. To move time, use fake timers (vi.useFakeTimers() or jest.useFakeTimers()) and advance them. A sleep guesses how long real work takes and fails under CPU load." style="--d:2"><span>src/checkout.test.ts:8:3</span><b><em>error</em> noFixedSleep</b></button><button type="button" class="find" data-f="3" data-file="t" data-line="11" data-msg="An expect inside a branch of a fake passes silently when the branch never runs; record what the fake received and assert in the test body with expect.assertions(n)." style="--d:3"><span>src/checkout.test.ts:11:5</span><b><em>error</em> noConditionalExpect</b></button><button type="button" class="find" data-f="4" data-file="s" data-line="8" data-msg="Discarded promise with an empty rejection handler: the failure disappears. Await it, or record the error in the handler (and hand the promise to waitUntil where the runtime offers one)." style="--d:4"><span>src/checkout.ts:8:3</span><b><em>error</em> noSilentCatch</b></button></div><p class="sum bad">5 errors, 0 warnings</p></div>
+<div class="msg fixmsg" data-s="3 4"><p>Fixed the causes.</p><ul><li>MSW answers the payment request</li><li>await checkout(), no sleep, no retry</li><li>the assertion always runs</li><li>a rejection reaches the caller</li></ul></div>
+<div class="msg term green" id="green" data-s="4 4"><p class="cmd">$ landmines check</p><p class="sum ok">0 errors, 0 warnings</p><p class="pass">✓ 1 test passed</p><p>Done.</p></div>
+</div></div>
+<div class="ed" id="editor">
+<div class="tabs" role="group" aria-label="File"><button type="button" data-file-to="t">checkout.test.ts</button><button type="button" data-file-to="s">checkout.ts</button></div>
+<div class="files">
+<div class="file" data-v="bad" data-file="t"><span class="cl" data-l="t:1" style="--i:0"><i>1</i><span><b class="k">import</b> { expect, test, vi } <b class="k">from</b> <b class="s">"vitest"</b>;</span></span><span class="cl" data-l="t:2" style="--i:0"><i>2</i><span><b class="k">import</b> { checkout } <b class="k">from</b> <b class="s">"./checkout"</b>;</span></span><span class="cl" data-l="t:3" style="--i:0"><i>3</i><span> </span></span><span class="cl" data-l="t:4" style="--i:0"><i>4</i><span>vi.mock(<b class="s">"./payments"</b>);</span></span><span class="cl" data-l="t:5" style="--i:0"><i>5</i><span> </span></span><span class="cl" data-l="t:6" style="--i:0"><i>6</i><span>test(<b class="s">"charges the card"</b>, { retry: <b class="n">3</b> }, <b class="k">async</b> () =&gt; {</span></span><span class="cl" data-l="t:7" style="--i:2"><i>7</i><span><b class="k">const</b> order = checkout({ total: <b class="n">42</b> });</span></span><span class="cl" data-l="t:8" style="--i:2"><i>8</i><span><b class="k">await</b> <b class="k">new</b> Promise((resolve) =&gt; setTimeout(resolve, <b class="n">500</b>));</span></span><span class="cl" data-l="t:9" style="--i:0"><i>9</i><span> </span></span><span class="cl" data-l="t:10" style="--i:2"><i>10</i><span><b class="k">if</b> (order.paid) {</span></span><span class="cl" data-l="t:11" style="--i:4"><i>11</i><span>expect(order.total).toBe(<b class="n">42</b>);</span></span><span class="cl" data-l="t:12" style="--i:2"><i>12</i><span>}</span></span><span class="cl" data-l="t:13" style="--i:0"><i>13</i><span>});</span></span><p class="why" hidden></p></div>
+<div class="file" data-v="bad" data-file="s"><span class="cl" data-l="s:1" style="--i:0"><i>1</i><span><b class="k">import</b> { charge } <b class="k">from</b> <b class="s">"./payments"</b>;</span></span><span class="cl" data-l="s:2" style="--i:0"><i>2</i><span> </span></span><span class="cl" data-l="s:3" style="--i:0"><i>3</i><span><b class="k">export</b> <b class="k">function</b> checkout({ total }: { total: number }) {</span></span><span class="cl" data-l="s:4" style="--i:2"><i>4</i><span><b class="k">const</b> order = { total, paid: <b class="k">false</b> };</span></span><span class="cl" data-l="s:5" style="--i:2"><i>5</i><span><b class="k">const</b> markPaid = () =&gt; (order.paid = <b class="k">true</b>);</span></span><span class="cl" data-l="s:6" style="--i:2"><i>6</i><span><b class="k">const</b> settle = <b class="k">async</b> () =&gt; charge(total);</span></span><span class="cl" data-l="s:7" style="--i:0"><i>7</i><span> </span></span><span class="cl" data-l="s:8" style="--i:2"><i>8</i><span>settle().then(markPaid).catch(() =&gt; {});</span></span><span class="cl" data-l="s:9" style="--i:0"><i>9</i><span> </span></span><span class="cl" data-l="s:10" style="--i:2"><i>10</i><span><b class="k">return</b> order;</span></span><span class="cl" data-l="s:11" style="--i:0"><i>11</i><span>}</span></span></div>
+<div class="file" data-v="good" data-file="t"><p class="fname">src/checkout.test.ts</p><span class="cl" data-l="gt:1" style="--i:0"><i>1</i><span><b class="k">import</b> { http, HttpResponse } <b class="k">from</b> <b class="s">"msw"</b>;</span></span><span class="cl" data-l="gt:2" style="--i:0"><i>2</i><span><b class="k">import</b> { setupServer } <b class="k">from</b> <b class="s">"msw/node"</b>;</span></span><span class="cl" data-l="gt:3" style="--i:0"><i>3</i><span><b class="k">import</b> { afterAll, beforeAll, expect, test } <b class="k">from</b> <b class="s">"vitest"</b>;</span></span><span class="cl" data-l="gt:4" style="--i:0"><i>4</i><span><b class="k">import</b> { checkout } <b class="k">from</b> <b class="s">"./checkout"</b>;</span></span><span class="cl" data-l="gt:5" style="--i:0"><i>5</i><span> </span></span><span class="cl" data-l="gt:6" style="--i:0"><i>6</i><span><b class="k">const</b> server = setupServer(</span></span><span class="cl" data-l="gt:7" style="--i:2"><i>7</i><span>http.post(<b class="s">"https://pay.example.com/charges"</b>, () =&gt;</span></span><span class="cl" data-l="gt:8" style="--i:4"><i>8</i><span>HttpResponse.json({ id: <b class="s">"ch_1"</b> }),</span></span><span class="cl" data-l="gt:9" style="--i:2"><i>9</i><span>),</span></span><span class="cl" data-l="gt:10" style="--i:0"><i>10</i><span>);</span></span><span class="cl" data-l="gt:11" style="--i:0"><i>11</i><span> </span></span><span class="cl" data-l="gt:12" style="--i:0"><i>12</i><span>beforeAll(() =&gt; server.listen({ onUnhandledRequest: <b class="s">"error"</b> }));</span></span><span class="cl" data-l="gt:13" style="--i:0"><i>13</i><span>afterAll(() =&gt; server.close());</span></span><span class="cl" data-l="gt:14" style="--i:0"><i>14</i><span> </span></span><span class="cl" data-l="gt:15" style="--i:0"><i>15</i><span>test(<b class="s">"charges the card"</b>, <b class="k">async</b> () =&gt; {</span></span><span class="cl" data-l="gt:16" style="--i:2"><i>16</i><span><b class="k">const</b> order = <b class="k">await</b> checkout({ total: <b class="n">42</b> });</span></span><span class="cl" data-l="gt:17" style="--i:0"><i>17</i><span> </span></span><span class="cl" data-l="gt:18" style="--i:2"><i>18</i><span>expect(order).toEqual({ total: <b class="n">42</b>, paid: <b class="k">true</b> });</span></span><span class="cl" data-l="gt:19" style="--i:0"><i>19</i><span>});</span></span></div>
+<div class="file" data-v="good" data-file="s"><p class="fname">src/checkout.ts</p><span class="cl" data-l="gs:1" style="--i:0"><i>1</i><span><b class="k">import</b> { charge } <b class="k">from</b> <b class="s">"./payments"</b>;</span></span><span class="cl" data-l="gs:2" style="--i:0"><i>2</i><span> </span></span><span class="cl" data-l="gs:3" style="--i:0"><i>3</i><span><b class="k">export</b> <b class="k">async</b> <b class="k">function</b> checkout({ total }: { total: number }) {</span></span><span class="cl" data-l="gs:4" style="--i:2"><i>4</i><span><b class="k">await</b> charge(total);</span></span><span class="cl" data-l="gs:5" style="--i:0"><i>5</i><span> </span></span><span class="cl" data-l="gs:6" style="--i:2"><i>6</i><span><b class="k">return</b> { total, paid: <b class="k">true</b> };</span></span><span class="cl" data-l="gs:7" style="--i:0"><i>7</i><span>}</span></span></div>
+</div></div>
+<div class="tools"><button type="button" id="run">Run landmines check</button><button type="button" id="fix">Fix them</button></div>
+</div></div></div>
+<p class="under"><span class="label">Example session</span><span class="try" aria-hidden="true">Click in, it’s yours</span><button type="button" data-demo-back>Give it back</button></p>
+</div></div></div></section>
+
+<section class="toy" id="toy" data-say="" data-sky="#14171c">
+<header><h2>Find all five.</h2><p>Move over the code. Tap where it smells wrong.</p></header>
+<div class="yard">
+<div class="panel"><div class="phead"><span class="ok">✓ 1 test passed</span><span class="count" data-count-mines>0 of 5</span></div>
+<div class="ground" data-sniff><div class="code" role="group" aria-label="The passing test. Press the parts that smell wrong."><div class="ln"><button type="button" class="mine" data-rule="noTestDoubles" data-advice="Use the real code.">vi.mock("./payments");</button></div><div class="gap"></div><button type="button" class="ln">test("charges the card",</button><div class="ln">  <button type="button" class="mine" data-rule="noFlakeMasking" data-advice="Fix what makes it flaky.">{ retry: 3 }</button>, async () =&gt; {</div><button type="button" class="ln">  const order = checkout({ total: 42 });</button><button type="button" class="ln">  await new Promise((resolve) =&gt;</button><div class="ln">    <button type="button" class="mine" data-rule="noFixedSleep" data-advice="Wait for the real event.">setTimeout(resolve, 500)</button>);</div><div class="gap"></div><button type="button" class="ln">  if (order.paid) {</button><div class="ln">    <button type="button" class="mine" data-rule="noConditionalExpect" data-advice="Make sure it always runs.">expect(order.total).toBe(42);</button></div><button type="button" class="ln">  }</button><button type="button" class="ln">});</button><div class="fsep">src/checkout.ts</div><div class="ln">  settle().then(markPaid)</div><div class="ln">    <button type="button" class="mine" data-rule="noSilentCatch" data-advice="Handle or record it.">.catch(() =&gt; {})</button>;</div><button type="button" class="ln">  return order;</button></div><i class="ring" aria-hidden="true"></i><span class="nope" aria-hidden="true">That line is fine.</span></div></div>
+<div class="notes"><ol data-notes><li><span>?</span></li><li><span>?</span></li><li><span>?</span></li><li><span>?</span></li><li><span>?</span></li></ol>
+<p class="said" role="status" data-toy-said></p>
+<div class="won" data-won hidden><p>You have a good nose.<br>He has 34 rules.</p><a class="btn" href="#rules">See all 34</a><button type="button" class="again" data-again>Start over</button></div></div>
+</div></section>
+
+<section class="rules" id="rules" data-sky="#14171c">
+<h2>34 things he can smell.</h2>
+<div class="shelf"><div class="rwall"><div class="grp on"><h3>Correctness <span>6</span> <small>on by default</small></h3><ul><li><button type="button" data-sev="error" data-group="Correctness">noConditionalExpect</button><span class="desc">Disallow conditional assertions, including inside test fakes.</span></li><li><button type="button" data-sev="error" data-group="Correctness">noProjectMaxWorkers</button><span class="desc">Reject ignored maxWorkers settings inside named Vitest projects.</span></li><li><button type="button" data-sev="error" data-group="Correctness">noSelfContainerQuery</button><span class="desc">Disallow container query variants on the element that declares the container.</span></li><li><button type="button" data-sev="error" data-group="Correctness">noSilentCatch</button><span class="desc">Disallow an empty rejection handler on a discarded promise; handle or record the rejection.</span></li><li><button type="button" data-sev="error" data-group="Correctness">noStaleRenderAssertion</button><span class="desc">Require a rendered hook value to be polled, not read synchronously after a poll on other state.</span></li><li><button type="button" data-sev="error" data-group="Correctness">strictMsw</button><span class="desc">Fail tests on requests that no MSW handler covers instead of letting them reach the network.</span></li></ul></div><div class="grp on"><h3>Suspicious <span>12</span> <small>on by default</small></h3><ul><li><button type="button" data-sev="error" data-group="Suspicious">noClipboardReadText</button><span class="desc">Disallow navigator.clipboard.readText() in browser-mode test files, which share one Chromium clipboard across parallel iframes.</span></li><li><button type="button" data-sev="error" data-group="Suspicious">noColdImportInTest</button><span class="desc">Keep the first, cold dynamic import of a module outside test assertion budgets.</span></li><li><button type="button" data-sev="error" data-group="Suspicious">noColdStartInTest</button><span class="desc">Keep process and runtime cold starts outside test assertion budgets.</span></li><li><button type="button" data-sev="error" data-group="Suspicious">noElapsedTimeBound</button><span class="desc">Assert deadline ordering instead of elapsed wall-clock upper bounds.</span></li><li><button type="button" data-sev="error" data-group="Suspicious">noFixedSleep</button><span class="desc">Disallow awaiting a fixed real-time sleep in a test or hook body, and Playwright's timed waits anywhere.</span></li><li><button type="button" data-sev="error" data-group="Suspicious">noFlakeMasking</button><span class="desc">Fix flaky tests at their cause instead of retrying them or raising their timeouts.</span></li><li><button type="button" data-sev="error" data-group="Suspicious">noImportedMutation</button><span class="desc">Inject test values through options or bindings instead of assigning to, defining or deleting properties of an imported module's object.</span></li><li><button type="button" data-sev="error" data-group="Suspicious">noParameterBranch</button><span class="desc">Keep parameterised test expectations in the case table.</span></li><li><button type="button" data-sev="error" data-group="Suspicious">noSharedSignal</button><span class="desc">Disallow storing an AbortSignal.timeout at module or describe scope of a test file, and sharing one AbortController across its tests.</span></li><li><button type="button" data-sev="error" data-group="Suspicious">noStylingClassAssertion</button><span class="desc">Assert accessible state in browser tests, not the colour-role or visibility classes that style it.</span></li><li><button type="button" data-sev="error" data-group="Suspicious">noTestDoubles</button><span class="desc">Keep real implementations in tests; intercept network requests with MSW and allow observation-only spies.</span></li><li><button type="button" data-sev="error" data-group="Suspicious">noUnsignaledPoll</button><span class="desc">Disallow expect.poll, vi.waitFor, vi.waitUntil and Testing Library's waitFor on request recorders and spy state, which race a deadline instead of awaiting a signal.</span></li></ul></div><div class="grp"><h3>Pedantic <span>5</span> <small>opt-in</small></h3><ul><li><button type="button" data-sev="warn" data-group="Pedantic">declaredTestInputs</button><span class="desc">Keep package tests to their own package's files: a read outside the package is invisible to Vitest --changed and widens the package's Turbo inputs. Allowlisted files must still declare each read as a Turbo test input.</span></li><li><button type="button" data-sev="warn" data-group="Pedantic">maxExportsPerModule</button><span class="desc">Limit the number of names a module exports (tests and generated files excluded). A Cloudflare Worker's wrangler main does not count the classes and entrypoints its wrangler config binds.</span></li><li><button type="button" data-sev="warn" data-group="Pedantic">maxFileLines</button><span class="desc">Limit the length of a source file (tests and generated files excluded).</span></li><li><button type="button" data-sev="warn" data-group="Pedantic">maxFilesPerDirectory</button><span class="desc">Limit the source files that sit directly in one directory (tests and generated files excluded).</span></li><li><button type="button" data-sev="warn" data-group="Pedantic">noPrefixCluster</button><span class="desc">Group 3 or more sibling modules that share a &lt;prefix>- stem into a folder.</span></li></ul></div><div class="grp"><h3>Style <span>3</span> <small>opt-in</small></h3><ul><li><button type="button" data-sev="warn" data-group="Style">noExplicitReturnTypes</button><span class="desc">Infer return types on function implementations.</span></li><li><button type="button" data-sev="warn" data-group="Style">noInlineHexEncoding</button><span class="desc">Disallow per-byte toString(16).padStart(2, '0') hex encoding; use Uint8Array.prototype.toHex() or one shared helper.</span></li><li><button type="button" data-sev="warn" data-group="Style">paddingBetweenStatements</button><span class="desc">Require blank lines between statements outside compact declaration, assertion, assignment, import and overload groups.</span></li></ul></div><div class="grp"><h3>Restriction <span>8</span> <small>opt-in</small></h3><ul><li><button type="button" data-sev="error" data-group="Restriction">colocatedTests</button><span class="desc">Keep unit tests beside their implementation; its local test/ directory holds only end-to-end, integration and Worker runtime suites.</span></li><li><button type="button" data-sev="error" data-group="Restriction">noComments</button><span class="desc">Allow only functional directives, single-line comments with an allowed prefix such as WARNING:, and exported public API TSDoc.</span></li><li><button type="button" data-sev="error" data-group="Restriction">noGithubScripts</button><span class="desc">Keep Python, TypeScript, and shell script files out of .github.</span></li><li><button type="button" data-sev="error" data-group="Restriction">noScriptsDirectory</button><span class="desc">Keep code out of scripts folders: use the framework, vendor CLI or maintained GitHub Action that owns the job, or put the code in the package that owns it.</span></li><li><button type="button" data-sev="error" data-group="Restriction">packageExports</button><span class="desc">Declare intentional package interfaces instead of unrestricted source exports.</span></li><li><button type="button" data-sev="warn" data-group="Restriction">packageScripts</button><span class="desc">Keep package.json scripts to standard task names that call a tool, not bespoke names or TypeScript files run with bun or node.</span></li><li><button type="button" data-sev="error" data-group="Restriction">testDirOnlyCrossFunctional</button><span class="desc">Keep test directories for cross-functional suites: end-to-end, integration, Worker runtime and black-box tests.</span></li><li><button type="button" data-sev="error" data-group="Restriction">testFileNames</button><span class="desc">Name tests, fixtures and test helpers with the repository's suffixes.</span></li></ul></div></div>
+<aside class="reader" aria-live="polite"><p class="rname">Pick a rule.</p><p class="rdesc">Hover, focus or tap a name to read what it asks for.</p><p class="rmeta"></p></aside></div>
+</section>
+
+<section class="film" id="video" data-say="" data-sky="#14171c">
+<h2>See it in 30 seconds.</h2>
+<div class="player"><video controls playsinline preload="none" poster="video/poster.webp" width="1920" height="1080" aria-label="Launch video, no speech. A field of green checks says the agent is done. A click sets off a mine. Landmines flags five problems in a test, the agent fixes them, and the count drops from 5 errors to 0."><source src="video/landmines.mp4" type="video/mp4"></video><button type="button" aria-label="Play the video, with sound" hidden><svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button></div>
+<p>Turn your sound on. Music: “Cipher” by <a href="https://incompetech.com">Kevin MacLeod</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, edited to picture.</p>
+</section>
+
+<section class="qs" id="questions" data-sky="#fff8ea" data-sky-join="cut"><div class="sheet">
+<h2>Fair questions.</h2><div class="list"><details open><summary><span>Does it replace Biome?</span></summary><p>No. It runs on top of Biome. Your regular Biome command still handles its built-in lint rules and formatting.</p></details><details><summary><span>What do I need?</span></summary><p>Node 22.18 or later and Biome 2.6.12 or later. Yarn 2 and later also need <code>nodeLinker: node-modules</code> in <code>.yarnrc.yml</code>.</p></details><details><summary><span>Why not just <code>npx landmines</code>?</span></summary><p>An unrelated npm package is named <code>landmines</code>. Without <code>--no</code> and <code>--package</code>, npm can run it when this plugin is not installed, so use the commands below. For the same reason, avoid <code>pnpm dlx</code> and <code>yarn dlx</code>.</p></details><details><summary><span>Will it rewrite my code?</span></summary><p>Only with <code>--fix</code>, and only whitespace. It applies the safe edits from <code>paddingBetweenStatements</code> and reports the remaining findings.</p></details><details><summary><span>Can I turn a rule off?</span></summary><p>Yes. Set it to <code>"off"</code> in <code>landmines.config.js</code> at the repository root. For one spot in a native rule, use a named <code>biome-ignore</code> suppression with a reason.</p></details><details><summary><span>What does it cost?</span></summary><p>Nothing. Landmines is MIT licensed.</p></details></div></div></section>
+
+<section class="close" id="start" data-track data-say="" data-sky="0 #fff8ea, .6 #ffb454, 1 #ffb454" style="--screens:2.6">
+<div data-pin><div class="screen" data-grow data-range="0 .65"><div class="in">
+<h2>Now it’s done.</h2>
+<div class="rat"><div data-photo="#rig-awake" id="rat-awake"><img src="img/asleep.webp" loading="lazy" width="1800" height="1116" alt="The rat in the hard hat, asleep again on his green check block"></div></div>
+<div class="act"><button type="button" class="btn" data-copy>Copy the setup prompt</button><p class="said" role="status" data-said></p></div>
+</div></div></div></section>
+
+<section class="after" data-sky="#ffb454">
+<div class="col"><h2>Paste this into your agent.</h2>
+<pre id="prompt" tabindex="0">Set up biome-plugin-landmines in this repository. It adds lint rules to Biome
+that catch flaky tests and swallowed errors.
+Docs: https://github.com/uinstinct/landmines#readme
+
+1. Check that Node is 22.18 or later. Find the package manager from the
+   lockfile. If it is Yarn 2 or later using Plug'n'Play, stop and tell me:
+   Landmines needs `nodeLinker: node-modules`.
+2. From the repository root, install biome-plugin-landmines as a dev
+   dependency. Also install @biomejs/biome@^2.6.12 if Biome is missing or older
+   than 2.6.12.
+3. Run the check command for the package manager. Don't use npx or dlx, because
+   an unrelated npm package is named "landmines".
+   - npm: npm exec --no --package=biome-plugin-landmines -- landmines check --json
+   - pnpm: pnpm exec landmines check --json
+   - yarn: yarn run landmines check --json
+   Exit 0 means no errors, 1 means it found problems, and 2 means it failed to
+   run. On 2, fix the setup error printed to stderr and run it again.
+4. Append "&amp;&amp; landmines check" to the lint script in package.json. If there is
+   no lint script, create "biome check &amp;&amp; landmines check".
+5. Add this to AGENTS.md, or to CLAUDE.md if that is the file this repository
+   uses, with the check command from step 3 filled in:
+   "Run `&lt;check command&gt;` from the repository root before finishing a change.
+   Use each finding's file, rule and message to fix its cause. If it exits 2,
+   resolve the setup error printed to stderr and rerun."
+6. Don't fix existing findings, turn rules off or add suppressions yet. Show me
+   the number of findings per rule, then ask what I want to do about them.</pre>
+<button type="button" class="btn" data-copy>Copy the setup prompt</button></div>
+<div class="col"><h2>Or do it by hand.</h2>
+<div class="pms" data-tabs><div role="tablist" aria-label="Package manager" hidden><button type="button" role="tab" id="tab-npm" aria-controls="pm-npm">npm</button><button type="button" role="tab" id="tab-pnpm" aria-controls="pm-pnpm">pnpm</button><button type="button" role="tab" id="tab-yarn" aria-controls="pm-yarn">yarn</button></div><div class="pm" id="pm-npm"><pre tabindex="0"><code>npm install -D biome-plugin-landmines
+npm exec --no --package=biome-plugin-landmines -- landmines check</code></pre><button type="button" class="btn small" data-copy-cmd="pm-npm">Copy npm commands</button></div><div class="pm" id="pm-pnpm"><pre tabindex="0"><code>pnpm add -D biome-plugin-landmines
+pnpm exec landmines check</code></pre><button type="button" class="btn small" data-copy-cmd="pm-pnpm">Copy pnpm commands</button></div><div class="pm" id="pm-yarn"><pre tabindex="0"><code>yarn add -D biome-plugin-landmines
+yarn run landmines check</code></pre><button type="button" class="btn small" data-copy-cmd="pm-yarn">Copy yarn commands</button></div></div>
+<p class="warn"><b>Important.</b> With npm, keep <code>--no</code> and <code>--package</code>. An unrelated npm package is named <code>landmines</code>, and without these flags npm can run it when this plugin is not installed. For the same reason, avoid <code>pnpm dlx</code> and <code>yarn dlx</code>.</p></div>
+<footer><a href="https://github.com/uinstinct/landmines#readme">Docs</a><a href="https://www.npmjs.com/package/biome-plugin-landmines">npm</a><a href="https://github.com/uinstinct/landmines/blob/main/CHANGELOG.md">Changelog</a><span>MIT. Upstream rules © Interfere, Inc.</span></footer>
+</section>
+
+<script type="application/json" id="rig-awake">
+{"size":[1800,1116],"awake":"img/awake.webp","wake":{"at":[580,430],"near":300,"hold":2.2,"peek":[9,15]},"parts": [
+ {"name":"body","does":"breathe","at":[1053,520],"reach":[520,420],"pivot":[1000,640],"amount":0.022,"every":4.8,"soft":0.35},
+ {"name":"head","does":"tilt","at":[570,440],"reach":[330,280],"pivot":[760,540],"amount":0.035,"follow":0.04,"soft":0.3},
+ {"name":"ear","does":"twitch","at":[760,263],"reach":[110,110],"pivot":[723,346],"amount":0.14,"every":[2.6,6]},
+ {"name":"ear2","does":"twitch","at":[474,253],"reach":[100,100],"pivot":[518,338],"amount":0.12,"every":[3.4,7]},
+ {"name":"nose","does":"nudge","at":[463,619],"reach":[75,65],"amount":5,"dir":[0,1],"every":[1.8,4]},
+ {"name":"near","does":"eye","from":[623,414],"to":[696,418],"up":1,"down":1,"round":1,"gaze":0.08,"first":true},
+ {"name":"far","does":"eye","from":[396,404],"to":[467,407],"up":1,"down":1,"round":1,"gaze":0.08}]}
+</script>
+
+<div class="pill" data-status><span data-status-text></span><button class="btn hot" data-copy>Copy the prompt</button></div>
+</main>
+<script type="application/json" id="cards">{"count":96,"phoneCount":56,"size":190,"phoneSize":128,"ratio":0.4,"radius":0.3,"shadow":0.16,"gloss":0.18,"cell":[420,168]}</script>
+<script src="kit/living.js"></script><script src="toy.js"></script><script src="film.js"></script><script src="demo.js"></script>
+</body></html>
